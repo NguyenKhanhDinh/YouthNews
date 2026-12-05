@@ -45,6 +45,10 @@ export default function SavedArticlesPage() {
         return () => window.removeEventListener('storage', syncSavedArticles)
     }, [])
 
+    useEffect(() => subscribeToSavedArticles(({ slugs, error }) => {
+        setBookmarkState({ savedSlugs: slugs, bookmarkError: error })
+    }), [])
+
     const loading = articlesState.loading
     const error = bookmarkError || articlesState.error
     const savedArticles = !loading && !error

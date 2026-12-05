@@ -1,6 +1,22 @@
 import { lazy, Suspense } from 'react'
 import Header from './components/header/Header'
 import Footer from './components/footer/Footer'
+const CategoryPage = lazy(() => import('./pages/categoryPage/CategoryPage'))
+const AuthLayout = lazy(() => import('./pages/AuthLayout'))
+const Login = lazy(() => import('./pages/login/Login'))
+const Register = lazy(() => import('./pages/register/Register'))
+const SearchPage = lazy(() => import('./pages/SearchPage'))
+const HomePage = lazy(() => import('./pages/HomePage/HomePage.jsx'))
+const ArticleDetailPage = lazy(() => import('./pages/articleDetailPage/ArticleDetailPage'))
+const SavedArticlesPage = lazy(() => import('./pages/SavedArticlesPage'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const NotFoundPage = lazy(() => import('./pages/notFoundPage/NotFoundPage'))
+const VideoPage = lazy(() => import('./pages/videoPage/VideoPage'))
+const VideoDetailPage = lazy(() => import('./pages/videoPage/VideoDetailPage'))
+const PodcastPage = lazy(() => import('./pages/podcastPage/PodcastPage.jsx'))
+const PodcastDetailPage = lazy(() => import('./pages/podcastPage/PodcastDetailPage.jsx'))
+const MagazinePage = lazy(() => import('./pages/magazinePage/MagezinePage.jsx'))
+const MagazineDetailPage = lazy(() => import('./pages/magazinePage/MagazineDetailPage.jsx'))
 import { infoPages } from './data/infoPages'
 import './App.css'
 import {Route, Routes} from "react-router-dom";

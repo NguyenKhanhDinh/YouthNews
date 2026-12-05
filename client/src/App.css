@@ -24,6 +24,9 @@ body {
   flex: 1;
 }
 
+.app__loading {
+  padding: 2rem;
+  text-align: center;
 .app__main:focus {
   outline: none;
 }

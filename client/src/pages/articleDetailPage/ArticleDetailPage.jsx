@@ -34,6 +34,13 @@ function ArticleDetailContent({ slug }) {
     })
     const { isSaved, error: bookmarkError } = bookmarkState
 
+    useEffect(() => subscribeToSavedArticles(({ slugs, error }) => {
+        setBookmarkState({
+            isSaved: slugs.includes(slug),
+            error,
+        })
+    }), [slug])
+
     useEffect(() => {
         const syncSavedArticle = (event) => {
             if (event.key !== SAVED_ARTICLES_STORAGE_KEY && event.key !== null) return
