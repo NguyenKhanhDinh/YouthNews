@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import ArticleCard from '../components/article/ArticleCard'
 import MagazineCard from '../components/magazine/MagazineCard'
@@ -23,11 +23,8 @@ export default function SearchPage() {
 
     useDocumentTitle(query ? `Tìm kiếm: ${query}` : 'Tìm kiếm')
 
-    const [historyVersion, setHistoryVersion] = useState(0)
-    const history = useMemo(
-        () => (query ? [] : getSearchHistory()),
-        [query, historyVersion],
-    )
+    const [, setHistoryVersion] = useState(0)
+    const history = query ? [] : getSearchHistory()
 
     useEffect(() => {
         if (query) addSearchHistory(query)
