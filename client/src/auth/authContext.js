@@ -5,5 +5,8 @@ export const AuthContext = createContext({
     login: async () => {
         throw new Error('AuthProvider chưa được bọc quanh ứng dụng')
     },
+    loginWithGoogle: async () => {
+        throw new Error('AuthProvider chưa được bọc quanh ứng dụng')
+    },
     logout: () => {},
 })
