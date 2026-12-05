@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage/HomePage.jsx'
 import ArticleDetailPage from './pages/articleDetailPage/ArticleDetailPage'
 import SavedArticlesPage from './pages/SavedArticlesPage'
 import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 import NotFoundPage from './pages/notFoundPage/NotFoundPage'
 import InfoPage from './pages/infoPage/InfoPage'
 import ContactPage from './pages/infoPage/ContactPage'
@@ -50,6 +51,7 @@ function App() {
                         <Route key={p.path} path={`/${p.path}`} element={<InfoPage page={p} />} />
                     ))}
                     <Route path="/quen-mat-khau" element={<ForgotPassword />} />
+                    <Route path="/dat-lai-mat-khau" element={<ResetPassword />} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>
