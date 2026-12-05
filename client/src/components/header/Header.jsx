@@ -71,8 +71,12 @@ function buildMegaData() {
         })),
     }
 
+    const magazineCats = [...new Set(magazines.map((m) => m.categorySlug))]
     data.magazine = {
-        subs: [],
+        subs: magazineCats.map((slug) => ({
+            label: categories.find((c) => c.slug === slug)?.name ?? slug,
+            to: `/magazine?chuyen-muc=${slug}`,
+        })),
         latest: newest(magazines).slice(0, MEGA_ARTICLES).map((m) => ({
             to: `/magazine/${m.slug}`,
             title: m.title,

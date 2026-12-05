@@ -22,15 +22,12 @@ import MagazineDetailPage from "./pages/magazinePage/MagazineDetailPage.jsx";
 import './App.css'
 import {Route, Routes} from "react-router-dom";
 import BackToTop from './components/backToTop/BackToTop'
-import ScrollToTop from './components/scrollToTop/ScrollToTop'
 
 function App() {
     return (
         <div className="app">
-            <a className="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
-            <ScrollToTop />
             <Header />
-            <main className="app__main" id="main-content" tabIndex={-1}>
+            <main className="app__main">
                 <Routes>
                     <Route path = "/" element={<HomePage />} />
                     <Route path="/chuyen-muc/:slug/:sub" element={<CategoryPage />} />
