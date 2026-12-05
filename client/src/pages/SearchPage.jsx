@@ -1,25 +1,26 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import ArticleCard from '../components/article/ArticleCard'
+import MagazineCard from '../components/magazine/MagazineCard'
 import { api, useApi } from '../api'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import { addSearchHistory, clearSearchHistory, getSearchHistory } from '../utils/searchHistory'
 import './educationPage/EducationPage.css'
 
 export default function SearchPage() {
-    const [searchParams] = useSearchParams()
-    const query = searchParams.get('q')?.trim() ?? ''
-    return <SearchContent key={query} query={query} />
-}
-
-function SearchContent({ query }) {
     const [searchParams, setSearchParams] = useSearchParams()
     const navigate = useNavigate()
+    const query = searchParams.get('q')?.trim() ?? ''
     const sort = searchParams.get('sort') === 'views' ? 'views' : 'latest'
     const [keyword, setKeyword] = useState(query)
 
     const { data, loading, error, refetch } = useApi(api.searchArticles, { q: query, sort, limit: 100 })
     const results = data?.items ?? []
+
+    // Magazine là phần phụ của kết quả: lỗi hoặc đang tải thì không chặn kết quả bài viết.
+    const magazineState = useApi(api.searchMagazines, { q: query, limit: 4 })
+    const magazines = magazineState.data?.items ?? []
+    const magazineTotal = magazineState.data?.total ?? 0
 
     useDocumentTitle(query ? `Tìm kiếm: ${query}` : 'Tìm kiếm')
 
@@ -47,9 +48,7 @@ function SearchContent({ query }) {
         e.preventDefault()
         const q = keyword.trim()
         if (!q) return
-        const params = new URLSearchParams({ q })
-        if (sort === 'views') params.set('sort', sort)
-        navigate(`/tim-kiem?${params}`)
+        navigate(`/tim-kiem?q=${encodeURIComponent(q)}`)
     }
 
     return (
@@ -82,6 +81,7 @@ function SearchContent({ query }) {
                 {query && data && (
                     <p className="education-page__intro" aria-live="polite">
                         Từ khóa “{query}” · {data.total} kết quả
+                        {magazineTotal > 0 && <> · {magazineTotal} bài Magazine</>}
                     </p>
                 )}
 
@@ -134,19 +134,54 @@ function SearchContent({ query }) {
                         <p>{error.message || 'Đã có lỗi xảy ra.'}</p>
                         <button type="button" onClick={refetch}>Thử lại</button>
                     </div>
-                ) : results.length > 0 ? (
-                    <div className="article-list">
-                        {results.map((article) => (
-                            <ArticleCard article={article} highlight={query} key={article.slug} />
-                        ))}
-                    </div>
                 ) : (
-                    <div className="search-page__empty" role="status">
-                        <p>Không tìm thấy bài viết phù hợp với từ khóa “{query}”.</p>
-                        <p className="search-page__hint">
-                            Thử từ khóa ngắn hơn hoặc kiểm tra chính tả.
-                        </p>
-                    </div>
+                    <>
+                        {magazines.length > 0 && (
+                            <section className="search-page__magazine" aria-labelledby="search-magazine-title">
+                                <div className="education-section-heading">
+                                    <h2 id="search-magazine-title">Magazine</h2>
+                                    <Link to={`/magazine?q=${encodeURIComponent(query)}`}>
+                                        Xem tất cả ({magazineTotal})
+                                    </Link>
+                                </div>
+                                <div className="search-page__magazine-list">
+                                    {magazines.map((m) => (
+                                        <MagazineCard
+                                            key={m.slug}
+                                            item={m}
+                                            variant="row"
+                                            headingAs="h3"
+                                            highlight={query}
+                                        />
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
+                        {results.length > 0 ? (
+                            <>
+                                {magazines.length > 0 && (
+                                    <div className="education-section-heading">
+                                        <h2>Bài viết</h2>
+                                    </div>
+                                )}
+                                <div className="article-list">
+                                    {results.map((article) => (
+                                        <ArticleCard article={article} highlight={query} key={article.slug} />
+                                    ))}
+                                </div>
+                            </>
+                        ) : (
+                            magazines.length === 0 && !magazineState.loading && (
+                                <div className="search-page__empty" role="status">
+                                    <p>Không tìm thấy bài viết phù hợp với từ khóa “{query}”.</p>
+                                    <p className="search-page__hint">
+                                        Thử từ khóa ngắn hơn hoặc kiểm tra chính tả.
+                                    </p>
+                                </div>
+                            )
+                        )}
+                    </>
                 )}
             </div>
         </div>
