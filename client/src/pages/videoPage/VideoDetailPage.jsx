@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { api, useApi } from '../../api'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import NotFoundPage from '../notFoundPage/NotFoundPage'
 import VideoCard from './VideoCard'
 import { formatViews } from './videoUtils'
@@ -11,6 +12,8 @@ export default function VideoDetailPage() {
     const { slug } = useParams()
     const videoState = useApi(api.getVideoBySlug, slug)
     const relatedState = useApi(api.getRelatedVideos, slug)
+
+    useDocumentTitle(videoState.data?.title)
 
     if (videoState.error?.status === 404) return <NotFoundPage />
 
