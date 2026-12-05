@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import { useAuth } from '../../auth/useAuth'
-import { Field, SocialLogin } from '../authShared'
+import { Field } from '../authShared'
+import GoogleSignIn from '../GoogleSignIn'
 import { EMAIL_RE, focusFirstError } from '../authUtils'
 
 function validate({ email, password }) {
@@ -55,11 +56,6 @@ export default function Login() {
         }
     }
 
-    const handleGoogle = () => {
-        // TODO: nối với fake API / luồng OAuth Google.
-        console.log('Đăng nhập bằng Google')
-    }
-
     const inputProps = (name) => ({
         id: name,
         name,
@@ -74,7 +70,7 @@ export default function Login() {
         <>
             <h1 className="sr-only">Đăng nhập</h1>
 
-            <SocialLogin onGoogle={handleGoogle} />
+            <GoogleSignIn onSuccess={() => navigate('/')} />
 
             {formError && <div className="auth__alert" role="alert">{formError}</div>}
 

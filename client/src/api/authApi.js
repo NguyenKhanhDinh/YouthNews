@@ -100,6 +100,39 @@ export function login({ email, password }) {
     })
 }
 
+export const GOOGLE_ACCOUNTS = [
+    { name: 'Nguyễn Minh Anh', email: 'minhanh.nguyen@gmail.com' },
+    { name: 'Trần Quốc Bảo', email: 'quocbao.tran@gmail.com' },
+]
+
+const GOOGLE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+export function loginWithGoogle({ email, name = '' }) {
+    return request(() => {
+        const normalized = normalizeEmail(email)
+        if (!GOOGLE_EMAIL_RE.test(normalized)) {
+            throw new ApiError('Địa chỉ email Google không hợp lệ', 400)
+        }
+
+        const users = readUsers()
+        let user = users.find((u) => normalizeEmail(u.email) === normalized)
+        if (!user) {
+            user = {
+                id: Date.now(),
+                name: name.trim() || normalized.split('@')[0],
+                email: normalized,
+                password: null,
+                provider: 'google',
+            }
+            writeUsers([...users, user])
+        }
+
+        const publicUser = toPublicUser(user)
+        writeSession(publicUser)
+        return publicUser
+    })
+}
+
 const RESET_KEY = 'youthnews_reset_tokens'
 export const RESET_TTL_MINUTES = 15
 export const MIN_PASSWORD_LENGTH = 8
@@ -130,6 +163,7 @@ const createToken = () =>
     Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')
 
 const INVALID_LINK = 'Liên kết không hợp lệ hoặc đã hết hạn. Vui lòng yêu cầu lại.'
+
 export function requestPasswordReset({ email }) {
     return request(() => {
         const normalized = normalizeEmail(email)
