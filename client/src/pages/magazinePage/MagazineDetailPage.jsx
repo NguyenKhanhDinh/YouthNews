@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, useApi } from '../../api'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import NotFoundPage from '../notFoundPage/NotFoundPage'
 import '../educationPage/EducationPage.css'
 import '../HomePage/HomePage.css'
@@ -12,6 +13,8 @@ export default function MagazineDetailPage() {
     const { data: related } = useApi(api.getRelatedMagazines, slug)
     const [progress, setProgress] = useState(0)
     const [activeId, setActiveId] = useState(null)
+
+    useDocumentTitle(mag?.title)
 
     useEffect(() => {
         const onScroll = () => {
