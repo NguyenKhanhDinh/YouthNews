@@ -4,18 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import { api } from '../../api'
 import { Field, SocialLogin } from '../authShared'
-import { EMAIL_RE, focusFirstError } from '../authUtils'
+import { EMAIL_RE, STRENGTH_LABELS, focusFirstError, getStrength } from '../authUtils'
 import './Register.css'
-
-const STRENGTH_LABELS = ['', 'Yếu', 'Trung bình', 'Khá', 'Mạnh']
-const CHAR_CLASSES = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/]
-
-function getStrength(password) {
-    if (!password) return 0
-    if (password.length < 8) return 1
-    const classes = CHAR_CLASSES.filter((re) => re.test(password)).length
-    return Math.max(classes, 1)
-}
 
 function validate({ name, email, password, confirm, agree }) {
     const errors = {}
