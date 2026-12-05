@@ -1,7 +1,7 @@
 import { ApiError, request } from './client'
 
 const USERS_KEY = 'youthnews_users'
-const SESSION_KEY = 'youthnews_session'
+export const SESSION_KEY = 'youthnews_session'
 
 const demoUser = {
     id: 1,
@@ -35,6 +35,34 @@ function writeUsers(users) {
 function writeSession(user) {
     try {
         localStorage.setItem(SESSION_KEY, JSON.stringify(user))
+    } catch {
+        return
+    }
+}
+
+function isValidSession(value) {
+    return Boolean(value)
+        && typeof value === 'object'
+        && typeof value.id !== 'undefined'
+        && typeof value.name === 'string'
+        && typeof value.email === 'string'
+}
+
+export function getSession() {
+    try {
+        const raw = localStorage.getItem(SESSION_KEY)
+        if (!raw) return null
+        const parsed = JSON.parse(raw)
+        return isValidSession(parsed) ? toPublicUser(parsed) : null
+    } catch {
+        return null
+    }
+}
+
+// Xóa phiên (đăng xuất). Không ném lỗi nếu trình duyệt chặn localStorage.
+export function logout() {
+    try {
+        localStorage.removeItem(SESSION_KEY)
     } catch {
         return
     }
