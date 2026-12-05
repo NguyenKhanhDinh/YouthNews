@@ -45,3 +45,18 @@ export function toggleSavedArticle(slug) {
 
     return !isSaved
 }
+
+export function subscribeToSavedArticles(onChange) {
+    const handleStorage = (event) => {
+        if (event.key !== STORAGE_KEY && event.key !== null) return
+
+        try {
+            onChange({ slugs: readSlugs(), error: null })
+        } catch (error) {
+            onChange({ slugs: [], error })
+        }
+    }
+
+    window.addEventListener('storage', handleStorage)
+    return () => window.removeEventListener('storage', handleStorage)
+}

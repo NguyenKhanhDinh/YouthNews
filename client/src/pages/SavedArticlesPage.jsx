@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, useApi } from '../api'
 import ArticleCard from '../components/article/ArticleCard'
-import { getSavedArticleSlugs } from '../utils/bookmarks'
+import { getSavedArticleSlugs, subscribeToSavedArticles } from '../utils/bookmarks'
 import './educationPage/EducationPage.css'
 import './SavedArticlesPage.css'
 
 export default function SavedArticlesPage() {
-    const [{ savedSlugs, bookmarkError }] = useState(() => {
+    const [{ savedSlugs, bookmarkError }, setBookmarkState] = useState(() => {
         try {
             return { savedSlugs: getSavedArticleSlugs(), bookmarkError: null }
         } catch (error) {
@@ -15,6 +15,10 @@ export default function SavedArticlesPage() {
         }
     })
     const articlesState = useApi(api.getArticles, { page: 1, limit: 100 })
+
+    useEffect(() => subscribeToSavedArticles(({ slugs, error }) => {
+        setBookmarkState({ savedSlugs: slugs, bookmarkError: error })
+    }), [])
 
     const loading = articlesState.loading
     const error = bookmarkError || articlesState.error
