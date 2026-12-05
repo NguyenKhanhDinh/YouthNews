@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, useApi } from '../../api'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import VideoCard from './VideoCard'
 import '../educationPage/EducationPage.css'
 import '../HomePage/HomePage.css'
@@ -9,6 +10,8 @@ export default function VideoPage() {
     const [params, setParams] = useSearchParams()
     const category = params.get('chuyen-muc') || undefined
     const { data, loading, error, refetch } = useApi(api.getVideos, { category })
+
+    useDocumentTitle('Video')
 
     const selectCategory = (slug) => setParams(slug ? { 'chuyen-muc': slug } : {})
 
