@@ -22,10 +22,12 @@ import MagazineDetailPage from "./pages/magazinePage/MagazineDetailPage.jsx";
 import './App.css'
 import {Route, Routes} from "react-router-dom";
 import BackToTop from './components/backToTop/BackToTop'
+import ScrollToTop from './components/scrollToTop/ScrollToTop'
 
 function App() {
     return (
         <div className="app">
+            <ScrollToTop />
             <Header />
             <main className="app__main">
                 <Routes>
