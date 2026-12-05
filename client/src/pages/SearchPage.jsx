@@ -7,9 +7,14 @@ import { addSearchHistory, clearSearchHistory, getSearchHistory } from '../utils
 import './educationPage/EducationPage.css'
 
 export default function SearchPage() {
+    const [searchParams] = useSearchParams()
+    const query = searchParams.get('q')?.trim() ?? ''
+    return <SearchContent key={query} query={query} />
+}
+
+function SearchContent({ query }) {
     const [searchParams, setSearchParams] = useSearchParams()
     const navigate = useNavigate()
-    const query = searchParams.get('q')?.trim() ?? ''
     const sort = searchParams.get('sort') === 'views' ? 'views' : 'latest'
     const [keyword, setKeyword] = useState(query)
 
@@ -42,7 +47,9 @@ export default function SearchPage() {
         e.preventDefault()
         const q = keyword.trim()
         if (!q) return
-        navigate(`/tim-kiem?q=${encodeURIComponent(q)}`)
+        const params = new URLSearchParams({ q })
+        if (sort === 'views') params.set('sort', sort)
+        navigate(`/tim-kiem?${params}`)
     }
 
     return (
