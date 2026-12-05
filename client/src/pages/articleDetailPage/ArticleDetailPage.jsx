@@ -5,7 +5,7 @@ import { categories } from '../../data/categories'
 import { slugify } from '../../data/seed'
 import ArticleCard from '../../components/article/ArticleCard'
 import AdSlot from '../../components/ads/AdSlot'
-import { isArticleSaved, toggleSavedArticle } from '../../utils/bookmarks'
+import { isArticleSaved, subscribeToSavedArticles, toggleSavedArticle } from '../../utils/bookmarks'
 import './ArticleDetailPage.css'
 
 export default function ArticleDetailPage() {
@@ -28,6 +28,13 @@ function ArticleDetailContent({ slug }) {
         }
     })
     const { isSaved, error: bookmarkError } = bookmarkState
+
+    useEffect(() => subscribeToSavedArticles(({ slugs, error }) => {
+        setBookmarkState({
+            isSaved: slugs.includes(slug),
+            error,
+        })
+    }), [slug])
 
     useEffect(() => {
         const handleScroll = () => {
