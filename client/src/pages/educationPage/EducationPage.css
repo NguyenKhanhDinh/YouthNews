@@ -455,6 +455,7 @@
 
 .search-page__form input {
     flex: 1;
+    min-width: 0;
     padding: 12px 14px;
     border: 1px solid var(--yn-border);
     border-radius: 8px;
