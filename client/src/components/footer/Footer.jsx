@@ -12,8 +12,9 @@ import {
     faLocationDot,
     faArrowUp,
 } from '@fortawesome/free-solid-svg-icons'
-import { categories } from '../data/categories'
-import Logo from './Logo'
+import { categories } from '../../data/categories'
+import Logo from '../Logo'
+import { scrollToTop } from '../../utils/scroll'
 import './Footer.css'
 
 const socials = [
@@ -67,6 +68,15 @@ export default function Footer() {
                                 <Link to={`/chuyen-muc/${c.slug}`}>{c.name}</Link>
                             </li>
                         ))}
+                        <li>
+                            <Link to="/video">Video</Link>
+                        </li>
+                        <li>
+                            <Link to="/podcast">Podcast</Link>
+                        </li>
+                        <li>
+                            <Link to="/magazine">Magazine</Link>
+                        </li>
                     </ul>
                 </nav>
 
@@ -109,7 +119,7 @@ export default function Footer() {
                     <button
                         type="button"
                         className="footer__totop"
-                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        onClick={scrollToTop}
                     >
                         Lên đầu trang <FontAwesomeIcon icon={faArrowUp} />
                     </button>
