@@ -31,7 +31,7 @@
 .mag-hero__text { position: relative; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20px 40px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .mag-hero__back { color: #fff; font-size: 14px; opacity: 0.9; }
 .mag-hero__cat { padding: 3px 10px; border-radius: 999px; background: var(--yn-primary); color: var(--yn-on-primary); font-size: 13px; font-weight: 600; }
-.mag-hero h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(32px, 6vw, 58px); line-height: 1.12; }
+.mag-hero h1 { margin: 0; font-family: 'Noto Serif', 'Source Serif 4', 'Times New Roman', serif; font-size: clamp(32px, 6vw, 58px); line-height: 1.12; }
 .mag-hero p { margin: 0; max-width: 680px; font-size: 19px; line-height: 1.5; opacity: 0.95; }
 .mag-hero__meta { font-size: 14px; opacity: 0.85; }
 .mag-hero a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -48,7 +48,7 @@
 .mag-toc a.is-active { border-left-color: var(--yn-primary); color: var(--yn-primary); font-weight: 600; }
 .mag-toc a:focus-visible { outline: 2px solid var(--yn-primary); outline-offset: 2px; }
 
-.mag-content { font-family: Georgia, 'Times New Roman', serif; color: var(--yn-text); }
+.mag-content { font-family: 'Noto Serif', 'Source Serif 4', 'Times New Roman', serif; color: var(--yn-text); }
 .mag-section { scroll-margin-top: calc(var(--header-h, 96px) + 16px); margin-bottom: 40px; }
 .mag-section h2 { margin: 0 0 14px; font-size: 28px; line-height: 1.25; }
 .mag-section p { margin: 0 0 20px; font-size: 19px; line-height: 1.8; }
