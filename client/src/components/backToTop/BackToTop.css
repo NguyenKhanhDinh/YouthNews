@@ -21,6 +21,11 @@
     opacity: 0.92;
 }
 
+.back-to-top:focus-visible {
+    outline: 3px solid var(--yn-text);
+    outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
     .back-to-top {
         right: 16px;
