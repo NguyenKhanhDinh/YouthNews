@@ -5,6 +5,7 @@ import { infoPages } from './data/infoPages'
 import './App.css'
 import {Route, Routes} from "react-router-dom";
 import BackToTop from './components/backToTop/BackToTop'
+import ScrollToTop from './components/scrollToTop/ScrollToTop'
 
 const CategoryPage = lazy(() => import('./pages/categoryPage/CategoryPage'))
 const AuthLayout = lazy(() => import('./pages/AuthLayout'))
@@ -29,6 +30,7 @@ const MagazineDetailPage = lazy(() => import('./pages/magazinePage/MagazineDetai
 function App() {
     return (
         <div className="app">
+            <ScrollToTop />
             <Header />
             <main className="app__main">
                 <Suspense fallback={<div className="app__route-loading" role="status">Đang tải trang…</div>}>

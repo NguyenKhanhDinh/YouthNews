@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, useApi } from '../../api'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import PodcastCard from './PodcastCard'
 import '../educationPage/EducationPage.css'
 import '../HomePage/HomePage.css'
@@ -9,6 +10,8 @@ export default function PodcastPage() {
     const [params, setParams] = useSearchParams()
     const show = params.get('chuong-trinh') || undefined
     const { data, loading, error, refetch } = useApi(api.getPodcasts, { show })
+
+    useDocumentTitle('Podcast')
 
     const selectShow = (name) => setParams(name ? { 'chuong-trinh': name } : {})
 
