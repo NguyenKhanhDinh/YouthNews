@@ -5,7 +5,11 @@ import { categories } from '../../data/categories'
 import { slugify } from '../../data/seed'
 import ArticleCard from '../../components/article/ArticleCard'
 import AdSlot from '../../components/ads/AdSlot'
-import { isArticleSaved, toggleSavedArticle } from '../../utils/bookmarks'
+import {
+    isArticleSaved,
+    SAVED_ARTICLES_STORAGE_KEY,
+    toggleSavedArticle,
+} from '../../utils/bookmarks'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import './ArticleDetailPage.css'
 
@@ -29,6 +33,21 @@ function ArticleDetailContent({ slug }) {
         }
     })
     const { isSaved, error: bookmarkError } = bookmarkState
+
+    useEffect(() => {
+        const syncSavedArticle = (event) => {
+            if (event.key !== SAVED_ARTICLES_STORAGE_KEY && event.key !== null) return
+
+            try {
+                setBookmarkState({ isSaved: isArticleSaved(slug), error: null })
+            } catch (error) {
+                setBookmarkState((current) => ({ ...current, error }))
+            }
+        }
+
+        window.addEventListener('storage', syncSavedArticle)
+        return () => window.removeEventListener('storage', syncSavedArticle)
+    }, [slug])
 
     useEffect(() => {
         const handleScroll = () => {
