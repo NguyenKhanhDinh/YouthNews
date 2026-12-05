@@ -27,9 +27,10 @@ import ScrollToTop from './components/scrollToTop/ScrollToTop'
 function App() {
     return (
         <div className="app">
+            <a className="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
             <ScrollToTop />
             <Header />
-            <main className="app__main">
+            <main className="app__main" id="main-content" tabIndex={-1}>
                 <Routes>
                     <Route path = "/" element={<HomePage />} />
                     <Route path="/chuyen-muc/:slug/:sub" element={<CategoryPage />} />
