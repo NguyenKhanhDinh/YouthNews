@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, useApi } from '../../api'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import NotFoundPage from '../notFoundPage/NotFoundPage'
 import PodcastCard from './PodcastCard'
 import { formatMinutes } from './podcastUtils'
@@ -58,6 +59,8 @@ export default function PodcastDetailPage() {
     const { slug } = useParams()
     const epState = useApi(api.getPodcastBySlug, slug)
     const relatedState = useApi(api.getRelatedPodcasts, slug)
+
+    useDocumentTitle(epState.data?.title)
 
     if (epState.error?.status === 404) return <NotFoundPage />
 
