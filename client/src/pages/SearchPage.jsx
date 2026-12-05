@@ -12,7 +12,6 @@ export default function SearchPage() {
     const navigate = useNavigate()
     const query = searchParams.get('q')?.trim() ?? ''
     const sort = searchParams.get('sort') === 'views' ? 'views' : 'latest'
-    const [keyword, setKeyword] = useState(query)
 
     const { data, loading, error, refetch } = useApi(api.searchArticles, { q: query, sort, limit: 100 })
     const results = data?.items ?? []
@@ -46,7 +45,7 @@ export default function SearchPage() {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        const q = keyword.trim()
+        const q = new FormData(e.currentTarget).get('q')?.toString().trim() ?? ''
         if (!q) return
         navigate(`/tim-kiem?q=${encodeURIComponent(q)}`)
     }
@@ -69,9 +68,10 @@ export default function SearchPage() {
 
                 <form className="search-page__form" onSubmit={handleSubmit} role="search">
                     <input
+                        key={query}
                         type="search"
-                        value={keyword}
-                        onChange={(e) => setKeyword(e.target.value)}
+                        name="q"
+                        defaultValue={query}
                         placeholder="Nhập từ khóa tìm kiếm..."
                         aria-label="Từ khóa tìm kiếm"
                     />
