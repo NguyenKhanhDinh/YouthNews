@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { scrollToTop } from '../../utils/scroll'
 import './BackToTop.css'
 
 export default function BackToTop() {
@@ -12,10 +13,6 @@ export default function BackToTop() {
         window.addEventListener('scroll', handleScroll, { passive: true })
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
-
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
 
     if (!visible) return null
 
