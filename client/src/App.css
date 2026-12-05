@@ -28,13 +28,6 @@ body {
   outline: none;
 }
 
-.app__route-loading {
-  min-height: 45vh;
-  display: grid;
-  place-items: center;
-  color: var(--yn-muted, #666);
-}
-
 .skip-link {
   position: absolute;
   top: -60px;

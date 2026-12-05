@@ -1,9 +1,9 @@
-export const SAVED_ARTICLES_STORAGE_KEY = 'youthnews:saved-articles'
+const STORAGE_KEY = 'youthnews:saved-articles'
 
 function readSlugs() {
     let value
     try {
-        value = localStorage.getItem(SAVED_ARTICLES_STORAGE_KEY)
+        value = localStorage.getItem(STORAGE_KEY)
     } catch (error) {
         throw new Error('Không thể truy cập bộ nhớ lưu tin trên thiết bị.', { cause: error })
     }
@@ -38,7 +38,7 @@ export function toggleSavedArticle(slug) {
     const updatedSlugs = isSaved ? slugs.filter((item) => item !== slug) : [...slugs, slug]
 
     try {
-        localStorage.setItem(SAVED_ARTICLES_STORAGE_KEY, JSON.stringify(updatedSlugs))
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSlugs))
     } catch (error) {
         throw new Error('Không thể cập nhật danh sách tin đã lưu trên thiết bị.', { cause: error })
     }
@@ -50,7 +50,7 @@ export function removeSavedArticle(slug) {
     const updatedSlugs = readSlugs().filter((item) => item !== slug)
 
     try {
-        localStorage.setItem(SAVED_ARTICLES_STORAGE_KEY, JSON.stringify(updatedSlugs))
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSlugs))
     } catch (error) {
         throw new Error('Không thể bỏ lưu bài viết trên thiết bị.', { cause: error })
     }
@@ -58,7 +58,7 @@ export function removeSavedArticle(slug) {
 
 export function clearSavedArticles() {
     try {
-        localStorage.removeItem(SAVED_ARTICLES_STORAGE_KEY)
+        localStorage.removeItem(STORAGE_KEY)
     } catch (error) {
         throw new Error('Không thể xóa danh sách tin đã lưu trên thiết bị.', { cause: error })
     }
