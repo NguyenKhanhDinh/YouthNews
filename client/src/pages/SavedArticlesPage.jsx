@@ -1,8 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, useApi } from '../api'
 import ArticleCard from '../components/article/ArticleCard'
-import { clearSavedArticles, getSavedArticleSlugs, removeSavedArticle } from '../utils/bookmarks'
+import {
+    clearSavedArticles,
+    getSavedArticleSlugs,
+    removeSavedArticle,
+    SAVED_ARTICLES_STORAGE_KEY,
+} from '../utils/bookmarks'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import './educationPage/EducationPage.css'
 import './SavedArticlesPage.css'
@@ -21,10 +26,24 @@ export default function SavedArticlesPage() {
         }
     })
     const [actionError, setActionError] = useState(null)
-    const [initialSlugs] = useState(savedSlugs)
-    const articlesState = useApi(api.getArticlesBySlugs, initialSlugs)
+    const articlesState = useApi(api.getArticlesBySlugs, savedSlugs)
 
     useDocumentTitle('Tin đã lưu')
+
+    useEffect(() => {
+        const syncSavedArticles = (event) => {
+            if (event.key !== SAVED_ARTICLES_STORAGE_KEY && event.key !== null) return
+
+            try {
+                setBookmarkState({ savedSlugs: getSavedArticleSlugs(), bookmarkError: null })
+            } catch (error) {
+                setBookmarkState({ savedSlugs: [], bookmarkError: error })
+            }
+        }
+
+        window.addEventListener('storage', syncSavedArticles)
+        return () => window.removeEventListener('storage', syncSavedArticles)
+    }, [])
 
     const loading = articlesState.loading
     const error = bookmarkError || articlesState.error
