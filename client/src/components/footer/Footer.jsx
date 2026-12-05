@@ -14,6 +14,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { categories } from '../../data/categories'
 import Logo from '../Logo'
+import { scrollToTop } from '../../utils/scroll'
 import './Footer.css'
 
 const socials = [
@@ -118,7 +119,7 @@ export default function Footer() {
                     <button
                         type="button"
                         className="footer__totop"
-                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        onClick={scrollToTop}
                     >
                         Lên đầu trang <FontAwesomeIcon icon={faArrowUp} />
                     </button>
