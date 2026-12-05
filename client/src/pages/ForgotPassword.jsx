@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faShieldHalved } from '@fortawesome/free-solid-svg-icons'
+import { api } from '../api'
+import { RESET_TTL_MINUTES } from '../api/authApi'
 import { Field } from './authShared'
 import { EMAIL_RE } from './authUtils'
 import './Auth.css'
@@ -49,7 +51,8 @@ export default function ForgotPassword() {
     const [captchaOk, setCaptchaOk] = useState(false)
     const [captchaTouched, setCaptchaTouched] = useState(false)
     const [submitting, setSubmitting] = useState(false)
-    const [sentTo, setSentTo] = useState('')
+    const [result, setResult] = useState(null)
+    const [formError, setFormError] = useState('')
 
     const emailError = !email.trim()
         ? 'Vui lòng nhập email'
@@ -72,18 +75,18 @@ export default function ForgotPassword() {
         }
 
         setSubmitting(true)
+        setFormError('')
         try {
-            // TODO: thay bằng lệnh gọi fake API "quên mật khẩu".
-            await wait(800)
-            console.log('Yêu cầu lấy lại mật khẩu:', email.trim())
-            setSentTo(email.trim())
+            setResult(await api.requestPasswordReset({ email: email.trim() }))
+        } catch (err) {
+            setFormError(err.message || 'Không thể gửi yêu cầu, vui lòng thử lại')
         } finally {
             setSubmitting(false)
         }
     }
 
     const reset = () => {
-        setSentTo('')
+        setResult(null)
         setCaptchaOk(false)
         setCaptchaTouched(false)
         setTouched(false)
@@ -94,13 +97,21 @@ export default function ForgotPassword() {
             <div className="auth__inner auth__inner--forgot">
                 <h1 className="sr-only">Quên mật khẩu</h1>
 
-                {sentTo ? (
+                {result ? (
                     <div className="auth__notice" role="status">
                         <p className="auth__notice-title">Đã gửi hướng dẫn lấy lại mật khẩu</p>
                         <p>
-                            Chúng tôi vừa gửi email tới <strong>{sentTo}</strong>. Vui lòng kiểm tra hộp thư
-                            (kể cả mục thư rác) và làm theo hướng dẫn.
+                            Nếu <strong>{result.email}</strong> đã đăng ký tài khoản, chúng tôi vừa gửi email
+                            hướng dẫn đặt lại mật khẩu. Vui lòng kiểm tra hộp thư (kể cả mục thư rác).
+                            Liên kết có hiệu lực trong {RESET_TTL_MINUTES} phút.
                         </p>
+                        {result.resetPath && (
+                            <div className="auth__demo">
+                                <p className="auth__demo-title">Hộp thư giả lập (chỉ hiện khi demo)</p>
+                                <p>Chưa có máy chủ gửi email thật, nên liên kết đặt lại mật khẩu hiển thị ở đây:</p>
+                                <Link to={result.resetPath} className="auth__demo-link">Đặt lại mật khẩu</Link>
+                            </div>
+                        )}
                         <div className="auth__notice-actions">
                             <Link to="/dang-nhap" className="auth__submit auth__submit--link">Quay lại đăng nhập</Link>
                             <button type="button" className="auth__textbtn" onClick={reset}>Dùng email khác</button>
@@ -108,6 +119,7 @@ export default function ForgotPassword() {
                     </div>
                 ) : (
                     <form className="auth__form" onSubmit={handleSubmit} noValidate>
+                        {formError && <div className="auth__alert" role="alert">{formError}</div>}
                         <Field id="email" label="Nhập email của bạn để lấy lại mật khẩu" error={touched ? emailError : ''}>
                             <input
                                 id="email"

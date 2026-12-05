@@ -3,19 +3,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import { api } from '../../api'
-import { Field, SocialLogin } from '../authShared'
-import { EMAIL_RE, focusFirstError } from '../authUtils'
+import { Field } from '../authShared'
+import GoogleSignIn from '../GoogleSignIn'
+import { EMAIL_RE, STRENGTH_LABELS, focusFirstError, getStrength } from '../authUtils'
 import './Register.css'
-
-const STRENGTH_LABELS = ['', 'Yếu', 'Trung bình', 'Khá', 'Mạnh']
-const CHAR_CLASSES = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/]
-
-function getStrength(password) {
-    if (!password) return 0
-    if (password.length < 8) return 1
-    const classes = CHAR_CLASSES.filter((re) => re.test(password)).length
-    return Math.max(classes, 1)
-}
 
 function validate({ name, email, password, confirm, agree }) {
     const errors = {}
@@ -88,11 +79,6 @@ export default function Register() {
         }
     }
 
-    const handleGoogle = () => {
-        // TODO: nối với fake API / luồng OAuth Google.
-        console.log('Đăng ký bằng Google')
-    }
-
     const inputProps = (name, extraDescribedBy) => ({
         id: name,
         name,
@@ -107,7 +93,7 @@ export default function Register() {
         <>
             <h1 className="sr-only">Đăng ký tài khoản</h1>
 
-            <SocialLogin onGoogle={handleGoogle} />
+            <GoogleSignIn onSuccess={() => navigate('/')} />
 
             {formError && <div className="auth__alert" role="alert">{formError}</div>}
 

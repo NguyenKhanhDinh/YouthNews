@@ -5,7 +5,12 @@ import { categories } from '../../data/categories'
 import { slugify } from '../../data/seed'
 import ArticleCard from '../../components/article/ArticleCard'
 import AdSlot from '../../components/ads/AdSlot'
-import { isArticleSaved, subscribeToSavedArticles, toggleSavedArticle } from '../../utils/bookmarks'
+import {
+    isArticleSaved,
+    SAVED_ARTICLES_STORAGE_KEY,
+    toggleSavedArticle,
+} from '../../utils/bookmarks'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import './ArticleDetailPage.css'
 
 export default function ArticleDetailPage() {
@@ -37,6 +42,21 @@ function ArticleDetailContent({ slug }) {
     }), [slug])
 
     useEffect(() => {
+        const syncSavedArticle = (event) => {
+            if (event.key !== SAVED_ARTICLES_STORAGE_KEY && event.key !== null) return
+
+            try {
+                setBookmarkState({ isSaved: isArticleSaved(slug), error: null })
+            } catch (error) {
+                setBookmarkState((current) => ({ ...current, error }))
+            }
+        }
+
+        window.addEventListener('storage', syncSavedArticle)
+        return () => window.removeEventListener('storage', syncSavedArticle)
+    }, [slug])
+
+    useEffect(() => {
         const handleScroll = () => {
             const scrollTop = window.scrollY
             const docHeight = document.documentElement.scrollHeight - window.innerHeight
@@ -49,6 +69,8 @@ function ArticleDetailContent({ slug }) {
 
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
+
+    useDocumentTitle(article?.title)
 
     if (articleState.loading) {
         return (

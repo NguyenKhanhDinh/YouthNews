@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, useApi } from '../../api'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import NotFoundPage from '../notFoundPage/NotFoundPage'
 import '../educationPage/EducationPage.css'
 import '../HomePage/HomePage.css'
@@ -12,6 +13,8 @@ export default function MagazineDetailPage() {
     const { data: related } = useApi(api.getRelatedMagazines, slug)
     const [progress, setProgress] = useState(0)
     const [activeId, setActiveId] = useState(null)
+
+    useDocumentTitle(mag?.title)
 
     useEffect(() => {
         const onScroll = () => {
@@ -25,13 +28,17 @@ export default function MagazineDetailPage() {
 
     useEffect(() => {
         if (!mag) return undefined
+        // Vùng "mục đang đọc" là dải 80px ngay dưới Header dính (không dùng % màn hình,
+        // vì trên màn thấp dải đó sẽ nằm khuất sau Header).
+        const top = (document.querySelector('.header')?.offsetHeight ?? 96) + 16
+        const bottom = Math.max(0, window.innerHeight - top - 80)
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((e) => {
                     if (e.isIntersecting) setActiveId(e.target.id)
                 })
             },
-            { rootMargin: '-20% 0px -70% 0px' },
+            { rootMargin: `-${top}px 0px -${bottom}px 0px` },
         )
         mag.sections.forEach((s) => {
             const el = document.getElementById(s.id)
