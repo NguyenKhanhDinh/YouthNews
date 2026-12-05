@@ -189,7 +189,7 @@
 }
 
 .field__error {
-    min-height: 20px; /* chừa sẵn chỗ để bố cục không nhảy khi hiện lỗi */
+    min-height: 20px;
     margin: 4px 0 0;
     font-size: 13px;
     line-height: 20px;
@@ -450,3 +450,33 @@
     }
 }
 
+.auth__demo {
+    margin: 14px 0 4px;
+    padding: 12px 14px;
+    border: 1px dashed var(--yn-border-strong);
+    border-radius: var(--yn-radius);
+    background: var(--yn-surface);
+}
+
+.auth__demo p {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--yn-muted);
+}
+
+.auth__demo .auth__demo-title {
+    font-weight: 700;
+    color: var(--yn-text);
+}
+
+.auth__demo-link {
+    color: var(--yn-primary);
+    font-weight: 700;
+    word-break: break-all;
+}
+
+.auth__notice-hint {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: var(--yn-muted);
+}
