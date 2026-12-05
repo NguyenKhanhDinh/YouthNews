@@ -11,3 +11,8 @@ body {
 .app__main {
   flex: 1;
 }
+
+.app__loading {
+  padding: 2rem;
+  text-align: center;
+}
