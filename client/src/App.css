@@ -1,6 +1,18 @@
+html {
+  color-scheme: light;
+  background: var(--yn-bg, #ffffff);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
+  background: var(--yn-bg, #ffffff);
+  color: var(--yn-text, #222);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 .app {
   min-height: 100vh;
@@ -10,4 +22,33 @@ body {
 
 .app__main {
   flex: 1;
+}
+
+.app__main:focus {
+  outline: none;
+}
+
+.app__route-loading {
+  min-height: 45vh;
+  display: grid;
+  place-items: center;
+  color: var(--yn-muted, #666);
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 8px;
+  background: var(--yn-primary, #0b5ed7);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 0;
 }
