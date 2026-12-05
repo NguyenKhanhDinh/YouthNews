@@ -192,6 +192,64 @@
   color: var(--yn-on-primary);
 }
 
+.header__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.header__avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--yn-primary);
+  color: var(--yn-on-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.header__user-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yn-text);
+}
+
+.header__logout {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yn-primary);
+  background: transparent;
+  border: 1px solid var(--yn-primary);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.header__logout:hover {
+  background: var(--yn-primary);
+  color: var(--yn-on-primary);
+}
+
+.header__logout:focus-visible {
+  outline: 2px solid var(--yn-primary);
+  outline-offset: 2px;
+}
+
+.header__mega-account {
+  display: none;
+}
+
 .header__saved {
   display: inline-flex;
   align-items: center;
@@ -554,8 +612,32 @@
   }
 
   .header__login,
+  .header__account,
   .header .logo__tagline {
     display: none;
+  }
+
+  .header__mega-account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-top: 1px solid var(--yn-border);
+    font-size: 14px;
+  }
+
+  .header__mega-account a,
+  .header__mega-account button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--yn-primary);
+    background: transparent;
+    border: 1px solid var(--yn-primary);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
   }
 
   .header__saved {

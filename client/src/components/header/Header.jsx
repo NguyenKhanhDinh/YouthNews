@@ -7,6 +7,7 @@ import { allArticles, slugify } from '../../data/seed'
 import { videos } from '../../data/videos'
 import { podcasts } from '../../data/podcasts'
 import { magazines } from '../../data/magazines'
+import { useAuth } from '../../auth/useAuth'
 import Logo from '../Logo'
 import './Header.css'
 
@@ -105,6 +106,7 @@ function useTheme() {
 export default function Header() {
     const navigate = useNavigate()
     const { theme, toggleTheme } = useTheme()
+    const { user, logout } = useAuth()
     const [menuOpen, setMenuOpen] = useState(false)
     const [keyword, setKeyword] = useState('')
     const [hoverSlug, setHoverSlug] = useState(null)
@@ -146,6 +148,12 @@ export default function Header() {
     const closeMenu = () => {
         setMenuOpen(false)
         setHoverSlug(null)
+    }
+
+    const handleLogout = () => {
+        logout()
+        closeMenu()
+        navigate('/')
     }
 
     const handleSearch = (e) => {
@@ -243,7 +251,19 @@ export default function Header() {
                         </button>
                     </form>
 
-                    <Link to="/dang-nhap" className="header__login">Đăng nhập</Link>
+                    {user ? (
+                        <div className="header__account">
+                            <span className="header__avatar" aria-hidden="true">
+                                {user.name.trim().charAt(0).toLocaleUpperCase('vi') || '?'}
+                            </span>
+                            <span className="header__user-name" title={user.email}>{user.name}</span>
+                            <button type="button" className="header__logout" onClick={handleLogout}>
+                                Đăng xuất
+                            </button>
+                        </div>
+                    ) : (
+                        <Link to="/dang-nhap" className="header__login">Đăng nhập</Link>
+                    )}
                     <Link
                         to="/tin-da-luu"
                         className="header__saved"
@@ -319,6 +339,16 @@ export default function Header() {
                                     {e.name}
                                 </Link>
                             ))}
+                        </div>
+                        <div className="header__container header__mega-account">
+                            {user ? (
+                                <>
+                                    <span>Xin chào, <strong>{user.name}</strong></span>
+                                    <button type="button" onClick={handleLogout}>Đăng xuất</button>
+                                </>
+                            ) : (
+                                <Link to="/dang-nhap" onClick={closeMenu}>Đăng nhập / Đăng ký</Link>
+                            )}
                         </div>
                         {renderHover(true)}
                     </div>
