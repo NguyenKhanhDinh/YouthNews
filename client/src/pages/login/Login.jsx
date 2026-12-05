@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
-import { api } from '../../api'
+import { useAuth } from '../../auth/useAuth'
 import { Field, SocialLogin } from '../authShared'
 import { EMAIL_RE, focusFirstError } from '../authUtils'
 
@@ -17,6 +17,7 @@ function validate({ email, password }) {
 
 export default function Login() {
     const navigate = useNavigate()
+    const { login } = useAuth()
     const [values, setValues] = useState({ email: '', password: '' })
     const [touched, setTouched] = useState({})
     const [showPassword, setShowPassword] = useState(false)
@@ -45,7 +46,7 @@ export default function Login() {
         setSubmitting(true)
         setFormError('')
         try {
-            await api.login({ email: values.email, password: values.password })
+            await login({ email: values.email, password: values.password })
             navigate('/')
         } catch (err) {
             setFormError(err.message || 'Không thể đăng nhập, vui lòng thử lại')

@@ -1,6 +1,9 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Navigate, NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
 import './Auth.css'
 export default function AuthLayout() {
+    const { user } = useAuth()
+    if (user) return <Navigate to="/" replace />
     return (
         <div className="auth">
             <div className="auth__inner">
