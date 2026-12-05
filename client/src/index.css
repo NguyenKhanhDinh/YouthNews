@@ -11,6 +11,8 @@
 }
 
 html {
+  color-scheme: light;
+  background: var(--yn-bg, #ffffff);
   min-width: 320px;
   scroll-behavior: smooth;
 }
@@ -19,6 +21,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background: var(--yn-bg, #ffffff);
+  color: var(--yn-text, #222);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 button,
@@ -42,4 +47,8 @@ input {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }

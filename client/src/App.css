@@ -1,6 +1,18 @@
+html {
+  color-scheme: light;
+  background: var(--yn-bg, #ffffff);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
+  background: var(--yn-bg, #ffffff);
+  color: var(--yn-text, #222);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 .app {
   min-height: 100vh;
