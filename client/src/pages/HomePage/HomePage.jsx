@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import ArticleCard from '../../components/article/ArticleCard'
 import AdSlot from '../../components/ads/AdSlot'
+import MagazineCard from '../../components/magazine/MagazineCard'
 import { api, useApi } from '../../api'
 import '../educationPage/EducationPage.css'
 import './HomePage.css'
@@ -183,6 +184,26 @@ function CategorySection({ category, articles }) {
     )
 }
 
+function MagazineSection() {
+    const { data } = useApi(api.getMagazines, { limit: 3 })
+    const items = data?.items ?? []
+    if (items.length === 0) return null
+    return (
+        <section className="home-section home-magazine" aria-labelledby="home-magazine-title">
+            <div className="education-section-heading">
+                <h2 id="home-magazine-title">Magazine</h2>
+                <Link className="home-section__more" to="/magazine">Xem thêm</Link>
+            </div>
+            <p className="home-magazine__lead">Những câu chuyện dài hơi, đọc chậm và đọc sâu.</p>
+            <div className="home-magazine__grid">
+                {items.map((m) => (
+                    <MagazineCard key={m.slug} item={m} headingAs="h3" />
+                ))}
+            </div>
+        </section>
+    )
+}
+
 export default function HomePage() {
     const { data, loading, error, refetch } = useApi(api.getHome)
     const { hash } = useLocation()
@@ -208,6 +229,7 @@ export default function HomePage() {
                                 <AdSlot slot="rectangle" index={0} />
                             </div>
                         </div>
+                        <MagazineSection />
                         {data.sections.map((s,i) => (
                             <Fragment key={s.category.slug}>
                                 <CategorySection category={s.category} articles={s.articles} />

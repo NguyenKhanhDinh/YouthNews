@@ -1,0 +1,30 @@
+.mag-card__img { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--yn-radius); background: #000; }
+.mag-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mag-card__body .mag-card__title { margin: 6px 0; font-size: 20px; line-height: 1.3; }
+.mag-card__title a { color: var(--yn-text); }
+.mag-card__body p { margin: 0 0 6px; color: var(--yn-muted); line-height: 1.55; }
+.mag-card__body .mag-card__meta, .mag-card__meta { font-size: 13px; }
+.mag-card a:focus-visible { outline: 2px solid var(--yn-primary); outline-offset: 2px; }
+
+.mag-card--featured { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: center; }
+.mag-card--featured .mag-card__body .mag-card__title { font-size: 32px; }
+
+.mag-card--row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: start; }
+.mag-card--row .mag-card__body .mag-card__title { font-size: 18px; }
+.mag-card--row .mag-card__deck {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    .mag-card--featured { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+    .mag-card--row { grid-template-columns: 1fr; }
+}
+
+.search-page__magazine { margin: 8px 0 28px; }
+.search-page__magazine-list { display: grid; gap: 20px; margin-top: 16px; }

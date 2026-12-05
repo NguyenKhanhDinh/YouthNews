@@ -22,7 +22,7 @@
 }
 
 .back-to-top:focus-visible {
-    outline: 3px solid #111;
+    outline: 3px solid var(--yn-text);
     outline-offset: 3px;
 }
 
