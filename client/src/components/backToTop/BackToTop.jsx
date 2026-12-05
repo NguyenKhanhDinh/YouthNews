@@ -3,7 +3,7 @@ import { scrollToTop } from '../../utils/scroll'
 import './BackToTop.css'
 
 export default function BackToTop() {
-    const [visible, setVisible] = useState(false)
+    const [visible, setVisible] = useState(() => window.scrollY > 400)
 
     useEffect(() => {
         const handleScroll = () => {
