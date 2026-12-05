@@ -1,4 +1,4 @@
-import { useEffect , useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons'
@@ -71,8 +71,12 @@ function buildMegaData() {
         })),
     }
 
+    const magazineCats = [...new Set(magazines.map((m) => m.categorySlug))]
     data.magazine = {
-        subs: [],
+        subs: magazineCats.map((slug) => ({
+            label: categories.find((c) => c.slug === slug)?.name ?? slug,
+            to: `/magazine?chuyen-muc=${slug}`,
+        })),
         latest: newest(magazines).slice(0, MEGA_ARTICLES).map((m) => ({
             to: `/magazine/${m.slug}`,
             title: m.title,
@@ -107,6 +111,7 @@ export default function Header() {
     const navigate = useNavigate()
     const { theme, toggleTheme } = useTheme()
     const { user, logout } = useAuth()
+    const headerRef = useRef(null)
     const [menuOpen, setMenuOpen] = useState(false)
     const [keyword, setKeyword] = useState('')
     const [hoverSlug, setHoverSlug] = useState(null)
@@ -124,6 +129,22 @@ export default function Header() {
         month: '2-digit',
         year: 'numeric',
     })
+
+    // Header dính đầu trang nên chiều cao thay đổi theo màn hình (≈206px máy tính, ≈97px điện thoại).
+    // Công bố ra biến CSS --header-h để các trang khác (mục lục Magazine...) tránh bị che.
+    useEffect(() => {
+        const el = headerRef.current
+        if (!el) return undefined
+        const root = document.documentElement
+        const update = () => root.style.setProperty('--header-h', `${el.getBoundingClientRect().height}px`)
+        update()
+        const observer = new ResizeObserver(update)
+        observer.observe(el)
+        return () => {
+            observer.disconnect()
+            root.style.removeProperty('--header-h')
+        }
+    }, [])
 
     useEffect(() => {
         const onKey = (e) => {
@@ -207,7 +228,7 @@ export default function Header() {
         )
 
     return (
-        <header className="header">
+        <header className="header" ref={headerRef}>
             <div className="header__topbar">
                 <div className="header__container header__topbar-inner">
                     <span className="header__date">{today}</span>
