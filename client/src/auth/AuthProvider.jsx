@@ -27,14 +27,20 @@ export default function AuthProvider({ children }) {
         return loggedIn
     }, [])
 
+    const updateProfile = useCallback(async (values) => {
+        const updated = await api.updateProfile(values)
+        setUser(updated)
+        return updated
+    }, [])
+
     const logout = useCallback(() => {
         clearSession()
         setUser(null)
     }, [])
 
     const value = useMemo(
-        () => ({ user, login, loginWithGoogle, logout }),
-        [user, login, loginWithGoogle, logout],
+        () => ({ user, login, loginWithGoogle, updateProfile, logout }),
+        [user, login, loginWithGoogle, updateProfile, logout],
     )
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
