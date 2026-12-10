@@ -14,6 +14,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { categories } from '../../data/categories'
 import Logo from '../Logo'
+import { useLanguage } from '../../i18n/context'
 import { scrollToTop } from '../../utils/scroll'
 import './Footer.css'
 
@@ -34,6 +35,7 @@ const aboutLinks = [
 ]
 
 export default function Footer() {
+    const { t } = useLanguage()
     const year = new Date().getFullYear()
 
     return (
@@ -41,13 +43,10 @@ export default function Footer() {
             <div className="footer__container footer__top">
                 {/* Cột 1: giới thiệu */}
                 <div className="footer__about">
-                    <Link to="/" className="footer__logo" aria-label="YouthNews - Trang chủ">
+                    <Link to="/" className="footer__logo" aria-label={t('YouthNews - Trang chủ')}>
                         <Logo />
                     </Link>
-                    <p>
-                        Trang tin điện tử dành cho giới trẻ: cập nhật nhanh, thông tin chính xác về
-                        giáo dục, công nghệ, đời sống và nhiều lĩnh vực khác.
-                    </p>
+                    <p>{t('Trang tin điện tử dành cho giới trẻ: cập nhật nhanh, thông tin chính xác về giáo dục, công nghệ, đời sống và nhiều lĩnh vực khác.')}</p>
                     <ul className="footer__social">
                         {socials.map((s) => (
                             <li key={s.name}>
@@ -60,12 +59,12 @@ export default function Footer() {
                 </div>
 
                 {/* Cột 2: chuyên mục */}
-                <nav aria-label="Chuyên mục">
-                    <h3 className="footer__title">Chuyên mục</h3>
+                <nav aria-label={t('Chuyên mục')}>
+                    <h3 className="footer__title">{t('Chuyên mục')}</h3>
                     <ul className="footer__links footer__links--two-col">
                         {categories.map((c) => (
                             <li key={c.slug}>
-                                <Link to={`/chuyen-muc/${c.slug}`}>{c.name}</Link>
+                                <Link to={`/chuyen-muc/${c.slug}`}>{t(c.name)}</Link>
                             </li>
                         ))}
                         <li>
@@ -81,12 +80,12 @@ export default function Footer() {
                 </nav>
 
                 {/* Cột 3: về chúng tôi */}
-                <nav aria-label="Về YouthNews">
-                    <h3 className="footer__title">Về YouthNews</h3>
+                <nav aria-label={t('Về YouthNews')}>
+                    <h3 className="footer__title">{t('Về YouthNews')}</h3>
                     <ul className="footer__links">
                         {aboutLinks.map((l) => (
                             <li key={l.to}>
-                                <Link to={l.to}>{l.label}</Link>
+                                <Link to={l.to}>{t(l.label)}</Link>
                             </li>
                         ))}
                     </ul>
@@ -94,7 +93,7 @@ export default function Footer() {
 
                 {/* Cột 4: liên hệ */}
                 <div>
-                    <h3 className="footer__title">Liên hệ</h3>
+                    <h3 className="footer__title">{t('Liên hệ')}</h3>
                     <ul className="footer__contact">
                         <li>
                             <FontAwesomeIcon icon={faLocationDot} />
@@ -115,13 +114,13 @@ export default function Footer() {
             {/* Thanh bản quyền */}
             <div className="footer__bottom">
                 <div className="footer__container footer__bottom-inner">
-                    <p>© {year} YouthNews. Dự án học tập, thông tin chỉ mang tính minh họa.</p>
+                    <p>© {year} YouthNews. {t('Dự án học tập, thông tin chỉ mang tính minh họa.')}</p>
                     <button
                         type="button"
                         className="footer__totop"
                         onClick={scrollToTop}
                     >
-                        Lên đầu trang <FontAwesomeIcon icon={faArrowUp} />
+                        {t('Lên đầu trang')} <FontAwesomeIcon icon={faArrowUp} />
                     </button>
                 </div>
             </div>
