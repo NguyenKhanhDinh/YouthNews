@@ -5,9 +5,12 @@ import { categories } from '../../data/categories'
 import { slugify } from '../../data/seed'
 import ArticleCard from '../../components/article/ArticleCard'
 import AdSlot from '../../components/ads/AdSlot'
+import ArticleLikeButton from '../../components/comments/ArticleLikeButton'
+import CommentSection from '../../components/comments/CommentSection'
 import {
     isArticleSaved,
     SAVED_ARTICLES_STORAGE_KEY,
+    subscribeToSavedArticles,
     toggleSavedArticle,
 } from '../../utils/bookmarks'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
@@ -198,6 +201,7 @@ function ArticleDetailContent({ slug }) {
                                 ))}
                             </nav>
                         )}
+                        <ArticleLikeButton articleSlug={article.slug} />
                     </div>
 
                     <div className="article-detail__share" role="group" aria-label="Chia sẻ bài viết">
@@ -229,6 +233,8 @@ function ArticleDetailContent({ slug }) {
                         </aside>
                     )}
                 </div>
+
+                <CommentSection articleSlug={article.slug} />
 
                 <Link className="article-detail__back" to={categoryPath}>
                     ← Xem thêm tin {categoryName}
