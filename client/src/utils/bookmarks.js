@@ -1,5 +1,7 @@
 export const SAVED_ARTICLES_STORAGE_KEY = 'youthnews:saved-articles'
 
+const listeners = new Set()
+
 function readSlugs() {
     let value
     try {
@@ -24,6 +26,23 @@ function readSlugs() {
     return [...new Set(slugs)]
 }
 
+function notifyListeners() {
+    let snapshot
+    try {
+        snapshot = { slugs: readSlugs(), error: null }
+    } catch (error) {
+        snapshot = { slugs: [], error }
+    }
+    listeners.forEach((listener) => listener(snapshot))
+}
+
+export function subscribeToSavedArticles(listener) {
+    listeners.add(listener)
+    return () => {
+        listeners.delete(listener)
+    }
+}
+
 export function getSavedArticleSlugs() {
     return readSlugs()
 }
@@ -43,6 +62,7 @@ export function toggleSavedArticle(slug) {
         throw new Error('Không thể cập nhật danh sách tin đã lưu trên thiết bị.', { cause: error })
     }
 
+    notifyListeners()
     return !isSaved
 }
 
@@ -54,6 +74,8 @@ export function removeSavedArticle(slug) {
     } catch (error) {
         throw new Error('Không thể bỏ lưu bài viết trên thiết bị.', { cause: error })
     }
+
+    notifyListeners()
 }
 
 export function clearSavedArticles() {
@@ -62,4 +84,6 @@ export function clearSavedArticles() {
     } catch (error) {
         throw new Error('Không thể xóa danh sách tin đã lưu trên thiết bị.', { cause: error })
     }
+
+    notifyListeners()
 }

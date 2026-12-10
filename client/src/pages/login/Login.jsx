@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import { useAuth } from '../../auth/useAuth'
@@ -18,7 +18,10 @@ function validate({ email, password }) {
 
 export default function Login() {
     const navigate = useNavigate()
+    const location = useLocation()
     const { login } = useAuth()
+    const from = location.state?.from
+    const redirectTo = typeof from === 'string' && from.startsWith('/') && !from.startsWith('//') ? from : '/'
     const [values, setValues] = useState({ email: '', password: '' })
     const [touched, setTouched] = useState({})
     const [showPassword, setShowPassword] = useState(false)
@@ -48,7 +51,7 @@ export default function Login() {
         setFormError('')
         try {
             await login({ email: values.email, password: values.password })
-            navigate('/')
+            navigate(redirectTo)
         } catch (err) {
             setFormError(err.message || 'Không thể đăng nhập, vui lòng thử lại')
         } finally {
@@ -70,7 +73,7 @@ export default function Login() {
         <>
             <h1 className="sr-only">Đăng nhập</h1>
 
-            <GoogleSignIn onSuccess={() => navigate('/')} />
+            <GoogleSignIn onSuccess={() => navigate(redirectTo)} />
 
             {formError && <div className="auth__alert" role="alert">{formError}</div>}
 
