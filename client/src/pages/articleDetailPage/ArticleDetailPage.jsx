@@ -1,6 +1,7 @@
 import {Fragment, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, useApi } from '../../api'
+import { useAuth } from '../../auth/useAuth'
 import { categories } from '../../data/categories'
 import { slugify } from '../../data/seed'
 import ArticleCard from '../../components/article/ArticleCard'
@@ -13,6 +14,7 @@ import {
     subscribeToSavedArticles,
     toggleSavedArticle,
 } from '../../utils/bookmarks'
+import { recordArticleRead } from '../../utils/readingHistory'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import './ArticleDetailPage.css'
 
@@ -25,6 +27,9 @@ function ArticleDetailContent({ slug }) {
     const articleState = useApi(api.getArticleBySlug, slug)
     const relatedState = useApi(api.getRelatedArticles, slug)
     const article = articleState.data
+    const { user } = useAuth()
+    const userId = user?.id ?? null
+    const readSlug = article?.slug
     const relatedArticles = relatedState.data ?? []
     const [progress, setProgress] = useState(0)
     const [shareMessage, setShareMessage] = useState('')
@@ -72,6 +77,10 @@ function ArticleDetailContent({ slug }) {
 
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
+
+    useEffect(() => {
+        if (userId !== null && readSlug) recordArticleRead(userId, readSlug)
+    }, [userId, readSlug])
 
     useDocumentTitle(article?.title)
 

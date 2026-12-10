@@ -14,6 +14,7 @@ const SearchPage = lazy(() => import('./pages/SearchPage'))
 const HomePage = lazy(() => import('./pages/HomePage/HomePage.jsx'))
 const ArticleDetailPage = lazy(() => import('./pages/articleDetailPage/ArticleDetailPage'))
 const SavedArticlesPage = lazy(() => import('./pages/SavedArticlesPage'))
+const ProfilePage = lazy(() => import('./pages/profilePage/ProfilePage'))
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
 const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 const NotFoundPage = lazy(() => import('./pages/notFoundPage/NotFoundPage'))
@@ -46,6 +47,7 @@ function App() {
                         <Route path="/tim-kiem" element={<SearchPage />} />
                         <Route path="/bai-viet/:slug" element={<ArticleDetailPage />} />
                         <Route path="/tin-da-luu" element={<SavedArticlesPage />} />
+                        <Route path="/tai-khoan" element={<ProfilePage />} />
                         <Route element={<AuthLayout />}>
                             <Route path="/dang-nhap" element={<Login />} />
                             <Route path="/dang-ky" element={<Register />} />

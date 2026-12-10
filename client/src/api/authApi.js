@@ -67,7 +67,13 @@ export function logout() {
     }
 }
 
-const toPublicUser = (user) => ({ id: user.id, name: user.name, email: user.email })
+const toPublicUser = (user) => ({
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone ?? '',
+    provider: user.provider ?? 'local',
+})
 
 export function register({ name, email, password }) {
     return request(() => {
@@ -207,6 +213,89 @@ export function resetPassword({ token, password }) {
 
         writeUsers(users.map((u) => (u.id === user.id ? { ...u, password } : u)))
         writeTokens(readTokens().filter((t) => t.email !== found.email))
+        return { ok: true }
+    })
+}
+
+export const NAME_MIN_LENGTH = 2
+export const NAME_MAX_LENGTH = 50
+
+const PHONE_RE = /^(0\d{9}|\+84\d{9})$/
+
+function fieldError(field, message, status = 400) {
+    const error = new ApiError(message, status)
+    error.field = field
+    return error
+}
+
+function requireAccount() {
+    const session = getSession()
+    if (!session) throw new ApiError('Vui lòng đăng nhập để tiếp tục', 401)
+    const users = readUsers()
+    const account = users.find((u) => u.id === session.id)
+    if (!account) throw new ApiError('Không tìm thấy tài khoản. Vui lòng đăng nhập lại.', 401)
+    return { account, users }
+}
+
+export function updateProfile({ name, email, phone = '' }) {
+    return request(() => {
+        const { account, users } = requireAccount()
+
+        const cleanName = String(name ?? '').trim().replace(/\s+/g, ' ')
+        if (cleanName.length < NAME_MIN_LENGTH) {
+            throw fieldError('name', `Họ tên tối thiểu ${NAME_MIN_LENGTH} ký tự`)
+        }
+        if (cleanName.length > NAME_MAX_LENGTH) {
+            throw fieldError('name', `Họ tên tối đa ${NAME_MAX_LENGTH} ký tự`)
+        }
+
+        const cleanEmail = normalizeEmail(email)
+        if (account.provider === 'google') {
+            if (cleanEmail !== normalizeEmail(account.email)) {
+                throw fieldError('email', 'Tài khoản Google không thể đổi email')
+            }
+        } else {
+            if (!GOOGLE_EMAIL_RE.test(cleanEmail)) throw fieldError('email', 'Email không hợp lệ')
+            const taken = users.some((u) => u.id !== account.id && normalizeEmail(u.email) === cleanEmail)
+            if (taken) throw fieldError('email', 'Email này đã được sử dụng', 409)
+        }
+
+        const cleanPhone = String(phone ?? '').replace(/[\s.-]/g, '')
+        if (cleanPhone && !PHONE_RE.test(cleanPhone)) {
+            throw fieldError('phone', 'Số điện thoại không hợp lệ (vd. 0912345678)')
+        }
+
+        const updated = { ...account, name: cleanName, email: cleanEmail, phone: cleanPhone }
+        writeUsers(users.map((u) => (u.id === account.id ? updated : u)))
+
+        const oldEmail = normalizeEmail(account.email)
+        if (oldEmail !== cleanEmail) writeTokens(readTokens().filter((t) => t.email !== oldEmail))
+
+        const publicUser = toPublicUser(updated)
+        writeSession(publicUser)
+        return publicUser
+    })
+}
+
+export function changePassword({ currentPassword, newPassword }) {
+    return request(() => {
+        const { account, users } = requireAccount()
+        if (!account.password) {
+            throw new ApiError('Tài khoản đăng nhập bằng Google không có mật khẩu để đổi.', 400)
+        }
+        if (account.password !== currentPassword) {
+            throw fieldError('currentPassword', 'Mật khẩu hiện tại không đúng')
+        }
+        if (!newPassword || newPassword.length < MIN_PASSWORD_LENGTH) {
+            throw fieldError('newPassword', `Mật khẩu tối thiểu ${MIN_PASSWORD_LENGTH} ký tự`)
+        }
+        if (newPassword === currentPassword) {
+            throw fieldError('newPassword', 'Mật khẩu mới phải khác mật khẩu hiện tại')
+        }
+
+        writeUsers(users.map((u) => (u.id === account.id ? { ...u, password: newPassword } : u)))
+
+        writeTokens(readTokens().filter((t) => t.email !== normalizeEmail(account.email)))
         return { ok: true }
     })
 }

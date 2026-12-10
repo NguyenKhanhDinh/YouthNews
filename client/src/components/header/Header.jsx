@@ -130,8 +130,6 @@ export default function Header() {
         year: 'numeric',
     })
 
-    // Header dính đầu trang nên chiều cao thay đổi theo màn hình (≈206px máy tính, ≈97px điện thoại).
-    // Công bố ra biến CSS --header-h để các trang khác (mục lục Magazine...) tránh bị che.
     useEffect(() => {
         const el = headerRef.current
         if (!el) return undefined
@@ -274,10 +272,12 @@ export default function Header() {
 
                     {user ? (
                         <div className="header__account">
-                            <span className="header__avatar" aria-hidden="true">
-                                {user.name.trim().charAt(0).toLocaleUpperCase('vi') || '?'}
-                            </span>
-                            <span className="header__user-name" title={user.email}>{user.name}</span>
+                            <Link to="/tai-khoan" className="header__profile" title="Tài khoản của tôi">
+                                <span className="header__avatar" aria-hidden="true">
+                                    {user.name.trim().charAt(0).toLocaleUpperCase('vi') || '?'}
+                                </span>
+                                <span className="header__user-name" title={user.email}>{user.name}</span>
+                            </Link>
                             <button type="button" className="header__logout" onClick={handleLogout}>
                                 Đăng xuất
                             </button>
@@ -364,7 +364,7 @@ export default function Header() {
                         <div className="header__container header__mega-account">
                             {user ? (
                                 <>
-                                    <span>Xin chào, <strong>{user.name}</strong></span>
+                                    <span>Xin chào, <Link to="/tai-khoan" onClick={closeMenu}><strong>{user.name}</strong></Link></span>
                                     <button type="button" onClick={handleLogout}>Đăng xuất</button>
                                 </>
                             ) : (
