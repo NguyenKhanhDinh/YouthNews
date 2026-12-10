@@ -7,6 +7,7 @@ import {
     getSavedArticleSlugs,
     removeSavedArticle,
     SAVED_ARTICLES_STORAGE_KEY,
+    subscribeToSavedArticles,
 } from '../utils/bookmarks'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import './educationPage/EducationPage.css'
