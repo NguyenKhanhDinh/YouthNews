@@ -5,11 +5,20 @@ function hueFromName(name) {
 }
 
 export default function Avatar({ name = '', size = 40 }) {
-    const initial = Array.from(name.trim())[0]?.toUpperCase() ?? '?'
+    const initial = Array.from(name.trim())[0]?.toLocaleUpperCase('vi') ?? '?'
     return (
         <span
             className="comment-avatar"
             style={{
+                display: 'inline-flex',
+                flex: '0 0 auto',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: '50%',
+                color: '#fff',
+                fontWeight: 700,
+                lineHeight: 1,
+                userSelect: 'none',
                 width: size,
                 height: size,
                 fontSize: Math.round(size * 0.42),

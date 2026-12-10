@@ -199,6 +199,23 @@
   min-width: 0;
 }
 
+.header__profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.header__profile:hover .header__user-name {
+  color: var(--yn-primary);
+}
+
+.header__profile:focus-visible {
+  outline: 2px solid var(--yn-primary);
+  outline-offset: 2px;
+}
+
 .header__avatar {
   flex: 0 0 auto;
   display: grid;

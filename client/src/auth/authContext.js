@@ -9,4 +9,7 @@ export const AuthContext = createContext({
         throw new Error('AuthProvider chưa được bọc quanh ứng dụng')
     },
     logout: () => {},
+    updateProfile: async () => {
+        throw new Error('AuthProvider chưa được bọc quanh ứng dụng')
+    },
 })
