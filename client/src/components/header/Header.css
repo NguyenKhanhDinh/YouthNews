@@ -708,3 +708,8 @@
     padding: 12px 4px;
   }
 }
+
+.header__lang {
+  font-size: 12px;
+  font-weight: 700;
+}
