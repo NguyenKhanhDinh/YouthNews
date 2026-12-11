@@ -319,3 +319,22 @@
         font-size: 21px;
     }
 }
+
+.profile__layout { grid-template-columns: 270px minmax(0, 1fr); gap: 28px; }
+.profile__side, .profile__panel { border: 1px solid var(--yn-border); border-top: 3px solid var(--yn-primary); }
+.profile__panel { padding: 24px; }
+.profile__side .profile__identity { padding: 0 16px 16px; text-align: center; }
+.profile__side .profile__identity h1 { font-size: 19px; }
+.profile__side .profile__identity p { justify-content: center; }
+.profile__side .profile__tabs { border-top: 1px solid var(--yn-border); }
+.profile__tabs button { padding: 10px 14px; border: 0; border-left: 3px solid transparent; background: none; color: var(--yn-primary); font: inherit; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; }
+.profile__title { margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--yn-border); font-size: 18px; text-transform: uppercase; }
+.profile__avatar { display: grid; justify-items: center; gap: 8px; padding: 20px 16px 12px; text-align: center; font-size: 13px; }
+.profile__avatar-btn { color: var(--yn-primary); font-weight: 600; cursor: pointer; }
+.profile__avatar-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.profile__avatar-btn:focus-within { outline: 3px solid var(--yn-primary); }
+.profile__avatar-remove { border: 0; background: none; color: var(--yn-muted); cursor: pointer; }
+@media (max-width: 760px) {
+    .profile__layout { grid-template-columns: minmax(0, 1fr); }
+    .profile__panel { padding: 16px; }
+}

@@ -9,6 +9,7 @@ import { podcasts } from '../../data/podcasts'
 import { magazines } from '../../data/magazines'
 import { useAuth } from '../../auth/useAuth'
 import Logo from '../Logo'
+import { useAvatar } from '../../utils/avatar'
 import { useLanguage } from '../../i18n/context'
 import './Header.css'
 
@@ -113,6 +114,7 @@ export default function Header() {
     const navigate = useNavigate()
     const { theme, toggleTheme } = useTheme()
     const { user, logout } = useAuth()
+    const avatar = useAvatar(user?.id)
     const headerRef = useRef(null)
     const [menuOpen, setMenuOpen] = useState(false)
     const [keyword, setKeyword] = useState('')
@@ -276,13 +278,12 @@ export default function Header() {
                         <div className="header__account">
                             <Link to="/tai-khoan" className="header__profile" title={t('Tài khoản của tôi')}>
                                 <span className="header__avatar" aria-hidden="true">
-                                    {user.name.trim().charAt(0).toLocaleUpperCase('vi') || '?'}
+                                    {avatar
+                                        ? <img src={avatar} alt="" width="32" height="32" style={{ borderRadius: '50%' }} />
+                                        : user.name.trim().charAt(0).toLocaleUpperCase('vi') || '?'}
                                 </span>
                                 <span className="header__user-name" title={user.email}>{user.name}</span>
                             </Link>
-                            <button type="button" className="header__logout" onClick={handleLogout}>
-                                {t('Đăng xuất')}
-                            </button>
                         </div>
                     ) : (
                         <Link to="/dang-nhap" className="header__login">{t('Đăng nhập')}</Link>
