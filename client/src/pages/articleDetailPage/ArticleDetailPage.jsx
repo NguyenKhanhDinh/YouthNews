@@ -34,6 +34,7 @@ function ArticleDetailContent({ slug }) {
     const readSlug = article?.slug
     const relatedArticles = relatedState.data ?? []
     const [progress, setProgress] = useState(0)
+    const [activeId, setActiveId] = useState(null)
     const [shareMessage, setShareMessage] = useState('')
     const [bookmarkState, setBookmarkState] = useState(() => {
         try {
@@ -67,18 +68,33 @@ function ArticleDetailContent({ slug }) {
     }, [slug])
 
     useEffect(() => {
+        const body = document.querySelector('.article-detail__body')
+        const headings = body ? [...body.querySelectorAll('h2[id]')] : []
+
         const handleScroll = () => {
-            const scrollTop = window.scrollY
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight
-            const percent = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0
+            let percent
+            if (body) {
+                const rect = body.getBoundingClientRect()
+                const readLine = window.innerHeight * 0.3
+                percent = Math.min(Math.max(((readLine - rect.top) / rect.height) * 100, 0), 100)
+            } else {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight
+                percent = docHeight > 0 ? Math.min((window.scrollY / docHeight) * 100, 100) : 0
+            }
             setProgress(percent)
+
+            let current = null
+            for (const heading of headings) {
+                if (heading.getBoundingClientRect().top <= 160) current = heading.id
+            }
+            setActiveId(current)
         }
 
         window.addEventListener('scroll', handleScroll, { passive: true })
         handleScroll()
 
         return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
+    }, [readSlug])
 
     useEffect(() => {
         if (userId !== null && readSlug) recordArticleRead(userId, readSlug)
@@ -136,6 +152,23 @@ function ArticleDetailContent({ slug }) {
         }
     }
 
+    const handleJumpToSection = (event, id) => {
+        event.preventDefault()
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+
+    let paragraphCount = 0
+    let sectionCount = 0
+    const blocks = article.content.map((text) => {
+        if (text.startsWith('## ')) {
+            sectionCount += 1
+            return { type: 'heading', id: `muc-${sectionCount}`, text: text.slice(3) }
+        }
+        paragraphCount += 1
+        return { type: 'paragraph', text, number: paragraphCount }
+    })
+    const sections = blocks.filter((block) => block.type === 'heading')
+
     const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
         window.location.href,
     )}`
@@ -191,11 +224,34 @@ function ArticleDetailContent({ slug }) {
 
                 <div className="article-detail__layout">
                     <div className="article-detail__body">
-                        {article.content.map((paragraph, index) => (
-                            <Fragment key={`${article.slug}-${index}`}>
-                                <p>{paragraph}</p>
-                                {index === 1 && article.content.length > 3 && <AdSlot slot="leaderboard" index={2} />}
-                            </Fragment>
+                        {sections.length > 1 && (
+                            <nav className="article-detail__toc" aria-label="Mục lục bài viết">
+                                <p className="article-detail__toc-title">Nội dung chính</p>
+                                <ol>
+                                    {sections.map((section) => (
+                                        <li key={section.id}>
+                                            <a
+                                                href={`#${section.id}`}
+                                                className={activeId === section.id ? 'is-active' : ''}
+                                                aria-current={activeId === section.id ? 'location' : undefined}
+                                                onClick={(event) => handleJumpToSection(event, section.id)}
+                                            >
+                                                {section.text}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </nav>
+                        )}
+                        {blocks.map((block, index) => (
+                            block.type === 'heading' ? (
+                                <h2 key={`${article.slug}-${index}`} id={block.id}>{block.text}</h2>
+                            ) : (
+                                <Fragment key={`${article.slug}-${index}`}>
+                                    <p>{block.text}</p>
+                                    {block.number === 2 && paragraphCount > 3 && <AdSlot slot="leaderboard" index={2} />}
+                                </Fragment>
+                            )
                         ))}
                         {tags.length > 0 && (
                             <nav className="article-detail__tags" aria-label="Chủ đề bài viết">

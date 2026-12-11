@@ -28,6 +28,17 @@ function parseDMY(text) {
 
 const HOUR = 3600 * 1000
 
+const SECTION_TITLES = ['Những điểm cần lưu ý', 'Gợi ý dành cho bạn']
+
+function withHeadings(paragraphs) {
+    if (paragraphs.length < 4 || paragraphs.some((p) => p.startsWith('## '))) return paragraphs
+    return paragraphs.flatMap((p, i) => {
+        if (i === 1) return [`## ${SECTION_TITLES[0]}`, p]
+        if (i === 3) return [`## ${SECTION_TITLES[1]}`, p]
+        return [p]
+    })
+}
+
 const raw = [
     ['cong-nghe', 'Trí tuệ nhân tạo', 'Sinh viên ứng dụng AI vào học tập: dùng thế nào cho hiệu quả?', 'Các công cụ AI đang trở thành trợ lý học tập, nhưng cần dùng đúng cách để không bị phụ thuộc.'],
     ['cong-nghe', 'Khởi nghiệp', 'Nhóm sinh viên đưa ý tưởng ứng dụng quản lý thời gian ra thị trường', 'Từ một bài tập nhóm, dự án được hoàn thiện thành sản phẩm có người dùng thật.'],
@@ -204,7 +215,7 @@ const extra = raw.map(([categorySlug, category, title, summary, content], i) => 
         imageAlt: title,
         author: AUTHORS[categorySlug],
         readTime: `${3 + (hash(slug) % 5)} phút đọc`,
-        content: content ?? [summary, ...bodyByCategory[categorySlug]],
+        content: withHeadings(content ?? [summary, ...bodyByCategory[categorySlug]]),
         publishedAt: publishedAt.toISOString(),
         date: formatDate(publishedAt),
     }
@@ -212,7 +223,7 @@ const extra = raw.map(([categorySlug, category, title, summary, content], i) => 
 
 const base = baseArticles.map((a, i) => {
     const publishedAt = new Date(parseDMY(a.date).getTime() + (baseArticles.length - i) * HOUR)
-    return { ...a, publishedAt: publishedAt.toISOString() }
+    return { ...a, content: withHeadings(a.content), publishedAt: publishedAt.toISOString() }
 })
 
 export const allArticles = [...base, ...extra]
