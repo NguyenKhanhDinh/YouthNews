@@ -2,9 +2,10 @@ import { allArticles, slugify } from '../data/seed'
 import { categories } from '../data/categories'
 import { normalizeText } from '../utils/text'
 import { ApiError, request } from './client'
+import { recordView } from '../utils/views'
 import { byDateDesc } from './helpers'
 
-const byViewsDesc = (list) => [...list].sort((a, b) => b.views - a.views)
+const byViewsDesc = (list) => byDateDesc(list).sort((a, b) => b.views - a.views)
 
 function pickDistinctCategories(list, count, excludeSlugs = [], excludeCategories = []) {
     const seen = new Set(excludeCategories)
@@ -66,6 +67,7 @@ export function getArticleBySlug(slug) {
     return request(() => {
         const article = allArticles.find((a) => a.slug === slug)
         if (!article) throw new ApiError('Không tìm thấy bài viết', 404)
+        recordView(slug)
         return article
     })
 }

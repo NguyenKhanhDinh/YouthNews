@@ -17,6 +17,7 @@ import {
 import { recordArticleRead } from '../../utils/readingHistory'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import './ArticleDetailPage.css'
+import { useLanguage } from '../../i18n/context'
 
 export default function ArticleDetailPage() {
     const { slug } = useParams()
@@ -24,6 +25,7 @@ export default function ArticleDetailPage() {
 }
 
 function ArticleDetailContent({ slug }) {
+    const { t } = useLanguage()
     const articleState = useApi(api.getArticleBySlug, slug)
     const relatedState = useApi(api.getRelatedArticles, slug)
     const article = articleState.data
@@ -162,6 +164,7 @@ function ArticleDetailContent({ slug }) {
                         <span>{article.author}</span>
                         <time>{article.date}</time>
                         <span>{article.readTime}</span>
+                        <span>{article.views.toLocaleString('vi-VN')} {t('lượt xem')}</span>
                     </div>
                     <button
                         className={`article-detail__save${isSaved ? ' is-saved' : ''}`}
