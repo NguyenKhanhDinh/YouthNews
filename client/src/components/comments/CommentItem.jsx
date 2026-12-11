@@ -41,10 +41,9 @@ export default function CommentItem({
             <Avatar name={comment.author.name} size={isReply ? 32 : 40} />
             <div className="comment__main">
                 <div className="comment__bubble">
-                    <span className="comment__author">
-                        {comment.author.name}
-                        {comment.isMine && <span className="comment__badge">Bạn</span>}
-                    </span>
+                   <span className="comment__author">
+    {comment.author.name}
+</span>
                     <p className="comment__content">
                         {comment.replyTo && (
                             <span className="comment__mention">@{comment.replyTo.name} </span>
