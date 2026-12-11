@@ -1,3 +1,4 @@
+import { getViews } from '../utils/views'
 import { articles as baseArticles } from './articles'
 import { categories } from './categories'
 
@@ -215,10 +216,9 @@ const base = baseArticles.map((a, i) => {
 })
 
 export const allArticles = [...base, ...extra]
-    .map((a, i) => ({
+    .map((a, i) => Object.defineProperty({
         id: i + 1,
-        views: 1000 + (hash(a.slug) % 9000),
         tags: [a.category, categories.find((c) => c.slug === a.categorySlug)?.name].filter(Boolean),
         ...a,
-    }))
+    }, 'views', { enumerable: true, get: () => getViews(a.slug) }))
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
