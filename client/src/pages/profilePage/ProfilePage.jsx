@@ -1,5 +1,5 @@
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
-import Avatar from '../../components/comments/Avatar'
+import AvatarEditor from './AvatarEditor'
 import { useAuth } from '../../auth/useAuth'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import PasswordForm from './PasswordForm'
@@ -11,13 +11,13 @@ import '../register/Register.css'
 import './ProfilePage.css'
 
 const TABS = [
-    { id: 'ho-so', label: 'Hồ sơ' },
-    { id: 'mat-khau', label: 'Mật khẩu' },
+    { id: 'ho-so', label: 'Thông tin tài khoản' },
+    { id: 'mat-khau', label: 'Đổi mật khẩu' },
     { id: 'lich-su', label: 'Lịch sử đọc' },
 ]
 
 export default function ProfilePage() {
-    const { user } = useAuth()
+    const { user, logout } = useAuth()
     const [params] = useSearchParams()
     useDocumentTitle('Tài khoản của tôi')
 
@@ -34,32 +34,34 @@ export default function ProfilePage() {
                     <span aria-current="page">Tài khoản của tôi</span>
                 </div>
 
-                <header className="profile__header">
-                    <Avatar name={user.name} size={64} />
-                    <div className="profile__identity">
-                        <h1>{user.name}</h1>
-                        <p>
-                            {user.email}
-                            {user.provider === 'google' && <span className="profile__badge">Google</span>}
-                        </p>
-                    </div>
-                </header>
-
                 <div className="profile__layout">
-                    <nav className="profile__tabs" aria-label="Tài khoản">
-                        {TABS.map((tab) => (
-                            <Link
-                                key={tab.id}
-                                to={{ search: `?tab=${tab.id}` }}
-                                className={tab.id === activeTab ? 'is-active' : ''}
-                                aria-current={tab.id === activeTab ? 'page' : undefined}
-                            >
-                                {tab.label}
-                            </Link>
-                        ))}
-                    </nav>
+                    <aside className="profile__side">
+                        <AvatarEditor user={user} />
+                        <div className="profile__identity">
+                            <h1>{user.name}</h1>
+                            <p>
+                                {user.email}
+                                {user.provider === 'google' && <span className="profile__badge">Google</span>}
+                            </p>
+                        </div>
+                        <nav className="profile__tabs" aria-label="Tài khoản">
+                            {TABS.map((tab) => (
+                                <Link
+                                    key={tab.id}
+                                    to={{ search: `?tab=${tab.id}` }}
+                                    className={tab.id === activeTab ? 'is-active' : ''}
+                                    aria-current={tab.id === activeTab ? 'page' : undefined}
+                                >
+                                    {tab.label}
+                                </Link>
+                            ))}
+                            <Link to="/tin-da-luu">Tin đã lưu</Link>
+                            <button type="button" onClick={logout}>Đăng xuất</button>
+                        </nav>
+                    </aside>
 
                     <section className="profile__panel">
+                        <h2 className="profile__title">{TABS.find((tab) => tab.id === activeTab).label}</h2>
                         {activeTab === 'ho-so' && <ProfileForm user={user} />}
                         {activeTab === 'mat-khau' && <PasswordForm user={user} />}
                         {activeTab === 'lich-su' && <ReadingHistory user={user} />}
