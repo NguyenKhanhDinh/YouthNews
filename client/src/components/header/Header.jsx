@@ -13,6 +13,7 @@ import { useLanguage } from '../../i18n/context'
 import './Header.css'
 
 const MEGA_ARTICLES = 3
+const MEGA_SUBS = 4
 const EXTRA_ENTRIES = [
     { slug: 'video', name: 'Video', to: '/video' },
     { slug: 'podcast', name: 'Podcast', to: '/podcast' },
@@ -155,15 +156,6 @@ export default function Header() {
         }
         window.addEventListener('keydown', onKey)
         return () => window.removeEventListener('keydown', onKey)
-    }, [])
-
-    useEffect(() => {
-        const mq = window.matchMedia('(min-width: 641px)')
-        const onChange = (e) => {
-            if (e.matches) setMenuOpen(false)
-        }
-        mq.addEventListener('change', onChange)
-        return () => mq.removeEventListener('change', onChange)
     }, [])
 
     const closeMenu = () => {
@@ -319,7 +311,7 @@ export default function Header() {
             </div>
 
             <div className="header__navwrap" onMouseLeave={() => setHoverSlug(null)}>
-                <nav className="header__nav" aria-label={t('Chuyên mục')}>
+                <nav className={`header__nav${menuOpen ? ' header__nav--hidden' : ''}`} aria-label={t('Chuyên mục')}>
                     <ul className="header__container">
                         <li>
                             <NavLink to="/" end className={({ isActive }) => `header__home ${isActive ? 'is-active' : ''}`} aria-label={t('Trang chủ')} onClick={closeMenu}>
@@ -357,19 +349,37 @@ export default function Header() {
                 {!menuOpen && renderHover()}
                 {menuOpen && (
                     <div className="header__mega" id="mega-menu">
+                        <div className="header__container header__mega-top">
+                            <button type="button" className="header__mega-close" onClick={closeMenu}>
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                                    <path d="M5 5l14 14M19 5L5 19" />
+                                </svg>
+                                {t('Đóng menu')}
+                            </button>
+                        </div>
                         <div className="header__container header__mega-inner">
-                            {NAV_ENTRIES.map((e) => (
-                                <Link
-                                    key={e.slug}
-                                    to={e.to}
-                                    className={hoverSlug === e.slug ? 'is-hover' : ''}
-                                    onMouseEnter={() => setHoverSlug(e.slug)}
-                                    onFocus={() => setHoverSlug(e.slug)}
-                                    onClick={closeMenu}
-                                >
-                                    {t(e.name)}
-                                </Link>
-                            ))}
+                            {NAV_ENTRIES.map((e) => {
+                                const subs = megaData[e.slug]?.subs ?? []
+                                return (
+                                    <div key={e.slug} className="header__mega-col">
+                                        <Link to={e.to} className="header__mega-title" onClick={closeMenu}>
+                                            {t(e.name)}
+                                        </Link>
+                                        <ul>
+                                            {subs.slice(0, MEGA_SUBS).map((sub) => (
+                                                <li key={sub.to}>
+                                                    <Link to={sub.to} onClick={closeMenu}>{t(sub.label)}</Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        {subs.length > MEGA_SUBS && (
+                                            <Link to={e.to} className="header__mega-more" onClick={closeMenu}>
+                                                {t('Xem thêm')}
+                                            </Link>
+                                        )}
+                                    </div>
+                                )
+                            })}
                         </div>
                         <div className="header__container header__mega-account">
                             {user ? (
@@ -381,7 +391,6 @@ export default function Header() {
                                 <Link to="/dang-nhap" onClick={closeMenu}>{t('Đăng nhập / Đăng ký')}</Link>
                             )}
                         </div>
-                        {renderHover(true)}
                     </div>
                 )}
             </div>
