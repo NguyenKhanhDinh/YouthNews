@@ -1,4 +1,5 @@
 export default {
+    'lượt xem': 'views',
     'Mới nhất': 'Latest',
     'Đọc nhiều': 'Most read',
     'Liên hệ': 'Contact',
