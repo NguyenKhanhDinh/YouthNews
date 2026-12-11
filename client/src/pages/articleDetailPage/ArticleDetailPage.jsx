@@ -204,7 +204,9 @@ function ArticleDetailContent({ slug }) {
                                     <Link
                                         className="article-detail__tag"
                                         key={tag}
-                                        to={`/the/${slugify(tag)}`}
+                                        to={tag === article.category
+                                            ? `${categoryPath}/${slugify(tag)}`
+                                            : categoryPath}
                                     >
                                         {tag}
                                     </Link>
