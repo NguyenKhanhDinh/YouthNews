@@ -1,4 +1,10 @@
 export default {
+    'Tác giả': 'Author',
+    'Chủ đề': 'Topic',
+    'Đang tải tin tức…': 'Loading news…',
+    'Thử lại': 'Retry',
+    'bài viết': 'articles',
+    'Xem thêm': 'Load more',
     'lượt xem': 'views',
     'Mới nhất': 'Latest',
     'Đọc nhiều': 'Most read',

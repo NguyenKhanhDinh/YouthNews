@@ -52,11 +52,13 @@ export function getCategories() {
     )
 }
 
-export function getArticles({ category, sub, sort = 'latest', page = 1, limit = 8, exclude = [] } = {}) {
+export function getArticles({ category, sub, tag, author, sort = 'latest', page = 1, limit = 8, exclude = [] } = {}) {
     return request(() => {
         let list = allArticles
         if (category) list = list.filter((a) => a.categorySlug === category)
         if (sub) list = list.filter((a) => slugify(a.category) === sub || a.category === sub)
+        if (tag) list = list.filter((a) => a.tags.some((x) => slugify(x) === tag))
+        if (author) list = list.filter((a) => slugify(a.author) === author)
         if (exclude.length) list = list.filter((a) => !exclude.includes(a.slug))
         list = sort === 'views' ? byViewsDesc(list) : byDateDesc(list)
         return paginate(list, page, limit)

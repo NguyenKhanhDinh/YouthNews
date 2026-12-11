@@ -26,6 +26,7 @@ const PodcastPage = lazy(() => import('./pages/podcastPage/PodcastPage.jsx'))
 const PodcastDetailPage = lazy(() => import('./pages/podcastPage/PodcastDetailPage.jsx'))
 const MagazinePage = lazy(() => import('./pages/magazinePage/MagazinePage.jsx'))
 const MagazineDetailPage = lazy(() => import('./pages/magazinePage/MagazineDetailPage.jsx'))
+const TopicPage = lazy(() => import('./pages/topicPage/TopicPage'))
 
 function App() {
     return (
@@ -38,6 +39,7 @@ function App() {
                         <Route path = "/" element={<HomePage />} />
                         <Route path="/chuyen-muc/:slug/:sub" element={<CategoryPage />} />
                         <Route path="/chuyen-muc/:slug" element={<CategoryPage />} />
+                        <Route path="/tac-gia/:slug" element={<TopicPage type="author" />} />
                         <Route path="/video" element={<VideoPage />} />
                         <Route path="/video/:slug" element={<VideoDetailPage />} />
                         <Route path="/podcast" element={<PodcastPage />} />

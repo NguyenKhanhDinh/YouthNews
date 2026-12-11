@@ -1,0 +1,11 @@
+.topic-more {
+    display: block;
+    margin: 24px auto;
+    padding: 10px 24px;
+    font: inherit;
+    color: var(--yn-text);
+    background: transparent;
+    border: 1px solid var(--yn-border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+}

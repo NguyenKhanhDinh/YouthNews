@@ -161,7 +161,7 @@ function ArticleDetailContent({ slug }) {
                     <h1>{article.title}</h1>
                     <p className="article-detail__summary">{article.summary}</p>
                     <div className="article-detail__meta">
-                        <span>{article.author}</span>
+                        <Link to={`/tac-gia/${slugify(article.author)}`}>{article.author}</Link>
                         <time>{article.date}</time>
                         <span>{article.readTime}</span>
                         <span>{article.views.toLocaleString('vi-VN')} {t('lượt xem')}</span>
