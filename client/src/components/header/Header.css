@@ -309,7 +309,7 @@
 }
 
 .header__burger {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 5px;
   background: none;
@@ -333,6 +333,10 @@
   border-top: 1px solid var(--yn-border);
   border-bottom: 3px solid var(--yn-primary);
   background: var(--yn-bg);
+}
+
+.header__nav--hidden {
+  display: none;
 }
 
 .header__nav ul.header__container {
@@ -503,27 +507,75 @@
   right: 0;
   top: 100%;
   z-index: 10;
+  max-height: calc(100vh - var(--header-h, 160px));
+  overflow-y: auto;
   background: var(--yn-bg);
   border-bottom: 1px solid var(--yn-border);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
 }
 
+.header__mega-top {
+  padding-top: 20px;
+  padding-bottom: 8px;
+}
+
+.header__mega-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--yn-text);
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.header__mega-close:hover {
+  color: var(--yn-primary);
+}
+
 .header__mega-inner {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 4px 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
   padding-top: 16px;
-  padding-bottom: 16px;
+  padding-bottom: 32px;
 }
 
-.header__mega-inner a {
-  padding: 8px 4px;
-  font-weight: 500;
-  border-bottom: 1px solid var(--yn-border);
+.header__mega-col {
+  min-width: 0;
 }
 
-.header__mega-inner a:hover,
-.header__mega-inner a.is-hover {
+.header__mega-inner a.header__mega-title {
+  display: inline-block;
+  padding: 0 0 4px;
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--yn-primary);
+}
+
+.header__mega-col li a {
+  display: block;
+  padding: 7px 0;
+  font-size: 14px;
+  color: var(--yn-muted);
+}
+
+.header__mega-inner a.header__mega-more {
+  display: inline-block;
+  padding: 4px 0 0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-transform: lowercase;
+  color: var(--yn-muted);
+}
+
+.header__mega-col li a:hover,
+.header__mega-inner a.header__mega-more:hover,
+.header__mega-inner a.header__mega-title:hover {
   color: var(--yn-primary);
 }
 
@@ -606,6 +658,9 @@
 }
 
 @media (max-width: 900px) {
+  .header__mega-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .header__search {
     width: 220px;
   }
@@ -698,14 +753,10 @@
   }
 
   .header__mega-inner {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
     padding-top: 8px;
-    padding-bottom: 8px;
-  }
-
-  .header__mega-inner a {
-    padding: 12px 4px;
+    padding-bottom: 16px;
   }
 }
 
