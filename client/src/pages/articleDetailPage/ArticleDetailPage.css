@@ -71,6 +71,11 @@
     line-height: 1.6;
 }
 
+.article-detail__meta a {
+    color: inherit;
+    font-weight: 600;
+}
+
 .article-detail__meta {
     display: flex;
     flex-wrap: wrap;
