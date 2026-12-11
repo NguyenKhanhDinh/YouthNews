@@ -5,7 +5,7 @@ export const articles = [
         categorySlug: 'giao-duc',
         title: 'Nhiều trường đại học công bố phương án tuyển sinh, thí sinh cần lưu ý gì?',
         summary: 'Cập nhật những thông tin đáng chú ý dành cho học sinh và phụ huynh trong mùa tuyển sinh.',
-        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1496469888073-80de7e952517?auto=format&fit=crop&w=1200&q=85',
         imageAlt: 'Sinh viên trong lễ tốt nghiệp',
         date: '14/11/2026',
         author: 'Ban Giáo dục',
