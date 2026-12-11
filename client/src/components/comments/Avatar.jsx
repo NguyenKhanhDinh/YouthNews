@@ -4,7 +4,10 @@ function hueFromName(name) {
     return hue
 }
 
-export default function Avatar({ name = '', size = 40 }) {
+export default function Avatar({ name = '', size = 40, src }) {
+    if (src) {
+        return <img src={src} alt="" width={size} height={size} style={{ borderRadius: '50%', flex: '0 0 auto', objectFit: 'cover' }} />
+    }
     const initial = Array.from(name.trim())[0]?.toLocaleUpperCase('vi') ?? '?'
     return (
         <span
