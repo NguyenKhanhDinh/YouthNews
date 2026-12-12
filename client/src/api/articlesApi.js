@@ -65,6 +65,33 @@ export function getArticles({ category, sub, tag, author, sort = 'latest', page 
     })
 }
 
+export function getAuthors() {
+    return request(() => {
+        const authors = new Map()
+        for (const article of byDateDesc(allArticles)) {
+            const slug = slugify(article.author)
+            const existing = authors.get(slug)
+            if (existing) {
+                existing.articleCount += 1
+                continue
+            }
+            authors.set(slug, {
+                slug,
+                name: article.author,
+                articleCount: 1,
+                latestArticle: {
+                    slug: article.slug,
+                    title: article.title,
+                    publishedAt: article.publishedAt,
+                },
+            })
+        }
+        return [...authors.values()].sort(
+            (a, b) => b.articleCount - a.articleCount || a.name.localeCompare(b.name, 'vi'),
+        )
+    })
+}
+
 export function getArticleBySlug(slug) {
     return request(() => {
         const article = allArticles.find((a) => a.slug === slug)
