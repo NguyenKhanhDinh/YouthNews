@@ -27,6 +27,7 @@ const PodcastDetailPage = lazy(() => import('./pages/podcastPage/PodcastDetailPa
 const MagazinePage = lazy(() => import('./pages/magazinePage/MagazinePage.jsx'))
 const MagazineDetailPage = lazy(() => import('./pages/magazinePage/MagazineDetailPage.jsx'))
 const TopicPage = lazy(() => import('./pages/topicPage/TopicPage'))
+const NewsletterPage = lazy(() => import('./pages/newsletterPage/NewsletterPage'))
 
 function App() {
     return (
@@ -55,6 +56,7 @@ function App() {
                             <Route path="/dang-ky" element={<Register />} />
                         </Route>
                         <Route path="/lien-he" element={<ContactPage />} />
+                        <Route path="/ban-tin" element={<NewsletterPage />} />
                         {infoPages.map((p) => (
                             <Route key={p.path} path={`/${p.path}`} element={<InfoPage page={p} />} />
                         ))}

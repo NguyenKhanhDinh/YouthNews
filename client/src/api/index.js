@@ -6,8 +6,10 @@ import * as podcastsApi from './podcastsApi'
 import * as magazinesApi from './magazinesApi'
 import * as contactApi from './contactApi'
 import * as commentsApi from './commentsApi'
+import * as newsletterApi from './newsletterApi'
 
 export { ApiError, API_CONFIG } from './client'
 export { useApi } from './useApi'
+export { NEWSLETTER_FREQUENCIES } from './newsletterApi'
 export { COMMENT_REPORT_REASONS, MAX_COMMENT_LENGTH, MAX_REPORT_DETAILS } from './commentsApi'
-export const api = { ...articlesApi, ...authApi, ...videosApi, ...adsApi, ...podcastsApi, ...magazinesApi,...contactApi,...commentsApi }
+export const api = { ...articlesApi, ...authApi, ...videosApi, ...adsApi, ...podcastsApi, ...magazinesApi,...contactApi,...commentsApi, ...newsletterApi }

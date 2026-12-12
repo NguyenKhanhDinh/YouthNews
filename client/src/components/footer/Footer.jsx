@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
     faFacebookF,
@@ -14,6 +14,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { categories } from '../../data/categories'
 import Logo from '../Logo'
+import NewsletterForm from '../newsletter/NewsletterForm'
 import { useLanguage } from '../../i18n/context'
 import { scrollToTop } from '../../utils/scroll'
 import './Footer.css'
@@ -28,6 +29,7 @@ const socials = [
 const aboutLinks = [
     { to: '/gioi-thieu', label: 'Giới thiệu' },
     { to: '/lien-he', label: 'Liên hệ' },
+    { to: '/ban-tin', label: 'Đăng ký bản tin' },
     { to: '/quang-cao', label: 'Quảng cáo' },
     { to: '/tuyen-dung', label: 'Tuyển dụng' },
     { to: '/dieu-khoan', label: 'Điều khoản sử dụng' },
@@ -37,11 +39,27 @@ const aboutLinks = [
 export default function Footer() {
     const { t } = useLanguage()
     const year = new Date().getFullYear()
+    const { pathname } = useLocation()
+    const showNewsletter = pathname !== '/ban-tin' // trang này đã có form riêng
 
     return (
         <footer className="footer">
+            {showNewsletter && (
+                <section className="footer__newsletter" aria-labelledby="footer-newsletter-title">
+                    <div className="footer__container footer__newsletter-inner">
+                        <div>
+                            <h2 id="footer-newsletter-title" className="footer__newsletter-title">
+                                {t('Nhận bản tin YouthNews')}
+                            </h2>
+                            <p className="footer__newsletter-text">
+                                {t('Tin nổi bật trong ngày gửi thẳng vào hộp thư của bạn.')}
+                            </p>
+                        </div>
+                        <NewsletterForm variant="inline" />
+                    </div>
+                </section>
+            )}
             <div className="footer__container footer__top">
-                {/* Cột 1: giới thiệu */}
                 <div className="footer__about">
                     <Link to="/" className="footer__logo" aria-label={t('YouthNews - Trang chủ')}>
                         <Logo />
@@ -58,7 +76,6 @@ export default function Footer() {
                     </ul>
                 </div>
 
-                {/* Cột 2: chuyên mục */}
                 <nav aria-label={t('Chuyên mục')}>
                     <h3 className="footer__title">{t('Chuyên mục')}</h3>
                     <ul className="footer__links footer__links--two-col">
@@ -79,7 +96,6 @@ export default function Footer() {
                     </ul>
                 </nav>
 
-                {/* Cột 3: về chúng tôi */}
                 <nav aria-label={t('Về YouthNews')}>
                     <h3 className="footer__title">{t('Về YouthNews')}</h3>
                     <ul className="footer__links">
@@ -91,7 +107,6 @@ export default function Footer() {
                     </ul>
                 </nav>
 
-                {/* Cột 4: liên hệ */}
                 <div>
                     <h3 className="footer__title">{t('Liên hệ')}</h3>
                     <ul className="footer__contact">
@@ -111,7 +126,6 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* Thanh bản quyền */}
             <div className="footer__bottom">
                 <div className="footer__container footer__bottom-inner">
                     <p>© {year} YouthNews. {t('Dự án học tập, thông tin chỉ mang tính minh họa.')}</p>
