@@ -4,6 +4,7 @@ import { getSession } from './authApi'
 
 const COMMENTS_KEY = 'youthnews_comments'
 const ARTICLE_LIKES_KEY = 'youthnews_article_likes'
+const COMMENT_REPORTS_KEY = 'youthnews_comment_reports'
 // Luồng khách: không cần đăng nhập, định danh bằng một mã ngẫu nhiên lưu trong trình duyệt.
 const GUEST_ID_KEY = 'youthnews_guest_id'
 const GUEST_COUNTERS_KEY = 'youthnews_guest_counters'
@@ -11,9 +12,18 @@ const GUEST_COUNTERS_KEY = 'youthnews_guest_counters'
 export const GUEST_LABEL = 'Độc giả'
 
 export const MAX_COMMENT_LENGTH = 1000
+export const MAX_REPORT_DETAILS = 500
+export const COMMENT_REPORT_REASONS = [
+    { value: 'spam', label: 'Spam hoặc quảng cáo' },
+    { value: 'harassment', label: 'Quấy rối hoặc bắt nạt' },
+    { value: 'hate', label: 'Ngôn từ thù ghét' },
+    { value: 'misinformation', label: 'Thông tin sai lệch' },
+    { value: 'other', label: 'Lý do khác' },
+]
 
 let memoryComments = []
 let memoryArticleLikes = {}
+let memoryCommentReports = []
 let memoryGuestId = null
 let memoryGuestCounters = {}
 
@@ -53,6 +63,26 @@ function writeArticleLikes(likes) {
     memoryArticleLikes = likes
     try {
         localStorage.setItem(ARTICLE_LIKES_KEY, JSON.stringify(likes))
+    } catch {
+        return
+    }
+}
+
+function readCommentReports() {
+    try {
+        const raw = localStorage.getItem(COMMENT_REPORTS_KEY)
+        if (!raw) return memoryCommentReports
+        const parsed = JSON.parse(raw)
+        return Array.isArray(parsed) ? parsed : memoryCommentReports
+    } catch {
+        return memoryCommentReports
+    }
+}
+
+function writeCommentReports(reports) {
+    memoryCommentReports = reports
+    try {
+        localStorage.setItem(COMMENT_REPORTS_KEY, JSON.stringify(reports))
     } catch {
         return
     }
@@ -114,7 +144,7 @@ function nextGuestNumber(articleSlug, comments) {
 // Người đang xem: thành viên (có session) hoặc khách (chỉ có mã thiết bị, nếu đã từng tương tác).
 function getViewer() {
     const user = getSession()
-    const guestId = readGuestId()
+    const guestId = user ? null : readGuestId()
     return {
         userId: user?.id ?? null,
         guestId,
@@ -156,6 +186,7 @@ const createId = () => `c_${Date.now().toString(36)}${Math.random().toString(36)
 function toView(comment, viewer) {
     const likes = Array.isArray(comment.likes) ? comment.likes : []
     const isGuest = Boolean(comment.guestId)
+    const viewerId = viewer.userId ?? viewer.guestId
     return {
         id: comment.id,
         articleSlug: comment.articleSlug,
@@ -171,6 +202,9 @@ function toView(comment, viewer) {
         likeCount: likes.length,
         likedByMe: viewer.likeKey != null && likes.includes(viewer.likeKey),
         isMine: ownsComment(comment, viewer),
+        reportedByMe: viewerId !== null && readCommentReports().some(
+            (report) => report.commentId === comment.id && report.reporterId === viewerId,
+        ),
     }
 }
 
@@ -260,6 +294,49 @@ export function deleteComment(commentId) {
             .map((c) => c.id)
         writeComments(comments.filter((c) => !deletedIds.includes(c.id)))
         return { deletedIds }
+    })
+}
+
+export function reportComment({ commentId, reason, details = '' }) {
+    return request(() => {
+        const comments = readComments()
+        const target = comments.find((comment) => comment.id === commentId)
+        if (!target) throw new ApiError('Bình luận không còn tồn tại', 404)
+
+        const user = getSession()
+        const guestId = user ? null : ensureGuestId()
+        const reporterId = user?.id ?? guestId
+        const viewer = { userId: user?.id ?? null, guestId }
+        if (ownsComment(target, viewer)) {
+            throw new ApiError('Bạn không thể báo cáo bình luận của mình', 403)
+        }
+
+        const validReason = COMMENT_REPORT_REASONS.some((option) => option.value === reason)
+        if (!validReason) throw new ApiError('Vui lòng chọn lý do báo cáo', 400)
+
+        const normalizedDetails = String(details ?? '').trim()
+        if (normalizedDetails.length > MAX_REPORT_DETAILS) {
+            throw new ApiError(`Mô tả tối đa ${MAX_REPORT_DETAILS} ký tự`, 400)
+        }
+
+        const reports = readCommentReports()
+        if (reports.some((report) => report.commentId === commentId && report.reporterId === reporterId)) {
+            throw new ApiError('Bạn đã báo cáo bình luận này', 409)
+        }
+
+        writeCommentReports([
+            ...reports,
+            {
+                id: `cr_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`,
+                commentId,
+                articleSlug: target.articleSlug,
+                reason,
+                details: normalizedDetails,
+                reporterId,
+                createdAt: new Date().toISOString(),
+            },
+        ])
+        return { commentId, reportedByMe: true }
     })
 }
 

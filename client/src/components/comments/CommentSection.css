@@ -341,6 +341,79 @@
     font-size: 13px;
 }
 
+.comment__report {
+    display: grid;
+    gap: 8px;
+    max-width: 440px;
+    margin: 10px 0 0 14px;
+    padding: 14px;
+    border: 1px solid var(--yn-border);
+    border-radius: var(--yn-radius);
+    background: var(--yn-bg);
+}
+
+.comment__report label {
+    color: var(--yn-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.comment__report select,
+.comment__report textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--yn-border-strong);
+    border-radius: var(--yn-radius);
+    background: var(--yn-bg);
+    color: var(--yn-text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.comment__report textarea {
+    resize: vertical;
+}
+
+.comment__report select:focus-visible,
+.comment__report textarea:focus-visible {
+    outline: 2px solid var(--yn-primary);
+    outline-offset: 1px;
+}
+
+.comment__report-error {
+    margin: 0;
+    color: var(--yn-accent);
+    font-size: 13px;
+}
+
+.comment__report-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.comment__report-submit {
+    padding: 7px 12px;
+    border: 1px solid var(--yn-primary);
+    border-radius: var(--yn-radius);
+    background: var(--yn-primary);
+    color: var(--yn-on-primary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.comment__report-submit:hover:not(:disabled) {
+    background: var(--yn-primary-dark);
+}
+
+.comment__report-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .comment__toggle-replies {
     display: block;
     margin: 8px 0 0 14px;

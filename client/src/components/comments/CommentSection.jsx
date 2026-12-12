@@ -42,7 +42,7 @@ function buildThreads(comments, sort) {
 export default function CommentSection({ articleSlug }) {
     const { user } = useAuth()
     const location = useLocation()
-    const { status, comments, reload, addComment, toggleLike, removeComment } = useComments(articleSlug)
+    const { status, comments, reload, addComment, toggleLike, removeComment, reportComment } = useComments(articleSlug)
 
     const [sort, setSort] = useState('newest')
     const [visibleRoots, setVisibleRoots] = useState(ROOTS_PER_PAGE)
@@ -86,6 +86,11 @@ export default function CommentSection({ articleSlug }) {
         } catch (error) {
             showError(error, 'Không thể xóa bình luận. Vui lòng thử lại.')
         }
+    }
+
+    const handleReport = async (commentId, report) => {
+        setNotice(null)
+        await reportComment(commentId, report)
     }
 
     // Lỗi của hai hàm gửi bên dưới được ném tiếp để biểu mẫu hiển thị ngay tại chỗ.
@@ -172,6 +177,7 @@ export default function CommentSection({ articleSlug }) {
                             onCancelReply={() => setReplyTargetId(null)}
                             onLike={handleLike}
                             onDelete={handleDelete}
+                            onReport={handleReport}
                         />
                     ))}
                 </ul>
