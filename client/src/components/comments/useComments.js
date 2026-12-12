@@ -79,6 +79,17 @@ export default function useComments(articleSlug) {
         }))
     }, [])
 
+    const reportComment = useCallback(async (commentId, report) => {
+        const result = await api.reportComment({ commentId, ...report })
+        setState((current) => ({
+            ...current,
+            comments: current.comments.map((comment) =>
+                comment.id === commentId ? { ...comment, reportedByMe: result.reportedByMe } : comment,
+            ),
+        }))
+        return result
+    }, [])
+
     return {
         status: state.status,
         comments: state.comments,
@@ -87,5 +98,6 @@ export default function useComments(articleSlug) {
         addComment,
         toggleLike,
         removeComment,
+        reportComment,
     }
 }

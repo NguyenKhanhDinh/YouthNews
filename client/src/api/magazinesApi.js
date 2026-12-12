@@ -2,7 +2,7 @@ import { magazines } from '../data/magazines'
 import { categories } from '../data/categories'
 import { normalizeText } from '../utils/text'
 import { ApiError, request } from './client'
-import { byDateDesc, formatDate, getCategoryName } from './helpers'
+import { byDateDesc, formatDate, getCategoryName, isWithinSearchPeriod } from './helpers'
 
 const wordCount = (m) =>
     m.sections.reduce((n, s) => n + s.paragraphs.join(' ').split(/\s+/).length, 0)
@@ -54,11 +54,16 @@ export function getMagazines({ q = '', category, limit } = {}) {
     })
 }
 
-export function searchMagazines({ q = '', limit = 4 } = {}) {
+export function searchMagazines({ q = '', category, period, limit = 4 } = {}) {
     return request(() => {
         const keyword = normalizeText(q.trim())
         if (!keyword) return { items: [], total: 0 }
-        const found = byDateDesc(magazines.filter((m) => matches(m, keyword)))
+        const now = new Date()
+        const found = byDateDesc(magazines.filter((m) =>
+            (!category || m.categorySlug === category)
+            && isWithinSearchPeriod(m.publishedAt, period, now)
+            && matches(m, keyword),
+        ))
         return { items: found.slice(0, limit).map(withMeta), total: found.length }
     })
 }

@@ -8,6 +8,9 @@ import './CommentSection.css'
 
 const ROOTS_PER_PAGE = 5
 
+// Người xem chưa đăng nhập: dùng cho avatar của ô nhập; tên hiển thị thật ("Độc giả N") do API cấp.
+const GUEST_VIEWER = { name: 'Độc giả' }
+
 const byOldest = (a, b) => new Date(a.createdAt) - new Date(b.createdAt)
 const byNewest = (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
 const byPopular = (a, b) => b.likeCount - a.likeCount || byNewest(a, b)
@@ -39,7 +42,7 @@ function buildThreads(comments, sort) {
 export default function CommentSection({ articleSlug }) {
     const { user } = useAuth()
     const location = useLocation()
-    const { status, comments, reload, addComment, toggleLike, removeComment } = useComments(articleSlug)
+    const { status, comments, reload, addComment, toggleLike, removeComment, reportComment } = useComments(articleSlug)
 
     const [sort, setSort] = useState('newest')
     const [visibleRoots, setVisibleRoots] = useState(ROOTS_PER_PAGE)
@@ -57,13 +60,12 @@ export default function CommentSection({ articleSlug }) {
     const { roots, repliesByRoot } = useMemo(() => buildThreads(comments, sort), [comments, sort])
     const shownRoots = roots.slice(0, visibleRoots)
     const loginState = { from: location.pathname }
+    const viewer = user ?? GUEST_VIEWER
 
-    const showLoginNotice = () => setNotice({ type: 'login' })
     const showError = (error, fallback) =>
         setNotice({ type: 'error', message: error?.message || fallback })
 
     const handleLike = async (commentId) => {
-        if (!user) return showLoginNotice()
         setNotice(null)
         try {
             await toggleLike(commentId)
@@ -73,7 +75,6 @@ export default function CommentSection({ articleSlug }) {
     }
 
     const handleReplyClick = (commentId) => {
-        if (!user) return showLoginNotice()
         setNotice(null)
         setReplyTargetId((current) => (current === commentId ? null : commentId))
     }
@@ -85,6 +86,11 @@ export default function CommentSection({ articleSlug }) {
         } catch (error) {
             showError(error, 'Không thể xóa bình luận. Vui lòng thử lại.')
         }
+    }
+
+    const handleReport = async (commentId, report) => {
+        setNotice(null)
+        await reportComment(commentId, report)
     }
 
     // Lỗi của hai hàm gửi bên dưới được ném tiếp để biểu mẫu hiển thị ngay tại chỗ.
@@ -128,20 +134,15 @@ export default function CommentSection({ articleSlug }) {
                 )}
             </div>
 
-            {user ? (
-                <CommentForm user={user} onSubmit={handleSubmitComment} />
-            ) : (
+            {!user && (
                 <p className="comments__login-box">
-                    <Link to="/dang-nhap" state={loginState}>Đăng nhập</Link> để bình luận, thích và phản hồi.
-                    Chưa có tài khoản? <Link to="/dang-ky" state={loginState}>Đăng ký</Link>
+                    Bạn có thể bình luận mà không cần đăng nhập, tên sẽ hiển thị là “Độc giả 1”, “Độc giả 2”…
+                    và bình luận chỉ được lưu trên trình duyệt này.{' '}
+                    <Link to="/dang-nhap" state={loginState}>Đăng nhập</Link> hoặc{' '}
+                    <Link to="/dang-ky" state={loginState}>đăng ký</Link> để bình luận bằng tên của bạn.
                 </p>
             )}
-
-            {notice?.type === 'login' && !user && (
-                <p className="comments__notice" role="status">
-                    Bạn cần <Link to="/dang-nhap" state={loginState}>đăng nhập</Link> để thích hoặc phản hồi bình luận.
-                </p>
-            )}
+            <CommentForm user={viewer} onSubmit={handleSubmitComment} />
             {notice?.type === 'error' && (
                 <p className="comments__notice comments__notice--error" role="alert">{notice.message}</p>
             )}
@@ -166,7 +167,7 @@ export default function CommentSection({ articleSlug }) {
                             key={comment.id}
                             comment={comment}
                             replies={repliesByRoot.get(comment.id) ?? []}
-                            user={user}
+                            user={viewer}
                             now={now}
                             expanded={expandedRoots.has(comment.id)}
                             replyTargetId={replyTargetId}
@@ -176,6 +177,7 @@ export default function CommentSection({ articleSlug }) {
                             onCancelReply={() => setReplyTargetId(null)}
                             onLike={handleLike}
                             onDelete={handleDelete}
+                            onReport={handleReport}
                         />
                     ))}
                 </ul>
