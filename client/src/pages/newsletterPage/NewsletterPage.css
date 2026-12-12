@@ -1,0 +1,56 @@
+.newsletter-page__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: 32px;
+    align-items: start;
+}
+
+.newsletter-page__card {
+    padding: 24px;
+    border: 1px solid var(--yn-border);
+    border-radius: 12px;
+    background: var(--yn-surface);
+}
+
+.newsletter-page__benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.newsletter-page__benefits li {
+    display: flex;
+    gap: 14px;
+}
+
+.newsletter-page__benefits svg {
+    flex-shrink: 0;
+    width: 20px;
+    margin-top: 3px;
+    color: var(--yn-primary);
+}
+
+.newsletter-page__benefits h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: var(--yn-text);
+}
+
+.newsletter-page__benefits p {
+    margin: 0;
+    color: var(--yn-muted);
+    line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+    .newsletter-page__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter-page__card {
+        padding: 18px;
+    }
+}
