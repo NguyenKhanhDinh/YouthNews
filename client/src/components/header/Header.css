@@ -1,6 +1,12 @@
 :root {
   --yn-primary: #0b5cad;
   --yn-primary-dark: #08457f;
+  --yn-logo: #0e9ae6;
+  --header-full-h: 206px;
+}
+:root {
+  --yn-primary: #0b5cad;
+  --yn-primary-dark: #08457f;
   --yn-on-primary: #ffffff;
   --yn-accent: #e4002b;
   --yn-bg: #ffffff;
@@ -33,8 +39,10 @@
   background: var(--yn-bg);
   color: var(--yn-text);
   font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
@@ -284,7 +292,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--yn-text);
-  transition: color 0.2s, background 0.2s;
+  transition: color 0.2s, background 0.2s, height 0.25s ease;
 }
 
 .header__nav li a:hover {
@@ -607,5 +615,118 @@
 
   .header__mega-inner a {
     padding: 12px 4px;
+  }
+}
+
+
+.header-spacer {
+  flex: 0 0 auto;
+  height: var(--header-full-h, 206px);
+}
+
+.header__topbar,
+.header__ticker {
+  overflow: hidden;
+  transition: border-bottom-width 0.25s ease;
+}
+
+.header__topbar-inner,
+.header__main-inner,
+.header__ticker-inner {
+  transition: height 0.25s ease;
+}
+
+.header .logo {
+  transition: font-size 0.25s ease;
+}
+
+.header .logo__mark {
+  transition: height 0.25s ease;
+}
+
+.header .logo__text {
+  transition: gap 0.25s ease;
+}
+
+.header .logo__tagline {
+  max-height: 12px;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+
+.header--compact .header__topbar,
+.header--compact .header__ticker {
+  border-bottom-width: 0;
+}
+
+.header--compact .header__topbar-inner,
+.header--compact .header__ticker-inner {
+  height: 0;
+}
+
+.header--compact .header__main-inner {
+  height: 56px;
+}
+
+.header--compact .logo {
+  font-size: 30px;
+}
+
+.header--compact .logo__mark {
+  height: 30px;
+}
+
+.header--compact .logo__text {
+  gap: 0;
+}
+
+.header--compact .logo__tagline {
+  max-height: 0;
+  opacity: 0;
+}
+
+/* Thanh chuyên mục thấp hơn một chút */
+.header--compact .header__nav li a {
+  height: 40px;
+}
+
+.header--compact .header__lang {
+  display: none;
+}
+
+.header--compact .header__user-name,
+.header--compact .header__saved span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .header--compact .header__main-inner {
+    height: 48px;
+  }
+
+  .header--compact .logo {
+    font-size: 24px;
+  }
+
+  .header--compact .logo__mark {
+    height: 26px;
+  }
+}
+
+ .header--measuring,
+.header--measuring * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header * {
+    transition: none !important;
   }
 }

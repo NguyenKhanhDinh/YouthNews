@@ -1,4 +1,4 @@
-import { useEffect , useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons'
@@ -102,12 +102,33 @@ function useTheme() {
     return { theme, toggleTheme }
 }
 
+// Cuộn quá COMPACT_AT (px) thì thu gọn header; chỉ trả về đầy đủ khi cuộn ngược về dưới EXPAND_AT.
+// Hai mốc khác nhau (độ trễ) để header không nhấp nháy khi người dùng dừng ngay ở ranh giới.
+const COMPACT_AT = 100
+const EXPAND_AT = 30
+
+// Chiều cao header lúc ĐẦY ĐỦ. Nếu header đang thu gọn thì tạm gỡ class để đo rồi trả lại ngay
+// trong cùng một khung hình (class header--measuring tắt hiệu ứng nên mắt không thấy gì).
+function measureFullHeight(el) {
+    if (!el.classList.contains('header--compact')) return el.getBoundingClientRect().height
+    el.classList.add('header--measuring')
+    el.classList.remove('header--compact')
+    const height = el.getBoundingClientRect().height
+    el.classList.add('header--compact')
+    el.getBoundingClientRect() // ép tính lại style khi hiệu ứng còn tắt, tránh chạy hiệu ứng thừa
+    el.classList.remove('header--measuring')
+    return height
+}
+
 export default function Header() {
     const navigate = useNavigate()
     const { theme, toggleTheme } = useTheme()
+    const headerRef = useRef(null)
     const [menuOpen, setMenuOpen] = useState(false)
     const [keyword, setKeyword] = useState('')
     const [hoverSlug, setHoverSlug] = useState(null)
+    // Khởi tạo theo vị trí cuộn hiện tại để tải lại trang giữa bài không bị nháy từ đầy đủ sang thu gọn.
+    const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.scrollY > COMPACT_AT)
     const megaData = useMemo(() => buildMegaData(), [])
     const trending = useMemo(
         () => [...allArticles].sort((a, b) => b.views - a.views).slice(0, 3),
@@ -122,6 +143,43 @@ export default function Header() {
         month: '2-digit',
         year: 'numeric',
     })
+
+    // Theo dõi vị trí cuộn. Dùng requestAnimationFrame để mỗi khung hình chỉ xử lý một lần.
+    useEffect(() => {
+        let frame = 0
+        const update = () => {
+            frame = 0
+            const y = window.scrollY
+            setCompact((current) => (current ? y > EXPAND_AT : y > COMPACT_AT))
+        }
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(update)
+        }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => {
+            window.removeEventListener('scroll', onScroll)
+            cancelAnimationFrame(frame)
+        }
+    }, [])
+
+    // Header là position: fixed nên không chiếm chỗ trong trang; .header-spacer giữ chỗ bằng đúng
+    // chiều cao đầy đủ (biến --header-full-h). Nhờ vậy header co lại hay giãn ra, nội dung vẫn đứng yên.
+    useLayoutEffect(() => {
+        const el = headerRef.current
+        if (!el) return undefined
+        const root = document.documentElement
+        const measure = () => {
+            // Menu lớn đang mở thì thanh chuyên mục bị ẩn, chiều cao lúc đó không phải chiều cao đầy đủ.
+            if (el.querySelector('.header__mega')) return
+            root.style.setProperty('--header-full-h', `${measureFullHeight(el)}px`)
+        }
+        measure()
+        window.addEventListener('resize', measure)
+        return () => {
+            window.removeEventListener('resize', measure)
+            root.style.removeProperty('--header-full-h')
+        }
+    }, [])
 
     useEffect(() => {
         const onKey = (e) => {
@@ -199,143 +257,146 @@ export default function Header() {
         )
 
     return (
-        <header className="header">
-            <div className="header__topbar">
-                <div className="header__container header__topbar-inner">
-                    <span className="header__date">{today}</span>
-                    <ul className="header__quick">
-                        <li><Link to="/">Mới nhất</Link></li>
-                        <li><Link to="/#doc-nhieu">Đọc nhiều</Link></li>
-                        <li><Link to="/video">Video</Link></li>
-                        <li><Link to="/lien-he">Liên hệ</Link></li>
-                    </ul>
+        <>
+            <div className="header-spacer" aria-hidden="true" />
+            <header className={`header${compact ? ' header--compact' : ''}`} ref={headerRef}>
+                {/* inert: phần đã thu gọn không được nhận phím Tab hay click */}
+                <div className="header__topbar" inert={compact}>
+                    <div className="header__container header__topbar-inner">
+                        <span className="header__date">{today}</span>
+                        <ul className="header__quick">
+                            <li><Link to="/">Mới nhất</Link></li>
+                            <li><Link to="/#doc-nhieu">Đọc nhiều</Link></li>
+                            <li><Link to="/video">Video</Link></li>
+                            <li><Link to="/lien-he">Liên hệ</Link></li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
 
-            <div className="header__main">
-                <div className="header__container header__main-inner">
-                    <button
-                        className="header__burger"
-                        aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
-                        aria-expanded={menuOpen}
-                        aria-controls="mega-menu"
-                        onClick={() => setMenuOpen((v) => !v)}
-                    >
-                        <span /><span /><span />
-                    </button>
-
-                    <Link to="/" className="header__logo" aria-label="YouthNews - Trang chủ" onClick={closeMenu}>
-                        <Logo />
-                    </Link>
-                    <form className="header__search" onSubmit={handleSearch} role="search">
-                        <input
-                            type="search"
-                            value={keyword}
-                            onChange={(e) => setKeyword(e.target.value)}
-                            placeholder="Tìm kiếm tin tức..."
-                            aria-label="Tìm kiếm"
-                        />
-                        <button type="submit" aria-label="Tìm">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                                <circle cx="11" cy="11" r="7" />
-                                <path d="M20 20l-3.5-3.5" />
-                            </svg>
+                <div className="header__main">
+                    <div className="header__container header__main-inner">
+                        <button
+                            className="header__burger"
+                            aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
+                            aria-expanded={menuOpen}
+                            aria-controls="mega-menu"
+                            onClick={() => setMenuOpen((v) => !v)}
+                        >
+                            <span /><span /><span />
                         </button>
-                    </form>
 
-                    <Link to="/dang-nhap" className="header__login">Đăng nhập</Link>
-                    <Link
-                        to="/tin-da-luu"
-                        className="header__saved"
-                        aria-label="Tin đã lưu"
-                        title="Tin đã lưu"
-                    >
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4z" />
-                        </svg>
-                        <span>Tin đã lưu</span>
-                    </Link>
-
-                    <button
-                        className="header__theme"
-                        onClick={toggleTheme}
-                        aria-label={theme === 'light' ? 'Bật chế độ tối' : 'Bật chế độ sáng'}
-                        title={theme === 'light' ? 'Chế độ tối' : 'Chế độ sáng'}
-                    >
-                        <FontAwesomeIcon icon={theme === 'light' ? faMoon : faSun} />
-                    </button>
-                </div>
-            </div>
-
-            <div className="header__navwrap" onMouseLeave={() => setHoverSlug(null)}>
-                <nav className="header__nav" aria-label="Chuyên mục">
-                    <ul className="header__container">
-                        <li>
-                            <NavLink to="/" end className={({ isActive }) => `header__home ${isActive ? 'is-active' : ''}`} aria-label="Trang chủ" onClick={closeMenu}>
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                    <path d="M12 3l9 8h-2.5v9h-5v-6h-3v6h-5v-9H3z" />
+                        <Link to="/" className="header__logo" aria-label="YouthNews - Trang chủ" onClick={closeMenu}>
+                            <Logo />
+                        </Link>
+                        <form className="header__search" onSubmit={handleSearch} role="search">
+                            <input
+                                type="search"
+                                value={keyword}
+                                onChange={(e) => setKeyword(e.target.value)}
+                                placeholder="Tìm kiếm tin tức..."
+                                aria-label="Tìm kiếm"
+                            />
+                            <button type="submit" aria-label="Tìm">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="M20 20l-3.5-3.5" />
                                 </svg>
-                            </NavLink>
-                        </li>
-                        {NAV_ENTRIES.slice(0, NAV_VISIBLE).map((e) => (
-                            <li
-                                key={e.slug}
-                                className={hoverSlug === e.slug ? 'is-hover' : ''}
-                                onMouseEnter={() => setHoverSlug(e.slug)}
-                                onFocus={() => setHoverSlug(e.slug)}
-                            >
-                                <NavLink to={e.to} className={activeClass} onClick={closeMenu}>
-                                    {e.name}
+                            </button>
+                        </form>
+
+                        <Link to="/dang-nhap" className="header__login">Đăng nhập</Link>
+                        <Link
+                            to="/tin-da-luu"
+                            className="header__saved"
+                            aria-label="Tin đã lưu"
+                            title="Tin đã lưu"
+                        >
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4z" />
+                            </svg>
+                            <span>Tin đã lưu</span>
+                        </Link>
+
+                        <button
+                            className="header__theme"
+                            onClick={toggleTheme}
+                            aria-label={theme === 'light' ? 'Bật chế độ tối' : 'Bật chế độ sáng'}
+                            title={theme === 'light' ? 'Chế độ tối' : 'Chế độ sáng'}
+                        >
+                            <FontAwesomeIcon icon={theme === 'light' ? faMoon : faSun} />
+                        </button>
+                    </div>
+                </div>
+
+                <div className="header__navwrap" onMouseLeave={() => setHoverSlug(null)}>
+                    <nav className="header__nav" aria-label="Chuyên mục">
+                        <ul className="header__container">
+                            <li>
+                                <NavLink to="/" end className={({ isActive }) => `header__home ${isActive ? 'is-active' : ''}`} aria-label="Trang chủ" onClick={closeMenu}>
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                        <path d="M12 3l9 8h-2.5v9h-5v-6h-3v6h-5v-9H3z" />
+                                    </svg>
                                 </NavLink>
                             </li>
-                        ))}
-                        {NAV_ENTRIES.length > NAV_VISIBLE && (
-                            <li className="header__nav-extra">
-                                <button
-                                    className="header__menu-btn"
-                                    onClick={() => setMenuOpen((v) => !v)}
-                                    aria-expanded={menuOpen}
-                                    aria-controls="mega-menu"
-                                >
-                                    {menuOpen ? 'Đóng' : 'Menu'}
-                                </button>
-                            </li>
-                        )}
-                    </ul>
-                </nav>
-                {!menuOpen && renderHover()}
-                {menuOpen && (
-                    <div className="header__mega" id="mega-menu">
-                        <div className="header__container header__mega-inner">
-                            {NAV_ENTRIES.map((e) => (
-                                <Link
+                            {NAV_ENTRIES.slice(0, NAV_VISIBLE).map((e) => (
+                                <li
                                     key={e.slug}
-                                    to={e.to}
                                     className={hoverSlug === e.slug ? 'is-hover' : ''}
                                     onMouseEnter={() => setHoverSlug(e.slug)}
                                     onFocus={() => setHoverSlug(e.slug)}
-                                    onClick={closeMenu}
                                 >
-                                    {e.name}
-                                </Link>
+                                    <NavLink to={e.to} className={activeClass} onClick={closeMenu}>
+                                        {e.name}
+                                    </NavLink>
+                                </li>
+                            ))}
+                            {NAV_ENTRIES.length > NAV_VISIBLE && (
+                                <li className="header__nav-extra">
+                                    <button
+                                        className="header__menu-btn"
+                                        onClick={() => setMenuOpen((v) => !v)}
+                                        aria-expanded={menuOpen}
+                                        aria-controls="mega-menu"
+                                    >
+                                        {menuOpen ? 'Đóng' : 'Menu'}
+                                    </button>
+                                </li>
+                            )}
+                        </ul>
+                    </nav>
+                    {!menuOpen && renderHover()}
+                    {menuOpen && (
+                        <div className="header__mega" id="mega-menu">
+                            <div className="header__container header__mega-inner">
+                                {NAV_ENTRIES.map((e) => (
+                                    <Link
+                                        key={e.slug}
+                                        to={e.to}
+                                        className={hoverSlug === e.slug ? 'is-hover' : ''}
+                                        onMouseEnter={() => setHoverSlug(e.slug)}
+                                        onFocus={() => setHoverSlug(e.slug)}
+                                        onClick={closeMenu}
+                                    >
+                                        {e.name}
+                                    </Link>
+                                ))}
+                            </div>
+                            {renderHover(true)}
+                        </div>
+                    )}
+                </div>
+
+                <div className="header__ticker" inert={compact}>
+                    <div className="header__container header__ticker-inner">
+                        <span className="header__ticker-label">Tin nóng</span>
+                        <div className="header__ticker-list">
+                            {trending.map((a) => (
+                                <Link key={a.slug} to={`/bai-viet/${a.slug}`}>{a.title}</Link>
                             ))}
                         </div>
-                        {renderHover(true)}
-                    </div>
-                )}
-            </div>
-
-
-            <div className="header__ticker">
-                <div className="header__container header__ticker-inner">
-                    <span className="header__ticker-label">Tin nóng</span>
-                    <div className="header__ticker-list">
-                        {trending.map((a) => (
-                            <Link key={a.slug} to={`/bai-viet/${a.slug}`}>{a.title}</Link>
-                        ))}
                     </div>
                 </div>
-            </div>
-        </header>
+            </header>
+        </>
     )
 }
