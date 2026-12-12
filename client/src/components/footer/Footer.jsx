@@ -28,6 +28,7 @@ const socials = [
 
 const aboutLinks = [
     { to: '/gioi-thieu', label: 'Giới thiệu' },
+    { to: '/tac-gia', label: 'Tác giả' },
     { to: '/lien-he', label: 'Liên hệ' },
     { to: '/ban-tin', label: 'Đăng ký bản tin' },
     { to: '/quang-cao', label: 'Quảng cáo' },
