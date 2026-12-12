@@ -50,4 +50,8 @@ export default {
     'Trang bạn truy cập không tồn tại hoặc đã được di chuyển.': 'The page does not exist or has been moved.',
     'Trang tin điện tử dành cho giới trẻ: cập nhật nhanh, thông tin chính xác về giáo dục, công nghệ, đời sống và nhiều lĩnh vực khác.': 'A news site for young people: fast, accurate coverage of education, technology, lifestyle and more.',
     'Dự án học tập, thông tin chỉ mang tính minh họa.': 'Study project, content is for illustration only.',
+    'Tìm kiếm gần đây': 'Recent searches',
+    'Xóa': 'Clear',
+    'Không có gợi ý phù hợp': 'No matching suggestions',
+    'Xem tất cả kết quả cho': 'See all results for',
 }

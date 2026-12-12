@@ -136,6 +136,23 @@ export function searchArticles({ q = '', category, period, sort = 'latest', page
     })
 }
 
+export function getSearchSuggestions({ q = '', limit = 5 } = {}) {
+    return request(() => {
+        const keyword = normalizeText(q.trim())
+        if (!keyword) return []
+        const startsWith = []
+        const contains = []
+        for (const a of byDateDesc(allArticles)) {
+            const title = normalizeText(a.title)
+            if (title.startsWith(keyword)) startsWith.push(a)
+            else if (title.includes(keyword) || a.tags.some((tag) => normalizeText(tag).includes(keyword))) contains.push(a)
+        }
+        return [...startsWith, ...contains]
+            .slice(0, limit)
+            .map(({ slug, title, category }) => ({ slug, title, category }))
+    }, { minDelay: 60, maxDelay: 180 })
+}
+
 export function getHome() {
     return request(() => {
         const sorted = byDateDesc(allArticles)
