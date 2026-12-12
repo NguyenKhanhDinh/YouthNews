@@ -3,7 +3,7 @@ import { categories } from '../data/categories'
 import { normalizeText } from '../utils/text'
 import { ApiError, request } from './client'
 import { recordView } from '../utils/views'
-import { byDateDesc } from './helpers'
+import { byDateDesc, isWithinSearchPeriod } from './helpers'
 
 const byViewsDesc = (list) => byDateDesc(list).sort((a, b) => b.views - a.views)
 
@@ -95,12 +95,15 @@ export function getMostRead(limit = 5) {
     return request(() => byViewsDesc(allArticles).slice(0, limit))
 }
 
-export function searchArticles({ q = '', sort = 'latest', page = 1, limit = 10 } = {}) {
+export function searchArticles({ q = '', category, period, sort = 'latest', page = 1, limit = 10 } = {}) {
     return request(() => {
         const keyword = normalizeText(q.trim())
         if (!keyword) return paginate([], page, limit)
+        const now = new Date()
         const matched = allArticles.filter((a) =>
-            [a.title, a.summary, a.category, ...a.tags].some((v) => normalizeText(v).includes(keyword)),
+            (!category || a.categorySlug === category)
+            && isWithinSearchPeriod(a.publishedAt, period, now)
+            && [a.title, a.summary, a.category, ...a.tags].some((v) => normalizeText(v).includes(keyword)),
         )
         return paginate(sort === 'views' ? byViewsDesc(matched) : byDateDesc(matched), page, limit)
     })
