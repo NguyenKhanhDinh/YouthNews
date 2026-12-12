@@ -7,14 +7,10 @@ import { allArticles, slugify } from '../../data/seed'
 import { videos } from '../../data/videos'
 import { podcasts } from '../../data/podcasts'
 import { magazines } from '../../data/magazines'
-import { useAuth } from '../../auth/useAuth'
 import Logo from '../Logo'
-import { useAvatar } from '../../utils/avatar'
-import { useLanguage } from '../../i18n/context'
 import './Header.css'
 
 const MEGA_ARTICLES = 3
-const MEGA_SUBS = 4
 const EXTRA_ENTRIES = [
     { slug: 'video', name: 'Video', to: '/video' },
     { slug: 'podcast', name: 'Podcast', to: '/podcast' },
@@ -74,12 +70,8 @@ function buildMegaData() {
         })),
     }
 
-    const magazineCats = [...new Set(magazines.map((m) => m.categorySlug))]
     data.magazine = {
-        subs: magazineCats.map((slug) => ({
-            label: categories.find((c) => c.slug === slug)?.name ?? slug,
-            to: `/magazine?chuyen-muc=${slug}`,
-        })),
+        subs: [],
         latest: newest(magazines).slice(0, MEGA_ARTICLES).map((m) => ({
             to: `/magazine/${m.slug}`,
             title: m.title,
@@ -110,30 +102,25 @@ function useTheme() {
     return { theme, toggleTheme }
 }
 
-// Cuộn quá COMPACT_AT (px) thì thu gọn header; chỉ trả về đầy đủ khi cuộn ngược về dưới EXPAND_AT.
-// Hai mốc khác nhau (độ trễ) để header không nhấp nháy khi người dùng dừng ngay ở ranh giới.
+//
+//
 const COMPACT_AT = 100
 const EXPAND_AT = 30
 
-// Chiều cao header lúc ĐẦY ĐỦ. Nếu header đang thu gọn thì tạm gỡ class để đo rồi trả lại ngay
-// trong cùng một khung hình (class header--measuring tắt hiệu ứng nên mắt không thấy gì).
 function measureFullHeight(el) {
     if (!el.classList.contains('header--compact')) return el.getBoundingClientRect().height
     el.classList.add('header--measuring')
     el.classList.remove('header--compact')
     const height = el.getBoundingClientRect().height
     el.classList.add('header--compact')
-    el.getBoundingClientRect() // ép tính lại style khi hiệu ứng còn tắt, tránh chạy hiệu ứng thừa
+    el.getBoundingClientRect()
     el.classList.remove('header--measuring')
     return height
 }
 
 export default function Header() {
-    const { lang, t, toggleLang } = useLanguage()
     const navigate = useNavigate()
     const { theme, toggleTheme } = useTheme()
-    const { user, logout } = useAuth()
-    const avatar = useAvatar(user?.id)
     const headerRef = useRef(null)
     const [menuOpen, setMenuOpen] = useState(false)
     const [keyword, setKeyword] = useState('')
@@ -148,26 +135,12 @@ export default function Header() {
     const hoverEntry = NAV_ENTRIES.find((e) => e.slug === hoverSlug)
     const hoverData = hoverSlug ? megaData[hoverSlug] : null
 
-    const today = new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'vi-VN', {
+    const today = new Date().toLocaleDateString('vi-VN', {
         weekday: 'long',
         day: '2-digit',
         month: '2-digit',
         year: 'numeric',
     })
-
-    useEffect(() => {
-        const el = headerRef.current
-        if (!el) return undefined
-        const root = document.documentElement
-        const update = () => root.style.setProperty('--header-h', `${el.getBoundingClientRect().height}px`)
-        update()
-        const observer = new ResizeObserver(update)
-        observer.observe(el)
-        return () => {
-            observer.disconnect()
-            root.style.removeProperty('--header-h')
-        }
-    }, [])
 
     // Theo dõi vị trí cuộn. Dùng requestAnimationFrame để mỗi khung hình chỉ xử lý một lần.
     useEffect(() => {
@@ -187,14 +160,12 @@ export default function Header() {
         }
     }, [])
 
-    // Header là position: fixed nên không chiếm chỗ trong trang; .header-spacer giữ chỗ bằng đúng
-    // chiều cao đầy đủ (biến --header-full-h). Nhờ vậy header co lại hay giãn ra, nội dung vẫn đứng yên.
+
     useLayoutEffect(() => {
         const el = headerRef.current
         if (!el) return undefined
         const root = document.documentElement
         const measure = () => {
-            // Menu lớn đang mở thì thanh chuyên mục bị ẩn, chiều cao lúc đó không phải chiều cao đầy đủ.
             if (el.querySelector('.header__mega')) return
             root.style.setProperty('--header-full-h', `${measureFullHeight(el)}px`)
         }
@@ -217,15 +188,18 @@ export default function Header() {
         return () => window.removeEventListener('keydown', onKey)
     }, [])
 
+    useEffect(() => {
+        const mq = window.matchMedia('(min-width: 641px)')
+        const onChange = (e) => {
+            if (e.matches) setMenuOpen(false)
+        }
+        mq.addEventListener('change', onChange)
+        return () => mq.removeEventListener('change', onChange)
+    }, [])
+
     const closeMenu = () => {
         setMenuOpen(false)
         setHoverSlug(null)
-    }
-
-    const handleLogout = () => {
-        logout()
-        closeMenu()
-        navigate('/')
     }
 
     const handleSearch = (e) => {
@@ -243,19 +217,19 @@ export default function Header() {
             <div
                 className={`header__hover${inline ? ' header__hover--inline' : ''}`}
                 role="region"
-                aria-label={t(hoverEntry.name)}
+                aria-label={`Nội dung ${hoverEntry.name}`}
             >
                 <div className="header__container header__hover-inner">
                     <div className="header__hover-left">
                         <Link to={hoverEntry.to} className="header__hover-title" onClick={closeMenu}>
-                            {t(hoverEntry.name)}
+                            {hoverEntry.name}
                         </Link>
                         {hoverData.subs.length > 0 && (
                             <ul className="header__hover-subs">
                                 {hoverData.subs.map((sub) => (
                                     <li key={sub.to}>
                                         <Link to={sub.to} onClick={closeMenu}>
-                                            {t(sub.label)}
+                                            {sub.label}
                                         </Link>
                                     </li>
                                 ))}
@@ -287,10 +261,10 @@ export default function Header() {
                     <div className="header__container header__topbar-inner">
                         <span className="header__date">{today}</span>
                         <ul className="header__quick">
-                            <li><Link to="/">{t('Mới nhất')}</Link></li>
-                            <li><Link to="/#doc-nhieu">{t('Đọc nhiều')}</Link></li>
+                            <li><Link to="/">Mới nhất</Link></li>
+                            <li><Link to="/#doc-nhieu">Đọc nhiều</Link></li>
                             <li><Link to="/video">Video</Link></li>
-                            <li><Link to="/lien-he">{t('Liên hệ')}</Link></li>
+                            <li><Link to="/lien-he">Liên hệ</Link></li>
                         </ul>
                     </div>
                 </div>
@@ -299,7 +273,7 @@ export default function Header() {
                     <div className="header__container header__main-inner">
                         <button
                             className="header__burger"
-                            aria-label={t(menuOpen ? 'Đóng menu' : 'Mở menu')}
+                            aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
                             aria-expanded={menuOpen}
                             aria-controls="mega-menu"
                             onClick={() => setMenuOpen((v) => !v)}
@@ -307,7 +281,7 @@ export default function Header() {
                             <span /><span /><span />
                         </button>
 
-                        <Link to="/" className="header__logo" aria-label={t('YouthNews - Trang chủ')} onClick={closeMenu}>
+                        <Link to="/" className="header__logo" aria-label="YouthNews - Trang chủ" onClick={closeMenu}>
                             <Logo />
                         </Link>
                         <form className="header__search" onSubmit={handleSearch} role="search">
@@ -315,10 +289,10 @@ export default function Header() {
                                 type="search"
                                 value={keyword}
                                 onChange={(e) => setKeyword(e.target.value)}
-                                placeholder={t('Tìm kiếm tin tức...')}
-                                aria-label={t('Tìm kiếm')}
+                                placeholder="Tìm kiếm tin tức..."
+                                aria-label="Tìm kiếm"
                             />
-                            <button type="submit" aria-label={t('Tìm')}>
+                            <button type="submit" aria-label="Tìm">
                                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                                     <circle cx="11" cy="11" r="7" />
                                     <path d="M20 20l-3.5-3.5" />
@@ -326,45 +300,24 @@ export default function Header() {
                             </button>
                         </form>
 
-                        {user ? (
-                            <div className="header__account">
-                                <Link to="/tai-khoan" className="header__profile" title={t('Tài khoản của tôi')}>
-                                <span className="header__avatar" aria-hidden="true">
-                                    {avatar
-                                        ? <img src={avatar} alt="" width="32" height="32" style={{ borderRadius: '50%' }} />
-                                        : user.name.trim().charAt(0).toLocaleUpperCase('vi') || '?'}
-                                </span>
-                                    <span className="header__user-name" title={user.email}>{user.name}</span>
-                                </Link>
-                            </div>
-                        ) : (
-                            <Link to="/dang-nhap" className="header__login">{t('Đăng nhập')}</Link>
-                        )}
+                        <Link to="/dang-nhap" className="header__login">Đăng nhập</Link>
                         <Link
                             to="/tin-da-luu"
                             className="header__saved"
-                            aria-label={t('Tin đã lưu')}
-                            title={t('Tin đã lưu')}
+                            aria-label="Tin đã lưu"
+                            title="Tin đã lưu"
                         >
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4z" />
                             </svg>
-                            <span>{t('Tin đã lưu')}</span>
+                            <span>Tin đã lưu</span>
                         </Link>
 
                         <button
-                            type="button"
-                            className="header__theme header__lang"
-                            onClick={toggleLang}
-                            aria-label={lang === 'vi' ? 'Switch to English' : 'Chuyển sang tiếng Việt'}
-                        >
-                            {lang === 'vi' ? 'EN' : 'VI'}
-                        </button>
-                        <button
                             className="header__theme"
                             onClick={toggleTheme}
-                            aria-label={t(theme === 'light' ? 'Bật chế độ tối' : 'Bật chế độ sáng')}
-                            title={t(theme === 'light' ? 'Chế độ tối' : 'Chế độ sáng')}
+                            aria-label={theme === 'light' ? 'Bật chế độ tối' : 'Bật chế độ sáng'}
+                            title={theme === 'light' ? 'Chế độ tối' : 'Chế độ sáng'}
                         >
                             <FontAwesomeIcon icon={theme === 'light' ? faMoon : faSun} />
                         </button>
@@ -372,10 +325,10 @@ export default function Header() {
                 </div>
 
                 <div className="header__navwrap" onMouseLeave={() => setHoverSlug(null)}>
-                    <nav className={`header__nav${menuOpen ? ' header__nav--hidden' : ''}`} aria-label={t('Chuyên mục')}>
+                    <nav className="header__nav" aria-label="Chuyên mục">
                         <ul className="header__container">
                             <li>
-                                <NavLink to="/" end className={({ isActive }) => `header__home ${isActive ? 'is-active' : ''}`} aria-label={t('Trang chủ')} onClick={closeMenu}>
+                                <NavLink to="/" end className={({ isActive }) => `header__home ${isActive ? 'is-active' : ''}`} aria-label="Trang chủ" onClick={closeMenu}>
                                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                                         <path d="M12 3l9 8h-2.5v9h-5v-6h-3v6h-5v-9H3z" />
                                     </svg>
@@ -389,7 +342,7 @@ export default function Header() {
                                     onFocus={() => setHoverSlug(e.slug)}
                                 >
                                     <NavLink to={e.to} className={activeClass} onClick={closeMenu}>
-                                        {t(e.name)}
+                                        {e.name}
                                     </NavLink>
                                 </li>
                             ))}
@@ -401,7 +354,7 @@ export default function Header() {
                                         aria-expanded={menuOpen}
                                         aria-controls="mega-menu"
                                     >
-                                        {menuOpen ? t('Đóng') : 'Menu'}
+                                        {menuOpen ? 'Đóng' : 'Menu'}
                                     </button>
                                 </li>
                             )}
@@ -410,56 +363,28 @@ export default function Header() {
                     {!menuOpen && renderHover()}
                     {menuOpen && (
                         <div className="header__mega" id="mega-menu">
-                            <div className="header__container header__mega-top">
-                                <button type="button" className="header__mega-close" onClick={closeMenu}>
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                                        <path d="M5 5l14 14M19 5L5 19" />
-                                    </svg>
-                                    {t('Đóng menu')}
-                                </button>
-                            </div>
                             <div className="header__container header__mega-inner">
-                                {NAV_ENTRIES.map((e) => {
-                                    const subs = megaData[e.slug]?.subs ?? []
-                                    return (
-                                        <div key={e.slug} className="header__mega-col">
-                                            <Link to={e.to} className="header__mega-title" onClick={closeMenu}>
-                                                {t(e.name)}
-                                            </Link>
-                                            <ul>
-                                                {subs.slice(0, MEGA_SUBS).map((sub) => (
-                                                    <li key={sub.to}>
-                                                        <Link to={sub.to} onClick={closeMenu}>{t(sub.label)}</Link>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                            {subs.length > MEGA_SUBS && (
-                                                <Link to={e.to} className="header__mega-more" onClick={closeMenu}>
-                                                    {t('Xem thêm')}
-                                                </Link>
-                                            )}
-                                        </div>
-                                    )
-                                })}
+                                {NAV_ENTRIES.map((e) => (
+                                    <Link
+                                        key={e.slug}
+                                        to={e.to}
+                                        className={hoverSlug === e.slug ? 'is-hover' : ''}
+                                        onMouseEnter={() => setHoverSlug(e.slug)}
+                                        onFocus={() => setHoverSlug(e.slug)}
+                                        onClick={closeMenu}
+                                    >
+                                        {e.name}
+                                    </Link>
+                                ))}
                             </div>
-                            <div className="header__container header__mega-account">
-                                {user ? (
-                                    <>
-                                        <span>{t('Xin chào,')} <Link to="/tai-khoan" onClick={closeMenu}><strong>{user.name}</strong></Link></span>
-                                        <button type="button" onClick={handleLogout}>{t('Đăng xuất')}</button>
-                                    </>
-                                ) : (
-                                    <Link to="/dang-nhap" onClick={closeMenu}>{t('Đăng nhập / Đăng ký')}</Link>
-                                )}
-                            </div>
+                            {renderHover(true)}
                         </div>
                     )}
                 </div>
 
-
                 <div className="header__ticker" inert={compact}>
                     <div className="header__container header__ticker-inner">
-                        <span className="header__ticker-label">{t('Tin nóng')}</span>
+                        <span className="header__ticker-label">Tin nóng</span>
                         <div className="header__ticker-list">
                             {trending.map((a) => (
                                 <Link key={a.slug} to={`/bai-viet/${a.slug}`}>{a.title}</Link>
