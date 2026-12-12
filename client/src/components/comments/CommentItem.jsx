@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
+import { COMMENT_REPORT_REASONS, MAX_REPORT_DETAILS } from '../../api'
 import { formatRelativeTime } from '../../utils/time'
 import Avatar from './Avatar'
 import CommentForm from './CommentForm'
@@ -18,13 +19,22 @@ export default function CommentItem({
                                         onCancelReply,
                                         onLike,
                                         onDelete,
+                                        onReport,
                                     }) {
     const [confirmingDelete, setConfirmingDelete] = useState(false)
     const [deleting, setDeleting] = useState(false)
+    const [reportOpen, setReportOpen] = useState(false)
+    const [reportReason, setReportReason] = useState(COMMENT_REPORT_REASONS[0].value)
+    const [reportDetails, setReportDetails] = useState('')
+    const [reportError, setReportError] = useState('')
+    const [reporting, setReporting] = useState(false)
+    const [submittedReport, setSubmittedReport] = useState(false)
+    const reportId = useId()
 
     const replyCount = replies.length
     const isReplying = replyTargetId === comment.id
     const createdDate = new Date(comment.createdAt)
+    const hasReported = comment.reportedByMe || submittedReport
 
     const handleDelete = async () => {
         setDeleting(true)
@@ -33,6 +43,23 @@ export default function CommentItem({
         } finally {
             setDeleting(false)
             setConfirmingDelete(false)
+        }
+    }
+
+    const handleReport = async (event) => {
+        event.preventDefault()
+        if (reporting || hasReported) return
+        setReporting(true)
+        setReportError('')
+        try {
+            await onReport(comment.id, { reason: reportReason, details: reportDetails })
+            setSubmittedReport(true)
+            setReportOpen(false)
+            setReportDetails('')
+        } catch (error) {
+            setReportError(error.message || 'Không thể gửi báo cáo. Vui lòng thử lại.')
+        } finally {
+            setReporting(false)
         }
     }
 
@@ -92,7 +119,62 @@ export default function CommentItem({
                             Xóa
                         </button>
                     )}
+                    {!comment.isMine && (
+                        <button
+                            type="button"
+                            className="comment__action"
+                            aria-expanded={reportOpen}
+                            aria-controls={`${reportId}-form`}
+                            disabled={hasReported}
+                            onClick={() => {
+                                setReportOpen((open) => !open)
+                                setReportError('')
+                            }}
+                        >
+                            {hasReported ? 'Đã báo cáo' : 'Báo cáo'}
+                        </button>
+                    )}
                 </div>
+
+                {reportOpen && !hasReported && (
+                    <form className="comment__report" id={`${reportId}-form`} onSubmit={handleReport}>
+                        <label htmlFor={`${reportId}-reason`}>Lý do báo cáo</label>
+                        <select
+                            id={`${reportId}-reason`}
+                            value={reportReason}
+                            onChange={(event) => setReportReason(event.target.value)}
+                            disabled={reporting}
+                        >
+                            {COMMENT_REPORT_REASONS.map((reason) => (
+                                <option key={reason.value} value={reason.value}>{reason.label}</option>
+                            ))}
+                        </select>
+                        <label htmlFor={`${reportId}-details`}>Thông tin bổ sung (không bắt buộc)</label>
+                        <textarea
+                            id={`${reportId}-details`}
+                            value={reportDetails}
+                            maxLength={MAX_REPORT_DETAILS}
+                            rows={3}
+                            placeholder="Cho chúng tôi biết thêm..."
+                            onChange={(event) => setReportDetails(event.target.value)}
+                            disabled={reporting}
+                        />
+                        {reportError && <p className="comment__report-error" role="alert">{reportError}</p>}
+                        <div className="comment__report-actions">
+                            <button
+                                type="button"
+                                className="comment__action"
+                                onClick={() => setReportOpen(false)}
+                                disabled={reporting}
+                            >
+                                Hủy
+                            </button>
+                            <button type="submit" className="comment__report-submit" disabled={reporting}>
+                                {reporting ? 'Đang gửi…' : 'Gửi báo cáo'}
+                            </button>
+                        </div>
+                    </form>
+                )}
 
                 {confirmingDelete && (
                     <div className="comment__confirm" role="alertdialog" aria-label="Xác nhận xóa bình luận">
@@ -159,6 +241,7 @@ export default function CommentItem({
                                 onCancelReply={onCancelReply}
                                 onLike={onLike}
                                 onDelete={onDelete}
+                                onReport={onReport}
                             />
                         ))}
                     </ul>
