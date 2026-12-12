@@ -33,7 +33,9 @@
   background: var(--yn-bg);
   color: var(--yn-text);
   font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   top: 0;
   z-index: 100;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
@@ -763,4 +765,111 @@
 .header__lang {
   font-size: 12px;
   font-weight: 700;
+}
+
+.header-spacer {
+  height: var(--header-full-h, 204px);
+}
+
+.header__topbar,
+.header__ticker {
+  overflow: hidden;
+  transition: border-bottom-width 0.25s ease;
+}
+
+.header__topbar-inner,
+.header__main-inner,
+.header__ticker-inner {
+  transition: height 0.25s ease;
+}
+
+.header .logo,
+.header .logo__mark,
+.header .logo__text {
+  transition: font-size 0.25s ease, height 0.25s ease, gap 0.25s ease;
+}
+
+.header .logo__tagline {
+  max-height: 12px;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+.header--compact .header__topbar,
+.header--compact .header__ticker {
+  border-bottom-width: 0;
+}
+
+.header--compact .header__topbar-inner,
+.header--compact .header__ticker-inner {
+  height: 0;
+}
+
+.header--compact .header__main-inner {
+  height: 56px;
+}
+
+.header--compact .header__nav {
+  display: none;
+}
+
+.header--compact .header__main .header__burger {
+  display: flex;
+}
+
+.header--compact .logo {
+  font-size: 30px;
+}
+
+.header--compact .logo__mark {
+  height: 30px;
+}
+
+.header--compact .logo__text {
+  gap: 0;
+}
+
+.header--compact .logo__tagline {
+  max-height: 0;
+  opacity: 0;
+}
+
+.header--compact .header__lang {
+  display: none;
+}
+
+.header--compact .header__user-name,
+.header--compact .header__saved span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.header--measuring,
+.header--measuring * {
+  transition: none !important;
+}
+
+@media (max-width: 640px) {
+  .header--compact .header__main-inner {
+    height: 48px;
+  }
+
+  .header--compact .logo {
+    font-size: 24px;
+  }
+
+  .header--compact .logo__mark {
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header * {
+    transition: none !important;
+  }
 }

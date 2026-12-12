@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons'
@@ -110,6 +110,20 @@ function useTheme() {
     return { theme, toggleTheme }
 }
 
+const COMPACT_AT = 100
+const EXPAND_AT = 30
+
+function measureFullHeight(el) {
+    if (!el.classList.contains('header--compact')) return el.getBoundingClientRect().height
+    el.classList.add('header--measuring')
+    el.classList.remove('header--compact')
+    const height = el.getBoundingClientRect().height
+    el.classList.add('header--compact')
+    el.getBoundingClientRect()
+    el.classList.remove('header--measuring')
+    return height
+}
+
 export default function Header() {
     const { lang, t, toggleLang } = useLanguage()
     const navigate = useNavigate()
@@ -120,6 +134,7 @@ export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false)
     const [keyword, setKeyword] = useState('')
     const [hoverSlug, setHoverSlug] = useState(null)
+    const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.scrollY > COMPACT_AT)
     const megaData = useMemo(() => buildMegaData(), [])
     const trending = useMemo(
         () => [...allArticles].sort((a, b) => b.views - a.views).slice(0, 3),
@@ -134,6 +149,38 @@ export default function Header() {
         month: '2-digit',
         year: 'numeric',
     })
+
+    useEffect(() => {
+        let frame = 0
+        const update = () => {
+            frame = 0
+            const y = window.scrollY
+            setCompact((current) => (current ? y > EXPAND_AT : y > COMPACT_AT))
+        }
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(update)
+        }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => {
+            window.removeEventListener('scroll', onScroll)
+            cancelAnimationFrame(frame)
+        }
+    }, [])
+
+    useLayoutEffect(() => {
+        const el = headerRef.current
+        if (!el) return undefined
+        const root = document.documentElement
+        const measure = () => {
+            root.style.setProperty('--header-full-h', `${measureFullHeight(el)}px`)
+        }
+        measure()
+        window.addEventListener('resize', measure)
+        return () => {
+            window.removeEventListener('resize', measure)
+            root.style.removeProperty('--header-full-h')
+        }
+    }, [])
 
     useEffect(() => {
         const el = headerRef.current
@@ -222,8 +269,10 @@ export default function Header() {
         )
 
     return (
-        <header className="header" ref={headerRef}>
-            <div className="header__topbar">
+        <>
+        <div className="header-spacer" aria-hidden="true" />
+        <header className={`header${compact ? ' header--compact' : ''}`} ref={headerRef}>
+            <div className="header__topbar" inert={compact}>
                 <div className="header__container header__topbar-inner">
                     <span className="header__date">{today}</span>
                     <ul className="header__quick">
@@ -347,7 +396,7 @@ export default function Header() {
                         )}
                     </ul>
                 </nav>
-                {!menuOpen && renderHover()}
+                {!menuOpen && !compact && renderHover()}
                 {menuOpen && (
                     <div className="header__mega" id="mega-menu">
                         <div className="header__container header__mega-top">
@@ -397,7 +446,7 @@ export default function Header() {
             </div>
 
 
-            <div className="header__ticker">
+            <div className="header__ticker" inert={compact}>
                 <div className="header__container header__ticker-inner">
                     <span className="header__ticker-label">{t('Tin nóng')}</span>
                     <div className="header__ticker-list">
@@ -408,5 +457,6 @@ export default function Header() {
                 </div>
             </div>
         </header>
+        </>
     )
 }
