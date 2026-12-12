@@ -65,6 +65,33 @@ export function getArticles({ category, sub, tag, author, sort = 'latest', page 
     })
 }
 
+export function getAuthors() {
+    return request(() => {
+        const authors = new Map()
+        for (const article of byDateDesc(allArticles)) {
+            const slug = slugify(article.author)
+            const existing = authors.get(slug)
+            if (existing) {
+                existing.articleCount += 1
+                continue
+            }
+            authors.set(slug, {
+                slug,
+                name: article.author,
+                articleCount: 1,
+                latestArticle: {
+                    slug: article.slug,
+                    title: article.title,
+                    publishedAt: article.publishedAt,
+                },
+            })
+        }
+        return [...authors.values()].sort(
+            (a, b) => b.articleCount - a.articleCount || a.name.localeCompare(b.name, 'vi'),
+        )
+    })
+}
+
 export function getArticleBySlug(slug) {
     return request(() => {
         const article = allArticles.find((a) => a.slug === slug)
@@ -107,6 +134,23 @@ export function searchArticles({ q = '', category, period, sort = 'latest', page
         )
         return paginate(sort === 'views' ? byViewsDesc(matched) : byDateDesc(matched), page, limit)
     })
+}
+
+export function getSearchSuggestions({ q = '', limit = 5 } = {}) {
+    return request(() => {
+        const keyword = normalizeText(q.trim())
+        if (!keyword) return []
+        const startsWith = []
+        const contains = []
+        for (const a of byDateDesc(allArticles)) {
+            const title = normalizeText(a.title)
+            if (title.startsWith(keyword)) startsWith.push(a)
+            else if (title.includes(keyword) || a.tags.some((tag) => normalizeText(tag).includes(keyword))) contains.push(a)
+        }
+        return [...startsWith, ...contains]
+            .slice(0, limit)
+            .map(({ slug, title, category }) => ({ slug, title, category }))
+    }, { minDelay: 60, maxDelay: 180 })
 }
 
 export function getHome() {

@@ -14,8 +14,9 @@ export const API_CONFIG = {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-export async function request(handler) {
-    const { minDelay, maxDelay, failRate } = API_CONFIG
+export async function request(handler, delay = {}) {
+    const { failRate } = API_CONFIG
+    const { minDelay = API_CONFIG.minDelay, maxDelay = API_CONFIG.maxDelay } = delay
     await sleep(minDelay + Math.random() * (maxDelay - minDelay))
 
     if (Math.random() < failRate) {

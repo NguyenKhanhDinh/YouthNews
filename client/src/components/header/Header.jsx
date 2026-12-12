@@ -9,6 +9,7 @@ import { podcasts } from '../../data/podcasts'
 import { magazines } from '../../data/magazines'
 import { useAuth } from '../../auth/useAuth'
 import Logo from '../Logo'
+import SearchBox from './SearchBox'
 import { useAvatar } from '../../utils/avatar'
 import { useLanguage } from '../../i18n/context'
 import './Header.css'
@@ -132,7 +133,6 @@ export default function Header() {
     const avatar = useAvatar(user?.id)
     const headerRef = useRef(null)
     const [menuOpen, setMenuOpen] = useState(false)
-    const [keyword, setKeyword] = useState('')
     const [hoverSlug, setHoverSlug] = useState(null)
     const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.scrollY > COMPACT_AT)
     const megaData = useMemo(() => buildMegaData(), [])
@@ -218,14 +218,6 @@ export default function Header() {
         navigate('/')
     }
 
-    const handleSearch = (e) => {
-        e.preventDefault()
-        const q = keyword.trim()
-        if (!q) return
-        navigate(`/tim-kiem?q=${encodeURIComponent(q)}`)
-        closeMenu()
-    }
-
     const activeClass = ({ isActive }) => (isActive ? 'is-active' : '')
 
     const renderHover = (inline = false) =>
@@ -299,21 +291,7 @@ export default function Header() {
                     <Link to="/" className="header__logo" aria-label={t('YouthNews - Trang chủ')} onClick={closeMenu}>
                         <Logo />
                     </Link>
-                    <form className="header__search" onSubmit={handleSearch} role="search">
-                        <input
-                            type="search"
-                            value={keyword}
-                            onChange={(e) => setKeyword(e.target.value)}
-                            placeholder={t('Tìm kiếm tin tức...')}
-                            aria-label={t('Tìm kiếm')}
-                        />
-                        <button type="submit" aria-label={t('Tìm')}>
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                                <circle cx="11" cy="11" r="7" />
-                                <path d="M20 20l-3.5-3.5" />
-                            </svg>
-                        </button>
-                    </form>
+                    <SearchBox onNavigate={closeMenu} />
 
                     {user ? (
                         <div className="header__account">
