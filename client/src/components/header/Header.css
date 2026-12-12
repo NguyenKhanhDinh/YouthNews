@@ -669,6 +669,18 @@
   height: 56px;
 }
 
+.header--compact .header__nav {
+  display: none;
+}
+
+.header--compact .header__navwrap {
+  position: static;
+}
+
+.header--compact .header__burger {
+  display: flex;
+}
+
 .header--compact .logo {
   font-size: 30px;
 }
