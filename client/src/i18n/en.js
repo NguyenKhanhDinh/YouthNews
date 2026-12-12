@@ -84,4 +84,8 @@ export default {
     'Đã hủy đăng ký nhận bản tin.': 'You have been unsubscribed.',
     'Chưa hủy được, vui lòng thử lại.': 'Could not unsubscribe, please try again.',
     'Dự án học tập, thông tin chỉ mang tính minh họa.': 'Study project, content is for illustration only.',
+    'Tìm kiếm gần đây': 'Recent searches',
+    'Xóa': 'Clear',
+    'Không có gợi ý phù hợp': 'No matching suggestions',
+    'Xem tất cả kết quả cho': 'See all results for',
 }
