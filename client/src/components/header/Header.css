@@ -1,12 +1,6 @@
 :root {
   --yn-primary: #0b5cad;
   --yn-primary-dark: #08457f;
-  --yn-logo: #0e9ae6;
-  --header-full-h: 206px;
-}
-:root {
-  --yn-primary: #0b5cad;
-  --yn-primary-dark: #08457f;
   --yn-on-primary: #ffffff;
   --yn-accent: #e4002b;
   --yn-bg: #ffffff;
@@ -200,6 +194,81 @@
   color: var(--yn-on-primary);
 }
 
+.header__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.header__profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.header__profile:hover .header__user-name {
+  color: var(--yn-primary);
+}
+
+.header__profile:focus-visible {
+  outline: 2px solid var(--yn-primary);
+  outline-offset: 2px;
+}
+
+.header__avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--yn-primary);
+  color: var(--yn-on-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.header__user-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yn-text);
+}
+
+.header__logout {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yn-primary);
+  background: transparent;
+  border: 1px solid var(--yn-primary);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.header__logout:hover {
+  background: var(--yn-primary);
+  color: var(--yn-on-primary);
+}
+
+.header__logout:focus-visible {
+  outline: 2px solid var(--yn-primary);
+  outline-offset: 2px;
+}
+
+.header__mega-account {
+  display: none;
+}
+
 .header__saved {
   display: inline-flex;
   align-items: center;
@@ -242,7 +311,7 @@
 }
 
 .header__burger {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 5px;
   background: none;
@@ -266,6 +335,10 @@
   border-top: 1px solid var(--yn-border);
   border-bottom: 3px solid var(--yn-primary);
   background: var(--yn-bg);
+}
+
+.header__nav--hidden {
+  display: none;
 }
 
 .header__nav ul.header__container {
@@ -436,27 +509,75 @@
   right: 0;
   top: 100%;
   z-index: 10;
+  max-height: calc(100vh - var(--header-h, 160px));
+  overflow-y: auto;
   background: var(--yn-bg);
   border-bottom: 1px solid var(--yn-border);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
 }
 
+.header__mega-top {
+  padding-top: 20px;
+  padding-bottom: 8px;
+}
+
+.header__mega-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--yn-text);
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.header__mega-close:hover {
+  color: var(--yn-primary);
+}
+
 .header__mega-inner {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 4px 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
   padding-top: 16px;
-  padding-bottom: 16px;
+  padding-bottom: 32px;
 }
 
-.header__mega-inner a {
-  padding: 8px 4px;
-  font-weight: 500;
-  border-bottom: 1px solid var(--yn-border);
+.header__mega-col {
+  min-width: 0;
 }
 
-.header__mega-inner a:hover,
-.header__mega-inner a.is-hover {
+.header__mega-inner a.header__mega-title {
+  display: inline-block;
+  padding: 0 0 4px;
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--yn-primary);
+}
+
+.header__mega-col li a {
+  display: block;
+  padding: 7px 0;
+  font-size: 14px;
+  color: var(--yn-muted);
+}
+
+.header__mega-inner a.header__mega-more {
+  display: inline-block;
+  padding: 4px 0 0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-transform: lowercase;
+  color: var(--yn-muted);
+}
+
+.header__mega-col li a:hover,
+.header__mega-inner a.header__mega-more:hover,
+.header__mega-inner a.header__mega-title:hover {
   color: var(--yn-primary);
 }
 
@@ -539,6 +660,9 @@
 }
 
 @media (max-width: 900px) {
+  .header__mega-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .header__search {
     width: 220px;
   }
@@ -562,8 +686,32 @@
   }
 
   .header__login,
+  .header__account,
   .header .logo__tagline {
     display: none;
+  }
+
+  .header__mega-account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-top: 1px solid var(--yn-border);
+    font-size: 14px;
+  }
+
+  .header__mega-account a,
+  .header__mega-account button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--yn-primary);
+    background: transparent;
+    border: 1px solid var(--yn-primary);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
   }
 
   .header__saved {
@@ -607,18 +755,24 @@
   }
 
   .header__mega-inner {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
     padding-top: 8px;
-    padding-bottom: 8px;
-  }
-
-  .header__mega-inner a {
-    padding: 12px 4px;
+    padding-bottom: 16px;
   }
 }
 
+.header__lang {
+  font-size: 12px;
+  font-weight: 700;
+}
 
+/* =====================================================================
+   Header thu gọn khi cuộn xuống (class .header--compact do Header.jsx thêm)
+   ===================================================================== */
+
+/* Header là position: fixed (không chiếm chỗ), nên cần một khối giữ chỗ bằng chiều cao đầy đủ.
+   Nhờ vậy khi header co lại, nội dung bên dưới không bị giật. */
 .header-spacer {
   flex: 0 0 auto;
   height: var(--header-full-h, 206px);
@@ -654,7 +808,9 @@
   transition: max-height 0.25s ease, opacity 0.2s ease;
 }
 
+/* --- Trạng thái thu gọn --- */
 
+/* Ẩn thanh ngày tháng + liên kết nhanh, và dải "Tin nóng" */
 .header--compact .header__topbar,
 .header--compact .header__ticker {
   border-bottom-width: 0;
@@ -665,6 +821,7 @@
   height: 0;
 }
 
+/* Hàng logo/tìm kiếm thấp xuống, logo nhỏ lại, bỏ dòng khẩu hiệu */
 .header--compact .header__main-inner {
   height: 56px;
 }
@@ -691,6 +848,7 @@
   height: 40px;
 }
 
+/* Bỏ nút đổi ngôn ngữ; tên người dùng và chữ "Tin đã lưu" chỉ còn dành cho trình đọc màn hình */
 .header--compact .header__lang {
   display: none;
 }
@@ -719,7 +877,8 @@
   }
 }
 
- .header--measuring,
+/* Tắt hiệu ứng: khi người dùng chọn giảm chuyển động, hoặc lúc đo chiều cao trong Header.jsx */
+.header--measuring,
 .header--measuring * {
   transition: none !important;
 }
