@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import ArticleCard from '../components/article/ArticleCard'
 import MagazineCard from '../components/magazine/MagazineCard'
 import { api, useApi } from '../api'
+import { categories } from '../data/categories'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import { addSearchHistory, clearSearchHistory, getSearchHistory } from '../utils/searchHistory'
 import './educationPage/EducationPage.css'
@@ -12,12 +13,20 @@ export default function SearchPage() {
     const navigate = useNavigate()
     const query = searchParams.get('q')?.trim() ?? ''
     const sort = searchParams.get('sort') === 'views' ? 'views' : 'latest'
+    const category = searchParams.get('category') ?? ''
+    const period = searchParams.get('period') ?? ''
 
-    const { data, loading, error, refetch } = useApi(api.searchArticles, { q: query, sort, limit: 100 })
+    const { data, loading, error, refetch } = useApi(api.searchArticles, {
+        q: query,
+        category,
+        period,
+        sort,
+        limit: 100,
+    })
     const results = data?.items ?? []
 
     // Magazine là phần phụ của kết quả: lỗi hoặc đang tải thì không chặn kết quả bài viết.
-    const magazineState = useApi(api.searchMagazines, { q: query, limit: 4 })
+    const magazineState = useApi(api.searchMagazines, { q: query, category, period, limit: 4 })
     const magazines = magazineState.data?.items ?? []
     const magazineTotal = magazineState.data?.total ?? 0
 
@@ -37,14 +46,33 @@ export default function SearchPage() {
 
     const handleSortChange = (e) => {
         const value = e.target.value
-        setSearchParams(value === 'views' ? { q: query, sort: value } : { q: query })
+        updateSearchParams({ sort: value === 'latest' ? '' : value })
+    }
+
+    function updateSearchParams(updates) {
+        const next = new URLSearchParams(searchParams)
+        Object.entries(updates).forEach(([key, value]) => {
+            if (value) next.set(key, value)
+            else next.delete(key)
+        })
+        setSearchParams(next)
+    }
+
+    const handleCategoryChange = (e) => {
+        updateSearchParams({ category: e.target.value })
+    }
+
+    const handlePeriodChange = (e) => {
+        updateSearchParams({ period: e.target.value })
     }
 
     const handleSubmit = (e) => {
         e.preventDefault()
         const q = new FormData(e.currentTarget).get('q')?.toString().trim() ?? ''
         if (!q) return
-        navigate(`/tim-kiem?q=${encodeURIComponent(q)}`)
+        const next = new URLSearchParams(searchParams)
+        next.set('q', q)
+        navigate(`/tim-kiem?${next.toString()}`)
     }
 
     return (
@@ -82,13 +110,34 @@ export default function SearchPage() {
                     </p>
                 )}
 
-                {query && !error && data?.total !== 0 && (
-                    <div className="search-page__sort">
-                        <label htmlFor="search-sort">Sắp xếp:</label>
-                        <select id="search-sort" value={sort} onChange={handleSortChange}>
-                            <option value="latest">Mới nhất</option>
-                            <option value="views">Đọc nhiều nhất</option>
-                        </select>
+                {query && (
+                    <div className="search-page__filters">
+                        <label>
+                            <span>Chuyên mục</span>
+                            <select value={category} onChange={handleCategoryChange} aria-label="Lọc theo chuyên mục">
+                                <option value="">Tất cả chuyên mục</option>
+                                {categories.map((item) => (
+                                    <option key={item.slug} value={item.slug}>{item.name}</option>
+                                ))}
+                            </select>
+                        </label>
+                        <label>
+                            <span>Khoảng thời gian</span>
+                            <select value={period} onChange={handlePeriodChange} aria-label="Lọc theo khoảng thời gian">
+                                <option value="">Tất cả thời gian</option>
+                                <option value="7d">7 ngày qua</option>
+                                <option value="30d">30 ngày qua</option>
+                                <option value="90d">90 ngày qua</option>
+                                <option value="1y">1 năm qua</option>
+                            </select>
+                        </label>
+                        <label className="search-page__sort">
+                            <span>Sắp xếp</span>
+                            <select id="search-sort" value={sort} onChange={handleSortChange}>
+                                <option value="latest">Mới nhất</option>
+                                <option value="views">Đọc nhiều nhất</option>
+                            </select>
+                        </label>
                     </div>
                 )}
 
