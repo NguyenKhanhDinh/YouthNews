@@ -157,3 +157,7 @@
 @media (max-width: 600px) {
     .home-magazine__grid { grid-template-columns: 1fr; }
 }
+
+.home-page .education-section-heading {
+    border-bottom: 0;
+}

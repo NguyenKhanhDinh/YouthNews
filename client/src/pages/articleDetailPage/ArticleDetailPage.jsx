@@ -24,6 +24,14 @@ export default function ArticleDetailPage() {
     return <ArticleDetailContent key={slug} slug={slug} />
 }
 
+function readBookmarkState(slug) {
+    try {
+        return { isSaved: isArticleSaved(slug), error: null }
+    } catch (error) {
+        return { isSaved: false, error }
+    }
+}
+
 function ArticleDetailContent({ slug }) {
     const { t } = useLanguage()
     const articleState = useApi(api.getArticleBySlug, slug)
@@ -36,13 +44,12 @@ function ArticleDetailContent({ slug }) {
     const [progress, setProgress] = useState(0)
     const [activeId, setActiveId] = useState(null)
     const [shareMessage, setShareMessage] = useState('')
-    const [bookmarkState, setBookmarkState] = useState(() => {
-        try {
-            return { isSaved: isArticleSaved(slug), error: null }
-        } catch (error) {
-            return { isSaved: false, error }
-        }
-    })
+    const [bookmarkState, setBookmarkState] = useState(() => readBookmarkState(slug))
+    const [bookmarkUserId, setBookmarkUserId] = useState(userId)
+    if (bookmarkUserId !== userId) {
+        setBookmarkUserId(userId)
+        setBookmarkState(readBookmarkState(slug))
+    }
     const { isSaved, error: bookmarkError } = bookmarkState
 
     useEffect(() => subscribeToSavedArticles(({ slugs, error }) => {
