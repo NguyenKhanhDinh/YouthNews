@@ -2,6 +2,7 @@ import { getViews } from '../utils/views'
 import { articles as baseArticles } from './articles'
 import { categories } from './categories'
 import generatedArticleData from './generatedArticles.json'
+import extraSections from './extraSections.json'
 
 export function slugify(text) {
     return text
@@ -216,7 +217,7 @@ const extra = raw.map(([categorySlug, category, title, summary, content], i) => 
         imageAlt: title,
         author: AUTHORS[categorySlug],
         readTime: `${3 + (hash(slug) % 5)} phút đọc`,
-        content: withHeadings(content ?? [summary, ...bodyByCategory[categorySlug]]),
+        content: [...withHeadings(content ?? [summary, ...bodyByCategory[categorySlug]]), ...(extraSections[slug] ?? [])],
         publishedAt: publishedAt.toISOString(),
         date: formatDate(publishedAt),
     }
@@ -224,7 +225,7 @@ const extra = raw.map(([categorySlug, category, title, summary, content], i) => 
 
 const base = baseArticles.map((a, i) => {
     const publishedAt = new Date(parseDMY(a.date).getTime() + (baseArticles.length - i) * HOUR)
-    return { ...a, content: withHeadings(a.content), publishedAt: publishedAt.toISOString() }
+    return { ...a, content: [...withHeadings(a.content), ...(extraSections[a.slug] ?? [])], publishedAt: publishedAt.toISOString() }
 })
 
 const generated = generatedArticleData.map((article) => {
