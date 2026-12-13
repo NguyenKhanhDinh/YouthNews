@@ -1,6 +1,7 @@
 import { getViews } from '../utils/views'
 import { articles as baseArticles } from './articles'
 import { categories } from './categories'
+import generatedArticleData from './generatedArticles.json'
 
 export function slugify(text) {
     return text
@@ -226,10 +227,15 @@ const base = baseArticles.map((a, i) => {
     return { ...a, content: withHeadings(a.content), publishedAt: publishedAt.toISOString() }
 })
 
-export const allArticles = [...base, ...extra]
+const generated = generatedArticleData.map((article) => {
+    const publishedAt = new Date(Date.now() - article.ageHours * HOUR)
+    return { ...article, publishedAt: publishedAt.toISOString(), date: formatDate(publishedAt) }
+})
+
+export const allArticles = [...base, ...extra, ...generated]
     .map((a, i) => Object.defineProperty({
         id: i + 1,
-        tags: [a.category, categories.find((c) => c.slug === a.categorySlug)?.name].filter(Boolean),
+        tags: a.tags ?? [a.category, categories.find((c) => c.slug === a.categorySlug)?.name].filter(Boolean),
         ...a,
-    }, 'views', { enumerable: true, get: () => getViews(a.slug) }))
+    }, 'views', { enumerable: true, get: () => getViews(a.slug) + (a.baseViews ?? 0) }))
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
