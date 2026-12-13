@@ -1,13 +1,4 @@
-// Sinh dữ liệu bài báo giả cho YouthNews (chỉ dùng Node, không cần cài thêm gì).
-//
-// Chạy trong thư mục client/:
-//   node scripts/generate-articles.mjs            -> 200 bài
-//   node scripts/generate-articles.mjs 500        -> 500 bài
-//   node scripts/generate-articles.mjs 300 12345  -> 300 bài, seed ngẫu nhiên 12345
-//
-// Kết quả: src/data/generatedArticles.json
-// Ngày đăng không lưu cứng. Mỗi bài chỉ có ageHours; publishedAt/date được tính
-// lúc ứng dụng chạy trong src/data/seed.js để bộ lọc thời gian luôn cập nhật.
+//sinh them dulieu cho trang bao
 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
