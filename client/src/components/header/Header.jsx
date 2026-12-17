@@ -10,6 +10,7 @@ import { magazines } from '../../data/magazines'
 import { useAuth } from '../../auth/useAuth'
 import Logo from '../Logo'
 import SearchBox from './SearchBox'
+import WeatherWidget from './WeatherWidget'
 import { useAvatar } from '../../utils/avatar'
 import { useLanguage } from '../../i18n/context'
 import './Header.css'
@@ -267,6 +268,7 @@ export default function Header() {
             <div className="header__topbar" inert={compact}>
                 <div className="header__container header__topbar-inner">
                     <span className="header__date">{today}</span>
+                    <WeatherWidget />
                     <ul className="header__quick">
                         <li><Link to="/">{t('Mới nhất')}</Link></li>
                         <li><Link to="/#doc-nhieu">{t('Đọc nhiều')}</Link></li>
