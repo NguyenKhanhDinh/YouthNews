@@ -102,23 +102,78 @@ export const infoPages = [
     },
     {
         path: 'bao-mat', title: 'Chính sách bảo mật', eyebrow: 'Quyền riêng tư',
-        intro: 'Chính sách minh họa về cách trang xử lý thông tin của bạn.',
+        intro: 'Trang này cho biết YouthNews lưu thông tin gì, dùng vào việc gì và bạn kiểm soát ra sao. Cập nhật ngày 18/12/2026.',
         sections: [
             {
-                heading: 'Thông tin được lưu',
-                paragraphs: [],
-                items: [
-                    'Thông tin đăng ký (họ tên, email) lưu cục bộ trong trình duyệt, không gửi lên máy chủ.',
-                    'Lựa chọn giao diện sáng/tối lưu trong trình duyệt.',
+                heading: '1. Phạm vi áp dụng',
+                paragraphs: [
+                    'Chính sách này áp dụng cho trang YouthNews, một dự án học tập. Phần lớn dữ liệu được lưu ngay trong trình duyệt (localStorage) trên thiết bị bạn đang dùng, trang chưa có máy chủ lưu trữ tài khoản.',
                 ],
             },
             {
-                heading: 'Cookie và theo dõi',
-                paragraphs: ['Trang không sử dụng cookie theo dõi. Các video được nhúng qua chế độ bảo vệ quyền riêng tư của nhà cung cấp.'],
+                heading: '2. Thông tin được lưu trên thiết bị của bạn',
+                paragraphs: [],
+                items: [
+                    'Tài khoản: họ tên, email, mật khẩu, số điện thoại (không bắt buộc), ảnh đại diện và hình thức đăng nhập.',
+                    'Tương tác: bình luận, lượt thích, báo cáo bình luận. Nếu chưa đăng nhập, trang tạo một mã khách ngẫu nhiên để bạn quản lý bình luận của mình.',
+                    'Đọc tin: bài đã lưu, lịch sử đọc (tối đa 100 bài, khi đã đăng nhập), 5 từ khóa tìm kiếm gần nhất và số lượt xem bài viết.',
+                    'Bản tin: email, tần suất nhận, chuyên mục quan tâm và thời điểm đăng ký.',
+                    'Tùy chọn: giao diện sáng/tối và thành phố xem thời tiết.',
+                ],
             },
             {
-                heading: 'Liên hệ',
-                paragraphs: ['Mọi câu hỏi về quyền riêng tư vui lòng gửi qua trang Liên hệ.'],
+                heading: '3. Mục đích sử dụng',
+                paragraphs: [
+                    'Thông tin chỉ được dùng để vận hành các tính năng trên: đăng nhập, khôi phục mật khẩu, hiển thị bình luận, lưu bài và ghi nhớ tùy chọn của bạn. Trang không bán dữ liệu và không dùng dữ liệu để cá nhân hóa quảng cáo.',
+                ],
+            },
+            {
+                heading: '4. Kiểm duyệt bình luận',
+                paragraphs: [
+                    'Nội dung bình luận được gửi tới dịch vụ kiểm duyệt tự động của trang để phát hiện ngôn từ độc hại. Bình luận bị đánh dấu độc hại sẽ không hiển thị như bình thường. Kết quả tự động có thể không chính xác.',
+                ],
+            },
+            {
+                heading: '5. Dịch vụ bên thứ ba',
+                paragraphs: [
+                    'Khi trang tải nội dung từ các dịch vụ dưới đây, nhà cung cấp có thể nhận được địa chỉ IP và thông tin trình duyệt của bạn, theo chính sách riêng của họ.',
+                ],
+                items: [
+                    'Open-Meteo: dữ liệu thời tiết theo thành phố bạn chọn, không dùng định vị GPS.',
+                    'Google Fonts: phông chữ.',
+                    'Unsplash: hình ảnh bài viết.',
+                    'YouTube: ảnh thu nhỏ và video, trình phát dùng tên miền youtube-nocookie.com.',
+                    'SoundHelix: tệp âm thanh mẫu cho podcast.',
+                ],
+            },
+            {
+                heading: '6. Cookie và theo dõi',
+                paragraphs: [
+                    'YouthNews không tự đặt cookie theo dõi và không dùng công cụ phân tích hành vi. Dịch vụ bên thứ ba, ví dụ YouTube khi bạn phát video, có thể lưu dữ liệu riêng của họ.',
+                ],
+            },
+            {
+                heading: '7. Lưu trữ và an toàn',
+                paragraphs: [
+                    'Dữ liệu tồn tại trong trình duyệt cho đến khi bạn xóa. Liên kết đặt lại mật khẩu hết hạn sau 15 phút.',
+                    'Đây là bản demo: mật khẩu chưa được mã hóa. Vui lòng không dùng mật khẩu bạn đang dùng ở nơi khác, và đăng xuất khi dùng máy chung.',
+                ],
+            },
+            {
+                heading: '8. Quyền của bạn',
+                paragraphs: [],
+                items: [
+                    'Xem và sửa thông tin cá nhân, đổi mật khẩu trong trang hồ sơ.',
+                    'Xóa bình luận của mình, bài đã lưu, lịch sử đọc và lịch sử tìm kiếm.',
+                    'Hủy đăng ký bản tin bất cứ lúc nào. Bản ghi đăng ký được đánh dấu ngừng hoạt động và vẫn còn trên thiết bị.',
+                    'Xóa toàn bộ dữ liệu, gồm cả tài khoản, bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.',
+                ],
+            },
+            {
+                heading: '9. Thay đổi và liên hệ',
+                paragraphs: [
+                    'Chính sách có thể được cập nhật khi trang thêm tính năng mới. Câu hỏi về quyền riêng tư vui lòng gửi qua trang Liên hệ. Biểu mẫu liên hệ trong bản demo chỉ mô phỏng, nội dung chưa được gửi đi hay lưu lại.',
+                ],
             },
         ],
     },
