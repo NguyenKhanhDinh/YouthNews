@@ -148,7 +148,7 @@ export default function Register() {
                         />
                         <span>
                             Tôi đồng ý với <Link to="/dieu-khoan" className="auth__link">Điều khoản sử dụng</Link> và{' '}
-                            <Link to="/chinh-sach-bao-mat" className="auth__link">Chính sách bảo mật</Link>
+                            <Link to="/bao-mat" className="auth__link">Chính sách bảo mật</Link>
                         </span>
                     </label>
                     <p id="agree-error" className="field__error" aria-live="polite">{showError('agree')}</p>
