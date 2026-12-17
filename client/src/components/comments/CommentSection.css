@@ -495,3 +495,6 @@
         margin-left: -20px;
     }
 }
+
+.comment__bubble--flagged { opacity: .5; }
+.comment__flag-note { margin: 4px 0; color: var(--yn-muted); font-size: 12px; font-style: italic; }
