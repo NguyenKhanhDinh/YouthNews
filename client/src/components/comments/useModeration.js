@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 
-const API_URL = 'http://localhost:8000/sentiment'
+const API_URL = 'http://localhost:8000/toxicity'
 const THRESHOLD = 0.6
 
-async function isNegative(text) {
+async function isToxic(text) {
     try {
         const res = await fetch(API_URL, {
             method: 'POST',
@@ -12,7 +12,7 @@ async function isNegative(text) {
         })
         if (!res.ok) return false
         const data = await res.json()
-        return data.label === 'NEGATIVE' && data.score >= THRESHOLD
+        return String(data.label).toLowerCase() === 'toxic' && data.score >= THRESHOLD
     } catch {
         return false
     }
@@ -26,7 +26,7 @@ export default function useModeration(comments) {
         comments
             .filter((c) => !(c.content in results))
             .forEach((c) => {
-                isNegative(c.content).then((value) => {
+                isToxic(c.content).then((value) => {
                     if (active) setResults((current) => ({ ...current, [c.content]: value }))
                 })
             })
@@ -42,4 +42,4 @@ export default function useModeration(comments) {
             .filter((c) => !c.parentId || ids.has(c.parentId))
             .map((c) => ({ ...c, flagged: c.isMine && results[c.content] === true }))
     }, [comments, results])
-}
+}   
