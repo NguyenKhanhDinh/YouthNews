@@ -204,6 +204,54 @@ function MagazineSection() {
     )
 }
 
+function RssSection() {
+    const { data, loading, error, refetch } = useApi(api.getRssArticles, { limit: 8 })
+    const items = data ?? []
+
+    return (
+        <section className="home-rss" aria-labelledby="home-rss-title">
+            <div className="education-section-heading">
+                <h2 id="home-rss-title">Tin cập nhật</h2>
+            </div>
+
+            {loading && <p className="home-rss__state" role="status">Đang cập nhật tin ngoài…</p>}
+            {error && (
+                <div className="home-rss__state home-rss__error" role="alert">
+                    <p>{error.message}</p>
+                    <button type="button" onClick={refetch}>Thử lại</button>
+                </div>
+            )}
+            {!loading && !error && items.length > 0 && (
+                <div className="home-rss__grid">
+                    {items.map((item) => (
+                        <article className="home-rss__card" key={item.link}>
+                            {item.image ? (
+                                <a className="home-rss__image" href={item.link} target="_blank" rel="noopener noreferrer">
+                                    <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                                </a>
+                            ) : null}
+                            <div className="home-rss__content">
+                                <div className="home-rss__labels">
+                                        <span className="education-label">{item.source}</span>
+                                </div>
+                                <h3>
+                                    <a href={item.link} target="_blank" rel="noopener noreferrer">
+                                        {item.title}
+                                    </a>
+                                </h3>
+                                {item.summary && <p>{item.summary}</p>}
+                                <time className="education-meta">
+                                    {new Date(item.publishedAt).toLocaleString('vi-VN')}
+                                </time>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            )}
+        </section>
+    )
+}
+
 export default function HomePage() {
     const { data, loading, error, refetch } = useApi(api.getHome)
     const { hash } = useLocation()
@@ -222,6 +270,7 @@ export default function HomePage() {
                         <Hero hero={data.hero} />
                         <Focus items={data.focus} />
                         <AdSlot slot="leaderboard" index={0} />
+                        <RssSection />
                         <div className="education-content-grid">
                             <LatestList initial={data.latest} excludeSlugs={data.usedSlugs} />
                             <div className="ad-side">
