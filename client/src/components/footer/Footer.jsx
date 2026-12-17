@@ -129,7 +129,7 @@ export default function Footer() {
 
             <div className="footer__bottom">
                 <div className="footer__container footer__bottom-inner">
-                    <p>© {year} YouthNews. {t('Dự án học tập, thông tin chỉ mang tính minh họa.')}</p>
+                    <p>© {year} YouthNews. {t('Dự án học tập, thông tin chỉ mang tính minh họa.')} <a href="https://open-meteo.com" target="_blank" rel="noreferrer">Weather data by Open-Meteo.com</a></p>
                     <button
                         type="button"
                         className="footer__totop"
