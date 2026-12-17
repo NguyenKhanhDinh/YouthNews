@@ -88,4 +88,13 @@ export default {
     'Xóa': 'Clear',
     'Không có gợi ý phù hợp': 'No matching suggestions',
     'Xem tất cả kết quả cho': 'See all results for',
+    'Chọn thành phố': 'Choose a city',
+    'Trời quang': 'Clear',
+    'Ít mây': 'Partly cloudy',
+    'Nhiều mây': 'Overcast',
+    'Sương mù': 'Fog',
+    'Có mưa': 'Rain',
+    'Có tuyết': 'Snow',
+    'Mưa rào': 'Showers',
+    'Dông': 'Thunderstorm',
 }

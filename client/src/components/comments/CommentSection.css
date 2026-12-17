@@ -498,3 +498,18 @@
 
 .comment__bubble--flagged { opacity: .5; }
 .comment__flag-note { margin: 4px 0; color: var(--yn-muted); font-size: 12px; font-style: italic; }
+
+/* Sửa ô nhập bị tràn và textarea dùng font mặc định của trình duyệt */
+.comments,
+.comments textarea,
+.comments select,
+.comments button {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.comment-form textarea,
+.comment__report select,
+.comment__report textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+}

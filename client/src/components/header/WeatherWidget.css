@@ -1,0 +1,30 @@
+.weather {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+    margin-left: 16px;
+    padding-left: 16px;
+    border-left: 1px solid var(--yn-border);
+    white-space: nowrap;
+}
+
+.weather__city,
+.weather__retry {
+    border: 0;
+    background: var(--yn-surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.header .weather__source {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    .weather__source {
+        display: none;
+    }
+}
