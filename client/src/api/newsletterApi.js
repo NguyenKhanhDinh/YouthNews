@@ -1,11 +1,10 @@
 import { categories } from '../data/categories'
+import { isValidEmail } from '../utils/email'
 import { ApiError, request } from './client'
 
 const LIST_KEY = 'youthnews:newsletter'
 const DEVICE_KEY = 'youthnews:newsletter-device'
 const CHANGE_EVENT = 'youthnews:newsletter-change'
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export const NEWSLETTER_FREQUENCIES = [
     { value: 'daily', label: 'Hằng ngày' },
@@ -21,7 +20,7 @@ function readList() {
     try {
         const raw = localStorage.getItem(LIST_KEY)
         const parsed = raw ? JSON.parse(raw) : memoryList
-        return Array.isArray(parsed) ? parsed : []
+        return Array.isArray(parsed) ? parsed.filter((s) => s && typeof s.email === 'string') : []
     } catch {
         return memoryList
     }
@@ -70,10 +69,10 @@ export function subscribeToDeviceChanges(listener) {
         window.removeEventListener('storage', listener)
     }
 }
-export function subscribeNewsletter({ email, frequency = 'daily', topics = [] } = {}) {
+export function subscribeNewsletter({ email, frequency = 'daily', topics = [], userId = null } = {}) {
     return request(() => {
         const normalized = normalizeEmail(email)
-        if (!EMAIL_RE.test(normalized)) {
+        if (!isValidEmail(normalized)) {
             throw new ApiError('Email chưa đúng định dạng', 400)
         }
         if (!NEWSLETTER_FREQUENCIES.some((f) => f.value === frequency)) {
@@ -96,7 +95,7 @@ export function subscribeNewsletter({ email, frequency = 'daily', topics = [] } 
             subscribedAt: new Date().toISOString(),
         }
         writeList([...list.filter((s) => s.email !== normalized), record])
-        writeDevice(toPublic(record))
+        writeDevice({ ...toPublic(record), ownerId: userId })
         return toPublic(record)
     })
 }
