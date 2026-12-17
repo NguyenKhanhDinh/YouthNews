@@ -67,7 +67,7 @@ export default function CommentItem({
         <li className={`comment${isReply ? ' comment--reply' : ''}`} id={`binh-luan-${comment.id}`}>
             <Avatar name={comment.author.name} size={isReply ? 32 : 40} />
             <div className="comment__main">
-                <div className="comment__bubble">
+                <div className={`comment__bubble${comment.flagged ? ' comment__bubble--flagged' : ''}`}>
                    <span className="comment__author">
     {comment.author.name}
 </span>
@@ -78,6 +78,12 @@ export default function CommentItem({
                         {comment.content}
                     </p>
                 </div>
+
+                {comment.flagged && (
+                    <p className="comment__flag-note" role="status">
+                        Bình luận của bạn chứa nội dung không phù hợp.
+                    </p>
+                )}
 
                 <div className="comment__actions">
                     <button

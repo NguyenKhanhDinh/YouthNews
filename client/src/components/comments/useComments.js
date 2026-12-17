@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../../api'
 import { useAuth } from '../../auth/useAuth'
+import useModeration from './useModeration'
 
 
 export default function useComments(articleSlug) {
@@ -90,9 +91,11 @@ export default function useComments(articleSlug) {
         return result
     }, [])
 
+    const visibleComments = useModeration(state.comments)
+
     return {
         status: state.status,
-        comments: state.comments,
+        comments: visibleComments,
         error: state.error,
         reload,
         addComment,
