@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+    <channel><title>fixture</title>
+        <item><title>Tin RSS kiểm thử số một về học bổng giả định</title>
+            <description><![CDATA[<a href="https://vnexpress.net/tin-rss-kiem-thu-1.html"><img
+                    src="https://example.test/img1.jpg?w=1200&amp;h=0"></a></br>[FIXTURE KIỂM THỬ] Sapo của tin RSS số
+                một, đủ dài để vượt ngưỡng tối thiểu của pipeline.]]>
+            </description>
+            <pubDate>Sun, 13 Dec 2026 08:30:00 +0700</pubDate>
+            <link>
+            https://vnexpress.net/tin-rss-kiem-thu-1.html</link>
+            <guid>https://vnexpress.net/tin-rss-kiem-thu-1.html</guid>
+            <enclosure url="https://example.test/img1.jpg?w=1200&amp;h=0" length="0" type="image/jpeg"/>
+        </item>
+        <item><title>Tin RSS kiểm thử số hai không có ảnh</title>
+            <description><![CDATA[<a href="https://vnexpress.net/tin-rss-kiem-thu-2.html?utm_source=rss"><img
+                    src="https://example.test/x.jpg"></a></br>[FIXTURE KIỂM THỬ] Sapo của tin RSS số hai, cũng đủ dài để
+                được nhận vào hệ thống.]]>
+            </description>
+            <pubDate>Sat, 12 Dec 2026 21:05:00 +0700</pubDate>
+            <link>
+            https://vnexpress.net/tin-rss-kiem-thu-2.html?utm_source=rss</link>
+            <guid>https://vnexpress.net/tin-rss-kiem-thu-2.html?utm_source=rss</guid>
+        </item>
+        <item><title>Bài kiểm thử trùng với một mục trong RSS</title>
+            <description><![CDATA[<a href="https://vnexpress.net/bai-kiem-thu-rss-chung-12.html"><img
+                    src="https://example.test/img-chung.jpg"></a></br>[FIXTURE KIỂM THỬ] Sapo RSS của bài đã có bản đầy
+                đủ từ UVN-1, dùng để thử gộp bài trùng.]]>
+            </description>
+            <pubDate>Wed, 07 Jan 2026 10:00:00 +0700</pubDate>
+            <link>
+            https://vnexpress.net/bai-kiem-thu-rss-chung-12.html</link>
+            <guid>https://vnexpress.net/bai-kiem-thu-rss-chung-12.html</guid>
+            <enclosure url="https://example.test/img-chung.jpg" length="0" type="image/jpeg"/>
+        </item>
+        <item><title>Tin RSS kiểm thử thiếu sapo</title>
+            <description><![CDATA[<a href="https://vnexpress.net/tin-rss-kiem-thu-3.html"><img
+                    src="https://example.test/x.jpg"></a></br>]]>
+            </description>
+            <pubDate>Fri, 11 Dec 2026 09:00:00 +0700</pubDate>
+            <link>
+            https://vnexpress.net/tin-rss-kiem-thu-3.html</link>
+            <guid>https://vnexpress.net/tin-rss-kiem-thu-3.html</guid>
+        </item>
+        <item><title>Tin RSS kiểm thử có ngày hỏng</title>
+            <description><![CDATA[<a href="https://vnexpress.net/tin-rss-kiem-thu-4.html"><img
+                    src="https://example.test/x.jpg"></a></br>[FIXTURE KIỂM THỬ] Sapo đủ dài nhưng ngày đăng bị hỏng nên
+                phải bị loại.]]>
+            </description>
+            <pubDate>không phải ngày</pubDate>
+            <link>
+            https://vnexpress.net/tin-rss-kiem-thu-4.html</link>
+            <guid>https://vnexpress.net/tin-rss-kiem-thu-4.html</guid>
+        </item>
+    </channel>
+</rss>

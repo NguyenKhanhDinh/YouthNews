@@ -1,4 +1,4 @@
-import { allArticles } from '../data/seed'
+import { hasArticle } from './articlesApi'
 import { ApiError, request } from './client'
 import { getSession } from './authApi'
 
@@ -103,7 +103,7 @@ function ensureGuestId() {
     try {
         localStorage.setItem(GUEST_ID_KEY, id)
     } catch {
-        memoryGuestId = id // chỉ dùng bộ nhớ tạm khi trình duyệt không cho ghi localStorage
+        memoryGuestId = id
     }
     return id
 }
@@ -129,8 +129,6 @@ function writeGuestCounters(counters) {
     }
 }
 
-// Mỗi bài viết đếm riêng: Độc giả 1, Độc giả 2, ... Bộ đếm chỉ tăng nên số của
-// bình luận đã xóa sẽ không bị cấp lại cho người khác.
 function nextGuestNumber(articleSlug, comments) {
     const counters = readGuestCounters()
     const highestUsed = comments
@@ -140,8 +138,6 @@ function nextGuestNumber(articleSlug, comments) {
     writeGuestCounters({ ...counters, [articleSlug]: next })
     return next
 }
-
-// Người đang xem: thành viên (có session) hoặc khách (chỉ có mã thiết bị, nếu đã từng tương tác).
 function getViewer() {
     const user = getSession()
     const guestId = user ? null : readGuestId()
@@ -163,8 +159,8 @@ function requireUser() {
     return user
 }
 
-function assertArticleExists(articleSlug) {
-    if (!allArticles.some((a) => a.slug === articleSlug)) {
+async function assertArticleExists(articleSlug) {
+    if (!(await hasArticle(articleSlug))) {
         throw new ApiError('Không tìm thấy bài viết', 404)
     }
 }
@@ -217,9 +213,9 @@ export function getComments(articleSlug) {
     })
 }
 
-export function addComment({ articleSlug, content, replyToId = null }) {
+export async function addComment({ articleSlug, content, replyToId = null }) {
+    await assertArticleExists(articleSlug)
     return request(() => {
-        assertArticleExists(articleSlug)
         const text = normalizeContent(content)
         const comments = readComments()
 
@@ -346,17 +342,18 @@ function articleLikeView(articleSlug, viewer) {
     return { likeCount: likes.length, likedByMe: viewer ? likes.includes(viewer.id) : false }
 }
 
-export function getArticleLikes(articleSlug) {
+export async function getArticleLikes(articleSlug) {
+    await assertArticleExists(articleSlug)
     return request(() => {
-        assertArticleExists(articleSlug)
         return articleLikeView(articleSlug, getSession())
     })
 }
 
-export function toggleArticleLike(articleSlug) {
+export async function toggleArticleLike(articleSlug) {
+    requireUser()
+    await assertArticleExists(articleSlug)
     return request(() => {
         const user = requireUser()
-        assertArticleExists(articleSlug)
         const all = readArticleLikes()
         const current = Array.isArray(all[articleSlug]) ? all[articleSlug] : []
         const next = current.includes(user.id)

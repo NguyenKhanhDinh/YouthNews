@@ -1,4 +1,4 @@
-# Logs
+
 logs
 *.log
 npm-debug.log*
@@ -12,7 +12,6 @@ dist
 dist-ssr
 *.local
 
-# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -22,3 +21,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+server/.image-cache.json
+server/rejected.log
+server/review.json
+server/build-report.json
+server/*.tmp

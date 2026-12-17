@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+    <channel><title>VnExpress Podcasts: Sống khoẻ [FIXTURE]</title>
+        <link>
+        https://shows.acast.com/fixture</link>
+        <item><title>Tập kiểm thử về giấc ngủ [FIXTURE KIỂM THỬ]</title>
+            <description><![CDATA[<p>Mô tả mẫu của tập kiểm thử. Hosted on Acast. See acast.com/privacy for more
+                information.</p>]]>
+            </description>
+            <pubDate>Sat, 12 Dec 2026 01:00:00 GMT</pubDate>
+            <enclosure url="https://example.test/audio/1.mp3" length="123" type="audio/mpeg"/>
+            <itunes:duration>1234</itunes:duration>
+            <itunes:episode>12</itunes:episode>
+            <guid isPermaLink="false">Tập kiểm thử về giấc ngủ [FIXTURE KIỂM THỬ]</guid>
+            <link>
+            https://example.test/ep1</link></item>
+        <item><title>Tập kiểm thử về dinh dưỡng [FIXTURE KIỂM THỬ]</title>
+            <description><![CDATA[<p>Mô tả mẫu của tập kiểm thử. Hosted on Acast. See acast.com/privacy for more
+                information.</p>]]>
+            </description>
+            <pubDate>Fri, 11 Dec 2026 01:00:00 GMT</pubDate>
+            <enclosure url="https://example.test/audio/2.mp3" length="123" type="audio/mpeg"/>
+            <itunes:duration>21:05</itunes:duration>
+            <guid isPermaLink="false">Tập kiểm thử về dinh dưỡng [FIXTURE KIỂM THỬ]</guid>
+        </item>
+        <item><title>Tập kiểm thử về vận động [FIXTURE KIỂM THỬ]</title>
+            <description><![CDATA[<p>Mô tả mẫu của tập kiểm thử. Hosted on Acast. See acast.com/privacy for more
+                information.</p>]]>
+            </description>
+            <pubDate>Thu, 10 Dec 2026 01:00:00 GMT</pubDate>
+            <enclosure url="https://example.test/audio/3.mp3" length="123" type="audio/mpeg"/>
+            <itunes:duration>01:02:03</itunes:duration>
+            <itunes:episode>10</itunes:episode>
+            <guid isPermaLink="false">Tập kiểm thử về vận động [FIXTURE KIỂM THỬ]</guid>
+        </item>
+        <item><title>Tập kiểm thử không có âm thanh [FIXTURE KIỂM THỬ]</title>
+            <description><![CDATA[<p>Mô tả mẫu của tập kiểm thử. Hosted on Acast. See acast.com/privacy for more
+                information.</p>]]>
+            </description>
+            <pubDate>Wed, 09 Dec 2026 01:00:00 GMT</pubDate>
+            <itunes:duration>600</itunes:duration>
+            <itunes:episode>9</itunes:episode>
+            <guid isPermaLink="false">Tập kiểm thử không có âm thanh [FIXTURE KIỂM THỬ]</guid>
+        </item>
+        <item><title>Tập kiểm thử là tệp video [FIXTURE KIỂM THỬ]</title>
+            <description><![CDATA[<p>Mô tả mẫu của tập kiểm thử. Hosted on Acast. See acast.com/privacy for more
+                information.</p>]]>
+            </description>
+            <pubDate>Tue, 08 Dec 2026 01:00:00 GMT</pubDate>
+            <enclosure url="https://example.test/video.mp4" length="123" type="video/mp4"/>
+            <itunes:duration>600</itunes:duration>
+            <itunes:episode>8</itunes:episode>
+            <guid isPermaLink="false">Tập kiểm thử là tệp video [FIXTURE KIỂM THỬ]</guid>
+        </item>
+    </channel>
+</rss>

@@ -1,18 +1,11 @@
 import { getViews } from '../utils/views'
+import { slugify } from '../utils/slugify'
 import { articles as baseArticles } from './articles'
 import { categories } from './categories'
 import generatedArticleData from './generatedArticles.json'
 import extraSections from './extraSections.json'
 
-export function slugify(text) {
-    return text
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/đ/g, 'd')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '')
-}
+export { slugify }
 
 function hash(text) {
     let h = 0
@@ -205,7 +198,6 @@ const NOW = new Date(2026, 10, 19, 9, 0, 0)
 
 const extra = raw.map(([categorySlug, category, title, summary, content], i) => {
     const slug = slugify(title).slice(0, 80)
-    // Rải bài theo thời gian, xen kẽ chuyên mục để hero có nhiều chuyên mục
     const publishedAt = new Date(NOW.getTime() - ((i % 7) * 9 + Math.floor(i / 7) * 2) * HOUR)
     return {
         slug,

@@ -1,0 +1,456 @@
+{
+  "meta": {
+    "purpose": "Ánh xạ nhãn/feed của nguồn về 8 chuyên mục hiện có trong src/data/categories.js. Không thêm/đổi chuyên mục.",
+    "subRule": "sub = tên chuyên mục con lấy từ nhãn thật của nguồn; nếu null thì dùng fallbackSub.",
+    "unknownLabel": "Nhãn không có trong bảng → status=review, ghi vào server/review.json, không phục vụ qua API.",
+    "excludedMeaning": "Bài thuộc nhãn/feed này bị loại, ghi lý do vào rejected.log."
+  },
+  "fallbackSub": "Tin tức",
+  "uvn1": {
+    "labels": {
+      "Thời sự": {
+        "categorySlug": "thoi-su",
+        "sub": null
+      },
+      "Pháp luật": {
+        "categorySlug": "thoi-su",
+        "sub": "Pháp luật"
+      },
+      "Thế giới": {
+        "categorySlug": "the-gioi",
+        "sub": null
+      },
+      "Kinh doanh": {
+        "categorySlug": "kinh-te",
+        "sub": null
+      },
+      "Thể thao": {
+        "categorySlug": "the-thao",
+        "sub": null
+      },
+      "Giáo dục": {
+        "categorySlug": "giao-duc",
+        "sub": null
+      },
+      "Sức khỏe": {
+        "categorySlug": "suc-khoe",
+        "sub": null
+      },
+      "Đời sống": {
+        "categorySlug": "doi-song",
+        "sub": null
+      },
+      "Khoa học": {
+        "categorySlug": "cong-nghe",
+        "sub": "Khoa học"
+      },
+      "Giải trí": {
+        "exclude": true,
+        "reason": "YouthNews không có chuyên mục Giải trí"
+      }
+    },
+    "onUnknownLabel": "review"
+  },
+  "rss": {
+    "vnexpress": {
+      "attribution": "Theo VnExpress",
+      "sourceName": "VnExpress",
+      "feeds": [
+        {
+          "url": "https://vnexpress.net/rss/thoi-su.rss",
+          "categorySlug": "thoi-su",
+          "sub": null
+        },
+        {
+          "url": "https://vnexpress.net/rss/phap-luat.rss",
+          "categorySlug": "thoi-su",
+          "sub": "Pháp luật"
+        },
+        {
+          "url": "https://vnexpress.net/rss/the-gioi.rss",
+          "categorySlug": "the-gioi",
+          "sub": null
+        },
+        {
+          "url": "https://vnexpress.net/rss/kinh-doanh.rss",
+          "categorySlug": "kinh-te",
+          "sub": null
+        },
+        {
+          "url": "https://vnexpress.net/rss/giao-duc.rss",
+          "categorySlug": "giao-duc",
+          "sub": null
+        },
+        {
+          "url": "https://vnexpress.net/rss/suc-khoe.rss",
+          "categorySlug": "suc-khoe",
+          "sub": null
+        },
+        {
+          "url": "https://vnexpress.net/rss/gia-dinh.rss",
+          "categorySlug": "doi-song",
+          "sub": null
+        },
+        {
+          "url": "https://vnexpress.net/rss/du-lich.rss",
+          "categorySlug": "doi-song",
+          "sub": "Du lịch"
+        },
+        {
+          "url": "https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss",
+          "categorySlug": "cong-nghe",
+          "sub": null
+        },
+        {
+          "url": "https://vnexpress.net/rss/the-thao.rss",
+          "categorySlug": "the-thao",
+          "sub": null
+        }
+      ],
+      "featuredFeeds": [
+        "https://vnexpress.net/rss/tin-noi-bat.rss"
+      ],
+      "excludedFeeds": [
+        "giai-tri",
+        "oto-xe-may",
+        "bat-dong-san",
+        "y-kien",
+        "tam-su",
+        "goc-nhin",
+        "thu-gian",
+        "vne-go",
+        "spotlight",
+        "tin-moi-nhat",
+        "tin-xem-nhieu"
+      ]
+    },
+    "tuoitre": {
+      "attribution": "Theo Tuổi Trẻ",
+      "sourceName": "Tuổi Trẻ",
+      "feeds": [
+        {
+          "url": "https://tuoitre.vn/thoi-su.rss",
+          "categorySlug": "thoi-su",
+          "sub": null
+        },
+        {
+          "url": "https://tuoitre.vn/phap-luat.rss",
+          "categorySlug": "thoi-su",
+          "sub": "Pháp luật"
+        },
+        {
+          "url": "https://tuoitre.vn/the-gioi.rss",
+          "categorySlug": "the-gioi",
+          "sub": null
+        },
+        {
+          "url": "https://tuoitre.vn/kinh-doanh.rss",
+          "categorySlug": "kinh-te",
+          "sub": null
+        },
+        {
+          "url": "https://tuoitre.vn/nhip-song-so.rss",
+          "categorySlug": "cong-nghe",
+          "sub": null
+        },
+        {
+          "url": "https://tuoitre.vn/khoa-hoc.rss",
+          "categorySlug": "cong-nghe",
+          "sub": "Khoa học"
+        },
+        {
+          "url": "https://tuoitre.vn/the-thao.rss",
+          "categorySlug": "the-thao",
+          "sub": null
+        },
+        {
+          "url": "https://tuoitre.vn/giao-duc.rss",
+          "categorySlug": "giao-duc",
+          "sub": null
+        },
+        {
+          "url": "https://tuoitre.vn/suc-khoe.rss",
+          "categorySlug": "suc-khoe",
+          "sub": null
+        },
+        {
+          "url": "https://tuoitre.vn/du-lich.rss",
+          "categorySlug": "doi-song",
+          "sub": "Du lịch"
+        },
+        {
+          "url": "https://tuoitre.vn/van-hoa.rss",
+          "categorySlug": "doi-song",
+          "sub": "Văn hóa"
+        },
+        {
+          "url": "https://tuoitre.vn/nhip-song-tre.rss",
+          "categorySlug": "doi-song",
+          "sub": "Nhịp sống trẻ"
+        }
+      ],
+      "excludedFeeds": [
+        "xe",
+        "giai-tri",
+        "gia-that",
+        "thu-gian",
+        "ban-doc",
+        "video",
+        "home"
+      ]
+    },
+    "dantri": {
+      "attribution": "Theo Dân trí",
+      "sourceName": "Dân trí",
+      "feeds": [
+        {
+          "url": "https://dantri.com.vn/rss/thoi-su.rss",
+          "categorySlug": "thoi-su",
+          "sub": null
+        },
+        {
+          "url": "https://dantri.com.vn/rss/phap-luat.rss",
+          "categorySlug": "thoi-su",
+          "sub": "Pháp luật"
+        },
+        {
+          "url": "https://dantri.com.vn/rss/the-gioi.rss",
+          "categorySlug": "the-gioi",
+          "sub": null
+        },
+        {
+          "url": "https://dantri.com.vn/rss/doi-song.rss",
+          "categorySlug": "doi-song",
+          "sub": null
+        },
+        {
+          "url": "https://dantri.com.vn/rss/the-thao.rss",
+          "categorySlug": "the-thao",
+          "sub": null
+        },
+        {
+          "url": "https://dantri.com.vn/rss/giao-duc.rss",
+          "categorySlug": "giao-duc",
+          "sub": null
+        },
+        {
+          "url": "https://dantri.com.vn/rss/kinh-doanh.rss",
+          "categorySlug": "kinh-te",
+          "sub": null
+        },
+        {
+          "url": "https://dantri.com.vn/rss/lao-dong-viec-lam.rss",
+          "categorySlug": "kinh-te",
+          "sub": "Việc làm"
+        },
+        {
+          "url": "https://dantri.com.vn/rss/suc-khoe.rss",
+          "categorySlug": "suc-khoe",
+          "sub": null
+        },
+        {
+          "url": "https://dantri.com.vn/rss/cong-nghe.rss",
+          "categorySlug": "cong-nghe",
+          "sub": null
+        },
+        {
+          "url": "https://dantri.com.vn/rss/khoa-hoc.rss",
+          "categorySlug": "cong-nghe",
+          "sub": "Khoa học"
+        },
+        {
+          "url": "https://dantri.com.vn/rss/du-lich.rss",
+          "categorySlug": "doi-song",
+          "sub": "Du lịch"
+        }
+      ],
+      "excludedFeeds": [
+        "giai-tri",
+        "o-to-xe-may",
+        "bat-dong-san",
+        "tinh-yeu-gioi-tinh",
+        "noi-vu",
+        "tam-long-nhan-ai",
+        "ban-doc",
+        "tam-diem",
+        "dmagazine",
+        "infographic",
+        "photo-news",
+        "photo-story",
+        "dnews",
+        "d-buzz",
+        "interactive",
+        "toa-dam-truc-tuyen",
+        "thoi-tiet",
+        "dt360",
+        "home",
+        "su-kien",
+        "tet"
+      ]
+    },
+    "thanhnien": {
+      "attribution": "Theo Báo Thanh Niên",
+      "sourceName": "Thanh Niên",
+      "feeds": [
+        {
+          "url": "https://thanhnien.vn/rss/chinh-tri.rss",
+          "categorySlug": "thoi-su",
+          "sub": "Chính trị"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/thoi-su/phap-luat.rss",
+          "categorySlug": "thoi-su",
+          "sub": "Pháp luật"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/thoi-su/dan-sinh.rss",
+          "categorySlug": "thoi-su",
+          "sub": "Dân sinh"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/the-gioi.rss",
+          "categorySlug": "the-gioi",
+          "sub": null
+        },
+        {
+          "url": "https://thanhnien.vn/rss/the-gioi/kinh-te-the-gioi.rss",
+          "categorySlug": "the-gioi",
+          "sub": "Kinh tế thế giới"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/kinh-te/ngan-hang.rss",
+          "categorySlug": "kinh-te",
+          "sub": "Ngân hàng"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/kinh-te/chung-khoan.rss",
+          "categorySlug": "kinh-te",
+          "sub": "Chứng khoán"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/kinh-te/doanh-nghiep.rss",
+          "categorySlug": "kinh-te",
+          "sub": "Doanh nghiệp"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/gioi-tre/khoi-nghiep.rss",
+          "categorySlug": "kinh-te",
+          "sub": "Khởi nghiệp"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/gioi-tre/co-hoi-nghe-nghiep.rss",
+          "categorySlug": "kinh-te",
+          "sub": "Việc làm"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
+          "categorySlug": "doi-song",
+          "sub": "Ẩm thực"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/doi-song/gia-dinh.rss",
+          "categorySlug": "doi-song",
+          "sub": "Gia đình"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/doi-song/cong-dong.rss",
+          "categorySlug": "doi-song",
+          "sub": "Cộng đồng"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/du-lich.rss",
+          "categorySlug": "doi-song",
+          "sub": "Du lịch"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/suc-khoe.rss",
+          "categorySlug": "suc-khoe",
+          "sub": null
+        },
+        {
+          "url": "https://thanhnien.vn/rss/giao-duc/tuyen-sinh.rss",
+          "categorySlug": "giao-duc",
+          "sub": "Tuyển sinh"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/giao-duc/chon-nghe-chon-truong.rss",
+          "categorySlug": "giao-duc",
+          "sub": "Chọn nghề - Chọn trường"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/giao-duc/nha-truong.rss",
+          "categorySlug": "giao-duc",
+          "sub": "Nhà trường"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/giao-duc/du-hoc.rss",
+          "categorySlug": "giao-duc",
+          "sub": "Du học"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/giao-duc/on-thi-tot-nghiep.rss",
+          "categorySlug": "giao-duc",
+          "sub": "Kỳ thi"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/the-thao/bong-da-viet-nam.rss",
+          "categorySlug": "the-thao",
+          "sub": "Bóng đá"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/the-thao/bong-da-quoc-te.rss",
+          "categorySlug": "the-thao",
+          "sub": "Bóng đá"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/the-thao/bong-da-thanh-nien-sinh-vien.rss",
+          "categorySlug": "the-thao",
+          "sub": "Thể thao sinh viên"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/the-thao/cac-mon-khac.rss",
+          "categorySlug": "the-thao",
+          "sub": null
+        },
+        {
+          "url": "https://thanhnien.vn/rss/cong-nghe/tin-tuc-cong-nghe.rss",
+          "categorySlug": "cong-nghe",
+          "sub": null
+        },
+        {
+          "url": "https://thanhnien.vn/rss/cong-nghe/thu-thuat.rss",
+          "categorySlug": "cong-nghe",
+          "sub": "Thủ thuật"
+        },
+        {
+          "url": "https://thanhnien.vn/rss/cong-nghe/xu-huong-chuyen-doi-so.rss",
+          "categorySlug": "cong-nghe",
+          "sub": null
+        }
+      ],
+      "excludedFeeds": [
+        "giai-tri",
+        "xe",
+        "thoi-trang-tre",
+        "video",
+        "podcast",
+        "rao-vat",
+        "ban-doc",
+        "magazine",
+        "home",
+        "chao-ngay-moi",
+        "tin-24h",
+        "tin-nhanh-360",
+        "viec-lam",
+        "cai-chinh",
+        "tno",
+        "blog-phong-vien",
+        "toi-viet",
+        "dien-dan",
+        "tieu-dung-thong-minh",
+        "van-hoa",
+        "ban-can-biet"
+      ]
+    }
+  }
+}

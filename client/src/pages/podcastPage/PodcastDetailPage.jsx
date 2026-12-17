@@ -94,13 +94,24 @@ export default function PodcastDetailPage() {
                 {ep && (
                     <div className="podcast-detail">
                         <div className="podcast-detail__main">
-                            <span className="education-label">{ep.show} · Tập {ep.episode}</span>
+                            <span className="education-label">{ep.show}{ep.episode ? ` · Tập ${ep.episode}` : ''}</span>
                             <h1 className="podcast-detail__title">{ep.title}</h1>
                             <p className="podcast-card__meta">
-                                {ep.date} · {formatMinutes(ep.duration)} · {ep.categoryName}
+                                {ep.date}{ep.duration ? ` · ${formatMinutes(ep.duration)}` : ''} · {ep.categoryName}
                             </p>
                             <Player key={ep.slug} src={ep.audioUrl} title={ep.title} />
                             <p className="podcast-detail__summary">{ep.summary}</p>
+                            {ep.source && (
+                                <p className="podcast-card__meta">
+                                    Nguồn: {ep.source}
+                                    {ep.sourceUrl && (
+                                        <>
+                                            {' · '}
+                                            <a href={ep.sourceUrl} target="_blank" rel="noopener noreferrer">Trang gốc</a>
+                                        </>
+                                    )}
+                                </p>
+                            )}
                             <ul className="podcast-detail__tags" aria-label="Thẻ">
                                 {ep.tags.map((t) => (
                                     <li key={t}>{t}</li>

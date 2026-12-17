@@ -57,7 +57,7 @@ export default function VideoDetailPage() {
                                 />
                             </div>
                             <h1 className="video-detail__title">{video.title}</h1>
-                            <p className="video-card__meta">{video.date} · {formatViews(video.views)}</p>
+                            <p className="video-card__meta">{video.date} · {formatViews(video.views)}{video.source ? ` · Kênh ${video.source}` : ''}</p>
                             <p className="video-detail__summary">{video.summary}</p>
                             <ul className="video-detail__tags" aria-label="Thẻ">
                                 {video.tags.map((t) => (

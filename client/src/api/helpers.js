@@ -15,6 +15,14 @@ const SEARCH_PERIOD_DAYS = {
     '1y': 365,
 }
 
+export const getSearchPeriodStart = (period, now = new Date()) => {
+    const days = SEARCH_PERIOD_DAYS[period]
+    if (!days) return null
+    const start = new Date(now)
+    start.setDate(start.getDate() - days)
+    return start
+}
+
 export const isWithinSearchPeriod = (publishedAt, period, now = new Date()) => {
     const days = SEARCH_PERIOD_DAYS[period]
     if (!days) return true

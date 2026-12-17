@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "purpose": "Nguồn video (kênh YouTube chính thức của báo) và podcast (RSS công khai) cho mục Video/Podcast.",
+    "howToAddChannel": "Thêm {id, name} vào videos.channels. id là mã kênh dạng UCxxxxxxxxxxxxxxxxxxxxxx (thường nằm ở liên kết YouTube trong chân trang/thanh điều hướng của báo).",
+    "howToAddPodcast": "Thêm {name, publisher, feed, categorySlug, theme, website} vào podcasts.shows. feed là địa chỉ RSS của chương trình (trang podnews.net/podcast/... của chương trình có nút \"RSS feed\"). Hãy đọc điều khoản của nhà sản xuất trước khi dùng.",
+    "unverified": "Chưa có kênh YouTube/podcast của Dân trí vì chưa xác nhận được địa chỉ chính thức."
+  },
+  "fallbackSub": "Tin tức",
+  "videos": {
+    "limit": 10,
+    "perChannel": 15,
+    "minScore": 2,
+    "channels": [
+      {
+        "id": "UCIW9cGgoRuGJnky3K3tbzNg",
+        "name": "Báo Thanh Niên"
+      },
+      {
+        "id": "UC47WI-kZXFf0H_f7pvaNCEQ",
+        "name": "Báo Tuổi Trẻ"
+      },
+      {
+        "id": "UCVRqZH5QnrnbMWhElPBD-MQ",
+        "name": "VnExpress"
+      }
+    ],
+    "skipIfContains": [
+      "#shorts",
+      "#short "
+    ],
+    "rules": [
+      {
+        "categorySlug": "giao-duc",
+        "sub": "Tuyển sinh",
+        "keywords": [
+          "tuyen sinh",
+          "xet tuyen",
+          "diem chuan",
+          "nguyen vong",
+          "thi tot nghiep",
+          "thi lop 10",
+          "ky thi"
+        ]
+      },
+      {
+        "categorySlug": "giao-duc",
+        "sub": null,
+        "keywords": [
+          "giao duc",
+          "hoc sinh",
+          "sinh vien",
+          "giao vien",
+          "truong hoc",
+          "dai hoc",
+          "hoc bong",
+          "bo gd dt",
+          "tot nghiep thpt"
+        ]
+      },
+      {
+        "categorySlug": "cong-nghe",
+        "sub": null,
+        "keywords": [
+          "tri tue nhan tao",
+          "chatgpt",
+          "cong nghe",
+          "smartphone",
+          "iphone",
+          "laptop",
+          "robot",
+          "chip",
+          "ban dan",
+          "an ninh mang",
+          "ung dung",
+          "may tinh",
+          "dien thoai thong minh",
+          "starlink"
+        ]
+      },
+      {
+        "categorySlug": "doi-song",
+        "sub": "Du lịch",
+        "keywords": [
+          "du lich",
+          "khach san",
+          "diem den",
+          "nghi duong"
+        ]
+      },
+      {
+        "categorySlug": "doi-song",
+        "sub": "Ẩm thực",
+        "keywords": [
+          "am thuc",
+          "mon an",
+          "quan an",
+          "nau an",
+          "dau bep"
+        ]
+      },
+      {
+        "categorySlug": "doi-song",
+        "sub": null,
+        "keywords": [
+          "doi song",
+          "gia dinh",
+          "cong dong",
+          "nha o",
+          "cuoc song",
+          "hon nhan",
+          "con cai"
+        ]
+      },
+      {
+        "categorySlug": "the-thao",
+        "sub": "Bóng đá",
+        "keywords": [
+          "bong da",
+          "v league",
+          "world cup",
+          "sea games",
+          "asian cup",
+          "doi tuyen",
+          "huan luyen vien",
+          "ngoai hang anh"
+        ]
+      },
+      {
+        "categorySlug": "the-thao",
+        "sub": null,
+        "keywords": [
+          "the thao",
+          "giai dau",
+          "olympic",
+          "marathon",
+          "cau long",
+          "tennis",
+          "bong ro",
+          "van dong vien",
+          "huy chuong"
+        ]
+      },
+      {
+        "categorySlug": "thoi-su",
+        "sub": "Giao thông",
+        "keywords": [
+          "giao thong",
+          "un tac",
+          "tai nan",
+          "cao toc",
+          "duong sat",
+          "metro"
+        ]
+      },
+      {
+        "categorySlug": "thoi-su",
+        "sub": "Môi trường",
+        "keywords": [
+          "moi truong",
+          "o nhiem",
+          "bao lu",
+          "ngap lut",
+          "thoi tiet",
+          "bien doi khi hau",
+          "ret dam"
+        ]
+      },
+      {
+        "categorySlug": "thoi-su",
+        "sub": "Pháp luật",
+        "keywords": [
+          "phap luat",
+          "toa an",
+          "khoi to",
+          "bi can",
+          "xet xu",
+          "cong an",
+          "bat giam",
+          "lua dao"
+        ]
+      },
+      {
+        "categorySlug": "thoi-su",
+        "sub": null,
+        "keywords": [
+          "thoi su",
+          "chinh phu",
+          "quoc hoi",
+          "chinh sach",
+          "bo truong",
+          "thu tuong",
+          "do thi",
+          "dan sinh"
+        ]
+      },
+      {
+        "categorySlug": "the-gioi",
+        "sub": null,
+        "keywords": [
+          "the gioi",
+          "my",
+          "trung quoc",
+          "nga",
+          "ukraine",
+          "chau au",
+          "chau a",
+          "israel",
+          "gaza",
+          "nhat ban",
+          "han quoc",
+          "trump",
+          "chien su",
+          "an do",
+          "iran",
+          "lien hop quoc"
+        ]
+      },
+      {
+        "categorySlug": "kinh-te",
+        "sub": null,
+        "keywords": [
+          "kinh te",
+          "thi truong",
+          "chung khoan",
+          "ngan hang",
+          "lai suat",
+          "gia vang",
+          "bat dong san",
+          "doanh nghiep",
+          "xuat khau",
+          "khoi nghiep",
+          "viec lam",
+          "lam phat",
+          "tai chinh",
+          "gia xang",
+          "tang truong"
+        ]
+      },
+      {
+        "categorySlug": "suc-khoe",
+        "sub": null,
+        "keywords": [
+          "suc khoe",
+          "benh vien",
+          "bac si",
+          "ung thu",
+          "tiem chung",
+          "vaccine",
+          "dinh duong",
+          "giac ngu",
+          "tam ly",
+          "dich benh",
+          "sot xuat huyet",
+          "benh nhan"
+        ]
+      }
+    ]
+  },
+  "podcasts": {
+    "limit": 8,
+    "perShow": 8,
+    "shows": [
+      {
+        "name": "VnExpress Podcasts: Sống khoẻ",
+        "publisher": "VnExpress",
+        "feed": "https://feeds.acast.com/public/shows/vnexpress-podcasts-song-khoe",
+        "website": "https://shows.acast.com/vnexpress-podcast-sng-kho",
+        "categorySlug": "suc-khoe",
+        "theme": "green"
+      }
+    ]
+  }
+}

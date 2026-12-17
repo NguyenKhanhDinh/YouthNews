@@ -10,13 +10,13 @@ export default function PodcastCard({ episode, featured = false }) {
                 aria-label={`Nghe: ${episode.title}`}
             >
                 <span className="podcast-card__show">{episode.show}</span>
-                <span className="podcast-card__ep">Tập {episode.episode}</span>
+                {episode.episode ? <span className="podcast-card__ep">Tập {episode.episode}</span> : null}
             </Link>
             <div className="podcast-card__body">
-                <span className="education-label">{episode.show} · Tập {episode.episode}</span>
+                <span className="education-label">{episode.show}{episode.episode ? ` · Tập ${episode.episode}` : ''}</span>
                 <h3><Link to={`/podcast/${episode.slug}`}>{episode.title}</Link></h3>
                 <p>{episode.summary}</p>
-                <p className="podcast-card__meta">{episode.date} · {formatMinutes(episode.duration)}</p>
+                <p className="podcast-card__meta">{episode.date}{episode.duration ? ` · ${formatMinutes(episode.duration)}` : ''}</p>
             </div>
         </article>
     )

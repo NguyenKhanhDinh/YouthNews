@@ -11,6 +11,8 @@ function readAll() {
 
 export const getViews = (slug) => readAll()[slug]?.count ?? 0
 
+export const getViewedSlugs = () => Object.keys(readAll())
+
 export function recordView(slug, now = Date.now()) {
     const all = readAll()
     const { count = 0, last = 0 } = all[slug] ?? {}

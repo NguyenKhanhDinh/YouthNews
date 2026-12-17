@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api, useApi } from '../../api'
 import { useAuth } from '../../auth/useAuth'
 import { categories } from '../../data/categories'
-import { slugify } from '../../data/seed'
+import { slugify } from '../../utils/slugify'
 import ArticleCard from '../../components/article/ArticleCard'
 import AdSlot from '../../components/ads/AdSlot'
 import ArticleLikeButton from '../../components/comments/ArticleLikeButton'
@@ -260,6 +260,19 @@ function ArticleDetailContent({ slug }) {
                                 </Fragment>
                             )
                         ))}
+                        {article.sourceUrl && (
+                            <aside className="article-detail__source" aria-label="Nguồn bài viết">
+                                <p>
+                                    <strong>{article.attribution ?? `Theo ${article.source}`}</strong>
+                                    {article.contentType === 'summary' ? '. Đây là phần tóm tắt, ' : ' · '}
+                                    <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                        {article.contentType === 'summary'
+                                            ? `đọc toàn bộ bài viết tại ${article.source}`
+                                            : 'Xem bài gốc'}
+                                    </a>
+                                </p>
+                            </aside>
+                        )}
                         {tags.length > 0 && (
                             <nav className="article-detail__tags" aria-label="Chủ đề bài viết">
                                 <span className="article-detail__tags-label">Chủ đề:</span>

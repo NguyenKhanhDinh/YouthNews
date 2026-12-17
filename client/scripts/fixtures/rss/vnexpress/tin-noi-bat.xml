@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<rss version="2.0">
+    <channel>
+        <item><title>Tin RSS kiểm thử số một về học bổng giả định</title>
+            <description><![CDATA[<a href="https://vnexpress.net/tin-rss-kiem-thu-1.html"><img
+                    src="https://example.test/img1.jpg?w=1200&amp;h=0"></a></br>[FIXTURE KIỂM THỬ] Sapo của tin RSS số
+                một, đủ dài để vượt ngưỡng tối thiểu của pipeline.]]>
+            </description>
+            <pubDate>Sun, 13 Dec 2026 08:30:00 +0700</pubDate>
+            <link>
+            https://vnexpress.net/tin-rss-kiem-thu-1.html</link>
+            <guid>https://vnexpress.net/tin-rss-kiem-thu-1.html</guid>
+            <enclosure url="https://example.test/img1.jpg?w=1200&amp;h=0" length="0" type="image/jpeg"/>
+        </item>
+    </channel>
+</rss>
