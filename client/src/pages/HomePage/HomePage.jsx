@@ -4,6 +4,7 @@ import ArticleCard from '../../components/article/ArticleCard'
 import AdSlot from '../../components/ads/AdSlot'
 import MagazineCard from '../../components/magazine/MagazineCard'
 import { api, useApi } from '../../api'
+import news from '../../data/vnexpress.json'
 import '../educationPage/EducationPage.css'
 import './HomePage.css'
 
@@ -204,6 +205,42 @@ function MagazineSection() {
     )
 }
 
+function VnExpressSection() {
+    const [lead, ...rest] = news.slice(0, 5)
+    if (!lead) return null
+    const external = { target: '_blank', rel: 'noreferrer' }
+    const formatDate = (d) => (d ? new Date(d).toLocaleDateString('vi-VN') : '')
+    return (
+        <section className="home-section" aria-labelledby="home-vnexpress-title">
+            <div className="education-section-heading">
+                <h2 id="home-vnexpress-title">Thế giới từ VnExpress</h2>
+                <Link className="home-section__more" to="/tin-vnexpress">Xem thêm</Link>
+            </div>
+            <div className="home-section__grid">
+                <article className="home-section__lead">
+                    {lead.image && (
+                        <a href={lead.link} className="home-section__image" {...external}>
+                            <img src={lead.image} alt="" loading="lazy" />
+                        </a>
+                    )}
+                    <span className="education-label">VnExpress</span>
+                    <h3><a href={lead.link} {...external}>{lead.title}</a></h3>
+                    <p>{lead.summary}</p>
+                </article>
+                <ul className="home-section__list">
+                    {rest.map((n) => (
+                        <li key={n.link}>
+                            <span className="education-label">VnExpress</span>
+                            <a href={n.link} {...external}>{n.title}</a>
+                            <span className="education-meta">{formatDate(n.date)}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+    )
+}
+
 export default function HomePage() {
     const { data, loading, error, refetch } = useApi(api.getHome)
     const { hash } = useLocation()
@@ -229,6 +266,7 @@ export default function HomePage() {
                                 <AdSlot slot="rectangle" index={0} />
                             </div>
                         </div>
+                        <VnExpressSection />
                         <MagazineSection />
                         {data.sections.map((s,i) => (
                             <Fragment key={s.category.slug}>

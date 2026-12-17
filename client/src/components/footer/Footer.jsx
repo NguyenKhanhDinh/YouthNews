@@ -31,6 +31,7 @@ const aboutLinks = [
     { to: '/tac-gia', label: 'Tác giả' },
     { to: '/lien-he', label: 'Liên hệ' },
     { to: '/ban-tin', label: 'Đăng ký bản tin' },
+    { to: '/tin-vnexpress', label: 'Tin từ VnExpress' },
     { to: '/quang-cao', label: 'Quảng cáo' },
     { to: '/tuyen-dung', label: 'Tuyển dụng' },
     { to: '/dieu-khoan', label: 'Điều khoản sử dụng' },

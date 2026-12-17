@@ -29,6 +29,7 @@ const MagazineDetailPage = lazy(() => import('./pages/magazinePage/MagazineDetai
 const TopicPage = lazy(() => import('./pages/topicPage/TopicPage'))
 const NewsletterPage = lazy(() => import('./pages/newsletterPage/NewsletterPage'))
 const AuthorsPage = lazy(() => import('./pages/AuthorsPage'))
+const WorldNewsPage = lazy(() => import('./pages/worldNewsPage/WorldNewsPage'))
 
 
 function App() {
@@ -60,6 +61,7 @@ function App() {
                         </Route>
                         <Route path="/lien-he" element={<ContactPage />} />
                         <Route path="/ban-tin" element={<NewsletterPage />} />
+                        <Route path="/tin-vnexpress" element={<WorldNewsPage />} />
                         {infoPages.map((p) => (
                             <Route key={p.path} path={`/${p.path}`} element={<InfoPage page={p} />} />
                         ))}

@@ -1,0 +1,8 @@
+.world-news { max-width: 860px; margin: 0 auto; padding: 32px 16px; }
+.world-news__item {
+    display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+.world-news__item img { width: 240px; max-width: 100%; height: auto; align-self: flex-start; }
+.world-news__item div { flex: 1 1 260px; }
+.world-news__item h2 { font-size: 1.15rem; margin: 0 0 8px; }
