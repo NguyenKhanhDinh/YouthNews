@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+torch
+transformers>=4.57,<5
+underthesea
