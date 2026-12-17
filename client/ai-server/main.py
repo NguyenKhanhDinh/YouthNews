@@ -6,10 +6,11 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 from underthesea import word_tokenize
 
 REPO = "khanhdinhthpt/Repair-FixHome"
+SUBFOLDER = "toxic"  # thư mục model Toxic/NoToxic (2 nhãn) trên repo
 TEMPERATURE = 1.59
 
-tokenizer = AutoTokenizer.from_pretrained(REPO, subfolder="sentiment")
-model = AutoModelForSequenceClassification.from_pretrained(REPO, subfolder="sentiment").eval()
+tokenizer = AutoTokenizer.from_pretrained(REPO, subfolder=SUBFOLDER)
+model = AutoModelForSequenceClassification.from_pretrained(REPO, subfolder=SUBFOLDER).eval()
 
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
@@ -20,8 +21,8 @@ class Comment(BaseModel):
     text: str = Field(min_length=1, max_length=1000)
 
 
-@app.post("/sentiment")
-def sentiment(c: Comment):
+@app.post("/toxicity")
+def toxicity(c: Comment):
     text = word_tokenize(c.text, format="text")
     inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=256)
     with torch.no_grad():
