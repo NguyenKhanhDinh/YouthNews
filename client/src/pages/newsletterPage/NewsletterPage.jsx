@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCircleXmark, faNewspaper, faSliders } from '@fortawesome/free-solid-svg-icons'
 import NewsletterForm from '../../components/newsletter/NewsletterForm'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { useLanguage } from '../../i18n/context'
@@ -9,14 +10,17 @@ import './NewsletterPage.css'
 
 const benefits = [
     {
+        icon: faNewspaper,
         title: 'Tin nổi bật, gọn trong vài phút',
         text: 'Những bài đáng đọc nhất về giáo dục, công nghệ, đời sống… được chọn lọc cho bạn.',
     },
     {
+        icon: faSliders,
         title: 'Tự chọn tần suất và chuyên mục',
         text: 'Nhận hằng ngày hoặc hằng tuần, chỉ với những chủ đề bạn quan tâm.',
     },
     {
+        icon: faCircleXmark,
         title: 'Hủy đăng ký bất cứ lúc nào',
         text: 'Không spam, không chia sẻ email của bạn cho bên thứ ba.',
     },

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCircleCheck } from '@fortawesome/free-solid-svg-icons'
@@ -7,9 +7,8 @@ import { getDeviceSnapshot, subscribeToDeviceChanges } from '../../api/newslette
 import { useAuth } from '../../auth/useAuth'
 import { categories } from '../../data/categories'
 import { useLanguage } from '../../i18n/context'
+import { isValidEmail } from '../../utils/email'
 import './Newsletter.css'
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function parseDevice(raw) {
     if (!raw) return null
@@ -21,13 +20,26 @@ function parseDevice(raw) {
     }
 }
 
-export default function NewsletterForm({ variant = 'full' }) {
-    const { t } = useLanguage()
+export default function NewsletterForm(props) {
     const { user } = useAuth()
+    return <NewsletterFields key={user?.id ?? 'guest'} user={user} {...props} />
+}
+
+function isOwnedBy(subscription, user) {
+    const ownerId = subscription.ownerId ?? null
+    if (!user) return ownerId === null
+    return ownerId === user.id || subscription.email === user.email?.trim().toLowerCase()
+}
+
+function NewsletterFields({ user, variant = 'full' }) {
+    const { t } = useLanguage()
     const uid = useId()
 
     const raw = useSyncExternalStore(subscribeToDeviceChanges, getDeviceSnapshot, () => null)
-    const current = useMemo(() => parseDevice(raw), [raw])
+    const current = useMemo(() => {
+        const saved = parseDevice(raw)
+        return saved && isOwnedBy(saved, user) ? saved : null
+    }, [raw, user])
 
     const [values, setValues] = useState(() => ({
         email: user?.email ?? '',
@@ -35,8 +47,20 @@ export default function NewsletterForm({ variant = 'full' }) {
         topics: [],
     }))
     const [fieldError, setFieldError] = useState('')
-    const [message, setMessage] = useState(null) // { type: 'ok' | 'error', text }
+    const [message, setMessage] = useState(null) // { type: 'ok' | 'error', key, email? }
     const [sending, setSending] = useState(false)
+
+    const inputRef = useRef(null)
+    const doneRef = useRef(null)
+    const moveFocus = useRef(false)
+
+    // Sau khi đăng ký/hủy, đưa focus tới phần vừa xuất hiện
+    useEffect(() => {
+        if (!moveFocus.current) return
+        moveFocus.current = false
+        const target = current ? doneRef.current : inputRef.current
+        target?.focus()
+    }, [current])
 
     const full = variant === 'full'
     const emailId = `${uid}-email`
@@ -44,8 +68,8 @@ export default function NewsletterForm({ variant = 'full' }) {
 
     const validate = () => {
         const email = values.email.trim()
-        if (!email) return t('Vui lòng nhập email.')
-        if (!EMAIL_RE.test(email)) return t('Email chưa đúng định dạng.')
+        if (!email) return 'Vui lòng nhập email.'
+        if (!isValidEmail(email)) return 'Email chưa đúng định dạng.'
         return ''
     }
 
@@ -64,18 +88,21 @@ export default function NewsletterForm({ variant = 'full' }) {
         if (error) return
 
         setSending(true)
+        moveFocus.current = true
         try {
-            const result = await api.subscribeNewsletter(values)
+            const result = await api.subscribeNewsletter({ ...values, userId: user?.id })
             setMessage({
                 type: 'ok',
-                text: `${t('Đăng ký thành công! Chúng tôi sẽ gửi bản tin tới')} ${result.email}.`,
+                key: 'Đăng ký thành công! Chúng tôi sẽ gửi bản tin tới',
+                email: result.email,
             })
         } catch (err) {
+            moveFocus.current = false
             setMessage({
                 type: 'error',
-                text: err.status === 409
-                    ? t('Email này đã đăng ký nhận bản tin.')
-                    : t('Chưa đăng ký được, vui lòng thử lại.'),
+                key: err.status === 409
+                    ? 'Email này đã đăng ký nhận bản tin.'
+                    : 'Chưa đăng ký được, vui lòng thử lại.',
             })
         } finally {
             setSending(false)
@@ -86,11 +113,13 @@ export default function NewsletterForm({ variant = 'full' }) {
         if (sending || !current) return
         setSending(true)
         setMessage(null)
+        moveFocus.current = true
         try {
             await api.unsubscribeNewsletter({ email: current.email })
-            setMessage({ type: 'ok', text: t('Đã hủy đăng ký nhận bản tin.') })
+            setMessage({ type: 'ok', key: 'Đã hủy đăng ký nhận bản tin.' })
         } catch {
-            setMessage({ type: 'error', text: t('Chưa hủy được, vui lòng thử lại.') })
+            moveFocus.current = false
+            setMessage({ type: 'error', key: 'Chưa hủy được, vui lòng thử lại.' })
         } finally {
             setSending(false)
         }
@@ -106,7 +135,7 @@ export default function NewsletterForm({ variant = 'full' }) {
     return (
         <div className={`newsletter newsletter--${variant}`}>
             {current ? (
-                <div className="newsletter__subscribed">
+                <div className="newsletter__subscribed" ref={doneRef} tabIndex={-1}>
                     <p className="newsletter__done">
                         <FontAwesomeIcon icon={faCircleCheck} aria-hidden="true" />
                         {t('Bạn đã đăng ký nhận bản tin')}
@@ -128,6 +157,7 @@ export default function NewsletterForm({ variant = 'full' }) {
                     <div className="newsletter__row">
                         <label className="newsletter__sr" htmlFor={emailId}>{t('Email')}</label>
                         <input
+                            ref={inputRef}
                             id={emailId}
                             className="newsletter__input"
                             type="email"
@@ -135,7 +165,10 @@ export default function NewsletterForm({ variant = 'full' }) {
                             autoComplete="email"
                             placeholder={t('Nhập email của bạn')}
                             value={values.email}
-                            onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
+                            onChange={(e) => {
+                                setValues((v) => ({ ...v, email: e.target.value }))
+                                setFieldError('')
+                            }}
                             aria-invalid={Boolean(fieldError)}
                             aria-describedby={fieldError ? errorId : undefined}
                         />
@@ -143,7 +176,7 @@ export default function NewsletterForm({ variant = 'full' }) {
                             {sending ? t('Đang gửi…') : t('Đăng ký')}
                         </button>
                     </div>
-                    {fieldError && <p className="newsletter__error" id={errorId}>{fieldError}</p>}
+                    {fieldError && <p className="newsletter__error" id={errorId}>{t(fieldError)}</p>}
 
                     {full && (
                         <>
@@ -194,7 +227,7 @@ export default function NewsletterForm({ variant = 'full' }) {
             <div aria-live="polite">
                 {message && (
                     <p className={`newsletter__message newsletter__message--${message.type}`}>
-                        {message.text}
+                        {t(message.key)}{message.email ? ` ${message.email}.` : ''}
                     </p>
                 )}
             </div>
