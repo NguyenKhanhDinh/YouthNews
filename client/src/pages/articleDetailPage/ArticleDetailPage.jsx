@@ -310,10 +310,6 @@ function ArticleDetailContent({ slug }) {
                 </div>
 
                 <CommentSection articleSlug={article.slug} />
-
-                <Link className="article-detail__back" to={categoryPath}>
-                    ← Xem thêm tin {categoryName}
-                </Link>
             </div>
         </article>
     )
